@@ -207,7 +207,7 @@ img { max-width: 100%; display: block; }
 .topnav-links a:hover { color: #fff; }
 
 /* ---------- 01 HERO ---------- */
-.band.s-hero { padding-top: 16px; padding-bottom: 0; overflow: visible; }
+.band.s-hero { padding-top: 0; padding-bottom: 0; overflow: visible; }
 .hero-grid { display: grid; grid-template-columns: minmax(360px, 1.1fr) 1.2fr 0.7fr; gap: 36px; align-items: center; }
 .hero-copy h1 {
   font-family: var(--font-display); font-weight: 700;
@@ -226,7 +226,7 @@ img { max-width: 100%; display: block; }
 
 /* hero visual — premium product image */
 .hero-art {
-  position: relative; aspect-ratio: 1.15 / 1; 
+  position: relative; 
   display: flex; align-items: flex-end; justify-content: center;
 }
 .hero-art img {
