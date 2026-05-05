@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Color — Backgrounds</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 24px; background: #0a0d1a; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; font-family: var(--font-body); }
+  .swatch { aspect-ratio: 1.4 / 1; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(255,255,255,0.06); }
+  .name { font-size: 12px; font-weight: 600; color: #fff; letter-spacing: -0.01em; }
+  .meta { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.55); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="swatch" style="background:#000000;">
+      <div class="name">Void</div><div class="meta">#000000<br/>--void</div>
+    </div>
+    <div class="swatch" style="background:#05060d;">
+      <div class="name">Abyss</div><div class="meta">#05060d<br/>--abyss</div>
+    </div>
+    <div class="swatch" style="background:#0a0d1a;">
+      <div class="name">Midnight</div><div class="meta">#0a0d1a<br/>--midnight</div>
+    </div>
+    <div class="swatch" style="background:#0f1530;">
+      <div class="name">Deep&nbsp;Blue</div><div class="meta">#0f1530<br/>--deep-blue</div>
+    </div>
+    <div class="swatch" style="background:#141a35;">
+      <div class="name">Ink</div><div class="meta">#141a35<br/>--ink</div>
+    </div>
+  </div>
+</body>
+</html>

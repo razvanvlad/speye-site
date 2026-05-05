@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Form Inputs</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px; background: #05060d; font-family: var(--font-body); }
+  .stack { display: flex; flex-direction: column; gap: 14px; max-width: 540px; }
+  .label { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.55); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; display: block; }
+  .input {
+    width: 100%; padding: 14px 16px; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; color: #fff;
+    font-family: var(--font-body); font-size: 15px; outline: none; box-sizing: border-box;
+    transition: all 200ms cubic-bezier(.22,.61,.36,1);
+  }
+  .input::placeholder { color: rgba(255,255,255,0.3); }
+  .input.focused { border-color: rgba(214,60,255,0.6); box-shadow: 0 0 0 3px rgba(214,60,255,0.18); }
+</style>
+</head>
+<body>
+  <div class="stack">
+    <div>
+      <span class="label">EMAIL</span>
+      <input class="input" placeholder="founder@startup.ro" />
+    </div>
+    <div>
+      <span class="label">EMAIL — focused</span>
+      <input class="input focused" value="ana@vc.fund" />
+    </div>
+  </div>
+</body>
+</html>

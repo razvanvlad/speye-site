@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Semantic Colors</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 24px; background: #05060d; font-family: var(--font-body); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .swatch { aspect-ratio: 1.4 / 1; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(255,255,255,0.08); }
+  .name { font-size: 12px; font-weight: 600; color: #fff; }
+  .meta { font-family: var(--font-mono); font-size: 10px; color: rgba(0,0,0,0.6); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="swatch" style="background:#2ee6a8;"><div class="name" style="color:#013025;">Success</div><div class="meta">#2ee6a8</div></div>
+    <div class="swatch" style="background:#ffb547;"><div class="name" style="color:#3b2400;">Warning</div><div class="meta">#3b2400;">#ffb547</div></div>
+    <div class="swatch" style="background:#ff4d6d;"><div class="name" style="color:#3a0010;">Danger</div><div class="meta" style="color:rgba(58,0,16,0.7);">#ff4d6d</div></div>
+    <div class="swatch" style="background:#ff3ea5;"><div class="name" style="color:#380020;">LIVE</div><div class="meta" style="color:rgba(58,0,32,0.7);">#ff3ea5</div></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Shadow & Glow</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px; background: #05060d; font-family: var(--font-body); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .cell { aspect-ratio: 1.4 / 1; background: #141a35; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; display:flex; align-items:flex-end; padding: 12px; }
+  .name { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.7); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="cell" style="box-shadow: 0 12px 40px rgba(0,0,0,0.55), 0 2px 8px rgba(0,0,0,0.4);"><div class="name">--shadow-card</div></div>
+    <div class="cell" style="box-shadow: 0 24px 80px rgba(0,0,0,0.7);"><div class="name">--shadow-pop</div></div>
+    <div class="cell" style="box-shadow: 0 0 32px rgba(122,60,255,0.35);"><div class="name">--glow-soft</div></div>
+    <div class="cell" style="box-shadow: 0 0 48px rgba(122,60,255,0.55), 0 0 96px rgba(214,60,255,0.25);"><div class="name">--glow-strong</div></div>
+  </div>
+</body>
+</html>

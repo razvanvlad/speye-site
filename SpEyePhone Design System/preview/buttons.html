@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Buttons</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px; background: #05060d; font-family: var(--font-body); }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  .btn {
+    font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: -0.005em;
+    border-radius: 999px; padding: 14px 26px; border: 0; cursor: pointer; color: #fff;
+    transition: all 200ms cubic-bezier(.22,.61,.36,1);
+  }
+  .btn-primary {
+    background: linear-gradient(95deg, #4ad6ff 0%, #2c7bff 25%, #7a3cff 55%, #d63cff 80%, #ff3ea5 100%);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 8px 24px rgba(122,60,255,0.45), 0 0 64px rgba(214,60,255,0.25);
+  }
+  .btn-secondary {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(6px);
+  }
+  .btn-ghost { background: transparent; color: rgba(255,255,255,0.78); }
+  .btn-ghost:hover { color: #fff; }
+  .label { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.45); width: 90px; }
+</style>
+</head>
+<body>
+  <div class="row"><div class="label">primary</div><button class="btn btn-primary">Acces privat</button><button class="btn btn-primary">Vezi viziunea →</button></div>
+  <div class="row"><div class="label">secondary</div><button class="btn btn-secondary">Vezi viziunea</button><button class="btn btn-secondary">Contact</button></div>
+  <div class="row"><div class="label">ghost</div><button class="btn btn-ghost">Saltă jos ↓</button></div>
+</body>
+</html>

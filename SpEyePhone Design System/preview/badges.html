@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Badges</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px; background: #05060d; font-family: var(--font-body); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .b-live { background: rgba(255,62,165,0.15); color: #ff3ea5; border: 1px solid rgba(255,62,165,0.4); }
+  .b-live .dot { width:7px; height:7px; border-radius:50%; background:#ff3ea5; box-shadow: 0 0 8px #ff3ea5; animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.45;} }
+  .b-soon { background: rgba(74,214,255,0.1); color: #4ad6ff; border: 1px solid rgba(74,214,255,0.3); }
+  .b-private { background: rgba(122,60,255,0.12); color: #b59cff; border: 1px solid rgba(122,60,255,0.35); }
+  .b-neutral { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.1); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <span class="badge b-live"><span class="dot"></span>LIVE</span>
+    <span class="badge b-soon">Coming Soon</span>
+    <span class="badge b-private">Private Round</span>
+    <span class="badge b-neutral">v0.1 · 2026</span>
+  </div>
+</body>
+</html>

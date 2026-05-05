@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Card</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(122,60,255,0.18) 0%, transparent 60%), #05060d; font-family: var(--font-body); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { background: #141a35; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.55); }
+  .card.glow { box-shadow: 0 12px 40px rgba(0,0,0,0.55), 0 0 48px rgba(122,60,255,0.35); border-color: rgba(122,60,255,0.35); }
+  .step { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.18em; margin-bottom: 10px; }
+  .title { font-family: var(--font-display); font-size: 22px; color: #fff; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 8px; }
+  .body { font-size: 13px; color: rgba(255,255,255,0.65); margin: 0; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="card">
+      <div class="step">01 — PROBLEMĂ</div>
+      <div class="title">Conținutul live e pasiv.</div>
+      <p class="body">Audiența privește. Nu participă. Nu cumpără. Nu controlează ce vede.</p>
+    </div>
+    <div class="card glow">
+      <div class="step">02 — OPORTUNITATE</div>
+      <div class="title">Live + bidding + control.</div>
+      <p class="body">O nouă piață, nu o aplicație nouă.</p>
+    </div>
+  </div>
+</body>
+</html>

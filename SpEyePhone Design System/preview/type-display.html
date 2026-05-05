@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Display Type</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px; background: #05060d; font-family: var(--font-body); }
+  .stack { display: flex; flex-direction: column; gap: 18px; }
+  .row { display: flex; align-items: baseline; gap: 18px; }
+  .label { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.45); width: 80px; flex-shrink: 0; padding-top: 8px; }
+  .demo { color: #fff; font-family: var(--font-display); letter-spacing: -0.025em; line-height: 1.04; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="stack">
+    <div class="row"><div class="label">display-l<br/>96px</div><div class="demo" style="font-size:72px;">See everything.</div></div>
+    <div class="row"><div class="label">display-m<br/>72px</div><div class="demo" style="font-size:54px;">Anywhere. <span class="gradient-text">LIVE.</span></div></div>
+  </div>
+</body>
+</html>

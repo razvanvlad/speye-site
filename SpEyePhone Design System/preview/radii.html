@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Radii</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 24px; background: #05060d; font-family: var(--font-body); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+  .cell { aspect-ratio: 1 / 1; background: #141a35; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .name { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.55); }
+  .px { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.35); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="cell" style="border-radius:4px;"><div class="name">--r-xs</div><div class="px">4</div></div>
+    <div class="cell" style="border-radius:8px;"><div class="name">--r-sm</div><div class="px">8</div></div>
+    <div class="cell" style="border-radius:14px;"><div class="name">--r-md</div><div class="px">14</div></div>
+    <div class="cell" style="border-radius:20px;"><div class="name">--r-lg</div><div class="px">20</div></div>
+    <div class="cell" style="border-radius:28px;"><div class="name">--r-xl</div><div class="px">28</div></div>
+    <div class="cell" style="border-radius:40px;"><div class="name">--r-2xl</div><div class="px">40</div></div>
+    <div class="cell" style="border-radius:999px;"><div class="name">--r-pill</div><div class="px">999</div></div>
+  </div>
+</body>
+</html>

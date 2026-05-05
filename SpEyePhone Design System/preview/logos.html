@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Logo Lockups</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 16px; background: #05060d; font-family: var(--font-body); display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .frame { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); position: relative; aspect-ratio: 1.6 / 1; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display:block; }
+  .lbl { position: absolute; bottom: 8px; left: 10px; font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.55); background: rgba(0,0,0,0.5); padding: 3px 6px; border-radius: 4px; }
+  .frame.light { background: #fff; }
+</style>
+</head>
+<body>
+  <div class="frame"><img src="../assets/logo-eye-mark.jpeg" alt="primary" /><div class="lbl">primary lockup — eye + wordmark</div></div>
+  <div class="frame"><img src="../assets/logo-wordmark-dark.jpeg" alt="dark" /><div class="lbl">wordmark on dark</div></div>
+</body>
+</html>

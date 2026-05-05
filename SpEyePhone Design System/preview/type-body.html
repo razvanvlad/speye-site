@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Body & Caption Type</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px; background: #05060d; font-family: var(--font-body); }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; align-items: baseline; gap: 18px; }
+  .label { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.45); width: 100px; flex-shrink: 0; padding-top: 4px; }
+  .demo { flex: 1; }
+  .overline { color: rgba(255,255,255,0.55); }
+</style>
+</head>
+<body>
+  <div class="stack">
+    <div class="row"><div class="label">.overline / 11</div><div class="demo overline">SECTION 02 — VISION</div></div>
+    <div class="row"><div class="label">.lead / 20</div><div class="demo lead">We are not building an app. We are building a new market.</div></div>
+    <div class="row"><div class="label">body / 16</div><div class="demo body">Live broadcast, bidding, and full audience control — packaged as one product, sold as one new category.</div></div>
+    <div class="row"><div class="label">.caption / 12</div><div class="demo caption">Confidential — investor preview, May 2026.</div></div>
+    <div class="row"><div class="label">.mono / 14</div><div class="demo mono" style="font-size:14px;color:#4ad6ff;">SPEYE — round-A — closed</div></div>
+  </div>
+</body>
+</html>

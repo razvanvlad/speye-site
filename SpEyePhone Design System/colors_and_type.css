@@ -1,0 +1,167 @@
+/* ============================================================
+   SpEyePhone — Colors & Type Foundations
+   Dark premium / cinematic / neon-accented
+   ============================================================ */
+
+/* ---------- Fonts ----------
+   Primary display + UI: Sora (geometric, modern, slightly futuristic — close match to the SpEyePhone wordmark which is custom-italicized geometric sans).
+   Mono: JetBrains Mono.
+   NOTE: No original brand font file was supplied. Sora is a free Google Font substitute. The wordmark in the logo appears to be a custom italic-sliced geometric sans (similar feel to Eurostile / Tesla / Apple display). Please send the source font file if you have one — we will swap it in.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ---------- BRAND PALETTE ---------- */
+  /* Deep space backgrounds */
+  --void:           #000000;          /* pure black, hero-cinema bg */
+  --abyss:          #05060d;          /* near-black, primary surface */
+  --midnight:       #0a0d1a;          /* slightly lifted surface */
+  --deep-blue:      #0f1530;          /* dark navy, secondary surface */
+  --ink:            #141a35;          /* card / panel surface */
+  --ink-2:          #1c2347;          /* hovered card */
+  --hairline:       rgba(255,255,255,0.06);
+  --hairline-strong:rgba(255,255,255,0.12);
+
+  /* Neon accents — taken from the logo gradient */
+  --neon-cyan:      #4ad6ff;          /* electric blue — "Sp" letter */
+  --neon-blue:      #2c7bff;          /* core blue */
+  --neon-violet:    #7a3cff;          /* mid gradient */
+  --neon-magenta:   #d63cff;          /* "Eye" letter */
+  --neon-pink:      #ff3ea5;          /* hot pink — "LIVE" accent */
+
+  /* Glow / aura — used for shadows and outer glows */
+  --glow-blue:      rgba(76,130,255,0.55);
+  --glow-violet:    rgba(150,80,255,0.55);
+  --glow-magenta:   rgba(214,60,255,0.45);
+  --glow-pink:      rgba(255,62,165,0.55);
+
+  /* Text */
+  --fg-1:           #ffffff;          /* primary */
+  --fg-2:           rgba(255,255,255,0.78);   /* secondary */
+  --fg-3:           rgba(255,255,255,0.55);   /* tertiary / captions */
+  --fg-4:           rgba(255,255,255,0.32);   /* disabled / hint */
+  --fg-on-light:    #05060d;          /* when on a light surface */
+
+  /* Semantic */
+  --success:        #2ee6a8;
+  --warning:        #ffb547;
+  --danger:         #ff4d6d;
+  --info:           var(--neon-cyan);
+  --live:           var(--neon-pink); /* the LIVE indicator pink */
+
+  /* Signature gradients */
+  --gradient-brand:    linear-gradient(95deg, #4ad6ff 0%, #2c7bff 25%, #7a3cff 55%, #d63cff 80%, #ff3ea5 100%);
+  --gradient-brand-soft: linear-gradient(95deg, rgba(74,214,255,0.25), rgba(122,60,255,0.25), rgba(255,62,165,0.25));
+  --gradient-hero-bg:  radial-gradient(ellipse 80% 60% at 50% 0%, rgba(122,60,255,0.25) 0%, rgba(44,123,255,0.10) 35%, transparent 70%), #05060d;
+  --gradient-iris:     radial-gradient(circle at 50% 50%, #4ad6ff 0%, #7a3cff 45%, #d63cff 75%, #05060d 100%);
+  --gradient-line:     linear-gradient(90deg, transparent, rgba(214,60,255,0.6), transparent);
+
+  /* ---------- TYPE ---------- */
+  --font-display: 'Sora', 'Inter', system-ui, sans-serif;
+  --font-body:    'Sora', 'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  /* Type scale — display-led, generous on hero */
+  --fs-display-xl: clamp(56px, 9vw, 144px);  /* full-screen hero */
+  --fs-display-l:  clamp(48px, 6vw, 96px);
+  --fs-display-m:  clamp(36px, 4.5vw, 72px);
+  --fs-h1:         clamp(32px, 3.6vw, 56px);
+  --fs-h2:         clamp(26px, 2.6vw, 40px);
+  --fs-h3:         clamp(20px, 1.8vw, 28px);
+  --fs-body-l:     20px;
+  --fs-body:       16px;
+  --fs-body-s:     14px;
+  --fs-caption:    12px;
+  --fs-overline:   11px;
+
+  --lh-display:    1.02;
+  --lh-heading:    1.12;
+  --lh-body:       1.55;
+
+  --tr-tight:      -0.04em;
+  --tr-display:    -0.025em;
+  --tr-heading:    -0.015em;
+  --tr-overline:   0.18em;
+
+  /* ---------- SPACING (4pt base) ---------- */
+  --s-1: 4px;   --s-2: 8px;   --s-3: 12px;  --s-4: 16px;
+  --s-5: 24px;  --s-6: 32px;  --s-7: 48px;  --s-8: 64px;
+  --s-9: 96px;  --s-10: 128px; --s-11: 160px; --s-12: 200px;
+
+  /* ---------- RADII ---------- */
+  --r-xs: 4px;   --r-sm: 8px;   --r-md: 14px;  --r-lg: 20px;
+  --r-xl: 28px;  --r-2xl: 40px; --r-pill: 999px;
+
+  /* ---------- SHADOWS / GLOWS ---------- */
+  --shadow-card:   0 12px 40px rgba(0,0,0,0.55), 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-pop:    0 24px 80px rgba(0,0,0,0.7);
+  --glow-soft:     0 0 32px rgba(122,60,255,0.35);
+  --glow-strong:   0 0 48px rgba(122,60,255,0.55), 0 0 96px rgba(214,60,255,0.25);
+  --glow-cta:      0 0 0 1px rgba(255,255,255,0.08), 0 8px 24px rgba(122,60,255,0.45), 0 0 64px rgba(214,60,255,0.25);
+  --inner-hairline: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+/* ============================================================
+   Base / semantic element styles
+   ============================================================ */
+
+html, body {
+  background: var(--abyss);
+  color: var(--fg-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display / hero */
+.display-xl, h1.hero {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-xl);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-tight);
+  font-weight: 700;
+  text-wrap: balance;
+}
+.display-l { font-family: var(--font-display); font-size: var(--fs-display-l); line-height: var(--lh-display); letter-spacing: var(--tr-display); font-weight: 700; }
+.display-m { font-family: var(--font-display); font-size: var(--fs-display-m); line-height: var(--lh-display); letter-spacing: var(--tr-display); font-weight: 700; }
+
+h1 { font-family: var(--font-display); font-size: var(--fs-h1); line-height: var(--lh-heading); letter-spacing: var(--tr-heading); font-weight: 700; }
+h2 { font-family: var(--font-display); font-size: var(--fs-h2); line-height: var(--lh-heading); letter-spacing: var(--tr-heading); font-weight: 600; }
+h3 { font-family: var(--font-display); font-size: var(--fs-h3); line-height: var(--lh-heading); font-weight: 600; }
+
+p, .body { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg-2); text-wrap: pretty; }
+.lead     { font-size: var(--fs-body-l); line-height: 1.5;  color: var(--fg-2); }
+.caption  { font-size: var(--fs-caption); line-height: 1.4; color: var(--fg-3); }
+
+.overline {
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tr-overline);
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--fg-3);
+}
+
+code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
+
+/* Brand gradient text (for accent words like "LIVE") */
+.gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+/* Subtle outer glow ring for hero visuals */
+.glow-ring { box-shadow: var(--glow-strong); }
+
+/* Hairline divider with gradient */
+.divider-gradient {
+  height: 1px;
+  background: var(--gradient-line);
+  border: 0;
+}
+
+/* Selection */
+::selection { background: var(--neon-magenta); color: white; }

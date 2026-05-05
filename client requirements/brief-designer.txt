@@ -1,0 +1,117 @@
+🎯 BRIEF PENTRU DESIGNER (ROMÂNĂ)
+
+Vrem o pagină de investitori premium pentru SpEyePhone, similară cu conceptul din imagine.
+
+⸻
+
+🔵 STYLE (STIL VIZUAL)
+
+* Dark premium (negru / albastru închis)
+* Accente neon (albastru / mov)
+* Futuristic + cinematic
+* Font modern (stil Apple / Tesla)
+* Minimalist, dar foarte impactant
+
+⸻
+
+🧱 STRUCTURĂ PAGINĂ
+
+1. 🔥 HERO SECTION (prima pagină full screen)
+
+* Text mare (stânga):
+    Nu construim o aplicație.
+    Construim o nouă piață.
+* Vizual puternic (centru / dreapta)
+* 2 butoane:
+    * Acces privat
+    * Vezi viziunea
+
+⸻
+
+2. ⚡ STORY FLOW (scroll)
+
+Pagina trebuie să spună o poveste, nu doar să arate design:
+
+* Problemă → Oportunitate
+* Produs → Cum funcționează
+* Monetizare → Scalare
+* Viziune → Investitori
+
+⸻
+
+3. 💡 INTEGRARE UI (FOARTE IMPORTANT)
+
+* Ecrane reale din aplicație
+* Exemple vizuale (live, bidding, control)
+* Să pară produs real, nu concept abstract
+
+⸻
+
+4. 🌌 ELEMENTE VIZUALE
+
+* Glow effects (lumini neon subtile)
+* Particule de lumină
+* Profunzime (straturi: fundal + foreground)
+* Design aerisit (mult spațiu liber)
+
+⸻
+
+5. 📩 FINAL CTA
+
+* Mesaj puternic:
+
+Viitorul nu va mai fi privit.
+Va fi trăit LIVE.
+
+* Contact
+* Buton: Acces privat
+
+⸻
+
+⚠️ FOARTE IMPORTANT
+
+* NU încărca pagina cu prea mult text
+* Fiecare secțiune = o idee clară
+* Text mare + impact vizual
+* Stil cinematic (ca Apple launch pages)
+
+⸻
+
+📱 MOBILE (CRITIC)
+
+* Design 100% optimizat pentru telefon
+* Text mare, lizibil
+* Butoane clare
+* Scroll fluid
+
+⸻
+
+🔥 OBIECTIVUL PAGINII
+
+Această pagină trebuie să transmită:
+
+❌ Nu este doar o aplicație
+✅ Este o nouă categorie de piață
+
+⸻
+
+🧠 STRATEGIE (IMPORTANT)
+
+Când cineva intră pe pagină:
+
+👉 în 10 secunde trebuie să spună:
+“OK… asta e ceva mare”
+
+👉 în 30 secunde:
+“Vreau să vorbesc cu fondatorul”
+
+⸻
+
+🚀 UPGRADE (RECOMANDAT)
+
+Cere designerului:
+
+* animații subtile (hover, glow)
+* efecte scroll (fade / slide)
+* micro-interacțiuni
+* versiune premium pentru desktop + mobile

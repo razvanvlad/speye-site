@@ -1,0 +1,37 @@
+💻 LEGAL PAGE UI STRUCTURE
+
+HERO SECTION
+
+* Title: Legal & Compliance
+* Subtitle: “Transparent. Secure. Global.”
+
+⸻
+
+LEFT SIDE (sticky menu)
+
+* Terms of Service
+* Privacy Policy
+* Content Moderation
+* Community Guidelines
+* Creator Policy
+* Refund Policy
+* KYC / AML
+
+⸻
+
+RIGHT SIDE
+
+* Scroll sections (smooth scroll)
+* Each section = card UI
+* Icons + separators
+* Clean + premium spacing
+
+⸻
+
+DESIGN STYLE (HYBRID)
+
+* Background: dark gradient (blue / purple)
+* Text: white + light grey
+* Accent: neon blue / purple
+* Font: modern (Inter / SF Pro style)
+* Buttons: subtle glow

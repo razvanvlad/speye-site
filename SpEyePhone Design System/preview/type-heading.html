@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Heading Type</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px; background: #05060d; font-family: var(--font-body); }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; align-items: baseline; gap: 18px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 12px; }
+  .row:last-child { border: 0; }
+  .label { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.45); width: 70px; flex-shrink: 0; }
+  .demo { color: #fff; font-family: var(--font-display); letter-spacing: -0.015em; }
+</style>
+</head>
+<body>
+  <div class="stack">
+    <div class="row"><div class="label">h1 / 56</div><div class="demo" style="font-size:42px; font-weight:700; line-height:1.1;">A new market category.</div></div>
+    <div class="row"><div class="label">h2 / 40</div><div class="demo" style="font-size:32px; font-weight:600; line-height:1.15;">How it works.</div></div>
+    <div class="row"><div class="label">h3 / 28</div><div class="demo" style="font-size:24px; font-weight:600; line-height:1.2;">Live. Bidding. Control.</div></div>
+  </div>
+</body>
+</html>
