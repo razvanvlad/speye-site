@@ -115,7 +115,7 @@ export default function Home() {
   );
 
   return (
-    <div ref={containerRef} className="bg-void min-h-screen text-foreground max-w-[1440px] mx-auto border-x border-white/5 relative">
+    <div ref={containerRef} className="bg-void min-h-screen text-foreground max-w-[1440px] mx-auto relative">
       {/* Top Navigation */}
       <nav className="topnav relative">
         <div className="topnav-brand cursor-pointer flex-shrink-0 z-10">
@@ -175,21 +175,21 @@ export default function Home() {
             </div>
 
             <div className="hero-features">
-              <div className="feature-pill flex items-center gap-3">
+              <div className="feature-pill">
                 <div className="icon"><Globe className="w-8 h-8" /></div>
                 <div>
                   <div className="label">Live Experiences</div>
                   <div className="desc">Anywhere in the World</div>
                 </div>
               </div>
-              <div className="feature-pill flex items-center gap-3">
+              <div className="feature-pill">
                 <div className="icon"><Eye className="w-8 h-8" /></div>
                 <div>
                   <div className="label">Viewers Can Control</div>
                   <div className="desc">In Real Time</div>
                 </div>
               </div>
-              <div className="feature-pill flex items-center gap-3">
+              <div className="feature-pill">
                 <div className="icon"><Shield className="w-8 h-8" /></div>
                 <div>
                   <div className="label">Monetized Access</div>
@@ -367,7 +367,15 @@ export default function Home() {
               </h2>
             </div>
 
-            <div className="diff-eye"><div className="iris2"></div></div>
+            <div className="diff-eye">
+              <Image 
+                src="/05/05-full.webp" 
+                alt="The Difference" 
+                width={300} 
+                height={300} 
+                className="w-full h-auto"
+              />
+            </div>
 
             <div className="diff-features">
               <div className="diff-cell">
