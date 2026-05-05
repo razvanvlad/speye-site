@@ -304,11 +304,11 @@ img { max-width: 100%; display: block; }
   background-size: cover; background-position: center;
   transform: skewX(12deg);
 }
-.opp-tile .ph.t1 { background: linear-gradient(180deg,#3a0a14,#0a020a), radial-gradient(circle at 30% 60%,rgba(255,80,80,0.4),transparent 60%); }
-.opp-tile .ph.t2 { background: linear-gradient(180deg,#1a0033,#000), radial-gradient(circle at 50% 30%,rgba(214,60,255,0.5),transparent 60%); }
-.opp-tile .ph.t3 { background: linear-gradient(180deg,#001a2e,#000), radial-gradient(circle at 60% 40%,rgba(74,214,255,0.35),transparent 60%); }
-.opp-tile .ph.t4 { background: linear-gradient(180deg,#002818,#000), radial-gradient(circle at 50% 50%,rgba(46,230,168,0.35),transparent 60%); }
-.opp-tile .ph.t5 { background: linear-gradient(180deg,#1a0033,#020014), radial-gradient(circle at 50% 30%,rgba(122,60,255,0.5),transparent 60%); }
+.opp-tile .ph.t1 { background-image: url('/02/breaking-news.png'); }
+.opp-tile .ph.t2 { background-image: url('/02/exclusive-access.png'); }
+.opp-tile .ph.t3 { background-image: url('/02/unique-places.png'); }
+.opp-tile .ph.t4 { background-image: url('/02/real-people.png'); }
+.opp-tile .ph.t5 { background-image: url('/02/unfiltered-reality.png'); }
 .opp-tile .cap {
   position: absolute; bottom: 0; left: -10%; right: -10%;
   padding: 10px 20px 12px;

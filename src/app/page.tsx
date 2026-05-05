@@ -240,7 +240,7 @@ export default function Home() {
               </div>
               <div className="opp-tile relative overflow-hidden group">
                 <div className="ph t5"></div>
-                <div className="cap backdrop-blur-md">Global Scale</div>
+                <div className="cap backdrop-blur-md">Unfiltered Reality</div>
               </div>
             </div>
           </div>
