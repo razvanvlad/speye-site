@@ -119,7 +119,7 @@ export default function Home() {
       {/* Top Navigation */}
       <nav className="topnav relative">
         <div className="topnav-brand cursor-pointer flex-shrink-0 z-10">
-          <Image src="/speye-phone-logo-white.png" alt="SpEyePhone" width={180} height={40} className="h-8 w-auto" />
+          <Image src="/speye-phone-logo-white.webp" alt="SpEyePhone" width={180} height={40} className="h-8 w-auto" />
         </div>
         <div className="topnav-links absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center gap-8">
           <a href="#vision" className="hover:text-white transition duration-200">Vision</a>
@@ -163,38 +163,34 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hero-art min-h-[380px] sm:min-h-[440px]">
-              <div className="iris"></div>
-              <div className="floating-phone l flex flex-col justify-between p-3">
-                <div className="flex items-center gap-1 text-[8px] font-bold tracking-widest text-live uppercase">
-                  <span className="w-1.5 h-1.5 rounded-full bg-live block"></span> LIVE
-                </div>
-              </div>
-              <div className="floating-phone r flex flex-col justify-between p-3">
-                <div className="text-[7px] text-white/60 font-mono">REC // 00:14</div>
-              </div>
-              <div className="placeholder-note font-mono text-[9px] tracking-wider text-white/40">
-                PREMIUM CINEMATIC VISION MODE
-              </div>
+            <div className="hero-art relative min-h-[380px] sm:min-h-[440px] flex items-end justify-center overflow-visible">
+              <Image 
+                src="/01/hero-image-speyephone.webp" 
+                alt="SpEyePhone Experience" 
+                width={800}
+                height={600}
+                className="relative z-10 w-full h-auto object-contain pointer-events-none"
+                priority
+              />
             </div>
 
             <div className="hero-features">
               <div className="feature-pill flex items-center gap-3">
-                <div className="icon"><Globe className="w-4 h-4" /></div>
+                <div className="icon"><Globe className="w-8 h-8" /></div>
                 <div>
                   <div className="label">Live Experiences</div>
                   <div className="desc">Anywhere in the World</div>
                 </div>
               </div>
               <div className="feature-pill flex items-center gap-3">
-                <div className="icon"><Eye className="w-4 h-4" /></div>
+                <div className="icon"><Eye className="w-8 h-8" /></div>
                 <div>
                   <div className="label">Viewers Can Control</div>
                   <div className="desc">In Real Time</div>
                 </div>
               </div>
               <div className="feature-pill flex items-center gap-3">
-                <div className="icon"><Shield className="w-4 h-4" /></div>
+                <div className="icon"><Shield className="w-8 h-8" /></div>
                 <div>
                   <div className="label">Monetized Access</div>
                   <div className="desc">For Everyone</div>
@@ -292,32 +288,13 @@ export default function Home() {
             </div>
 
             <div className="how-phone">
-              <div className="scene">
-                <span className="live-tag">
-                  <span className="dot"></span>LIVE · 14,256 watching
-                </span>
-                <span className="viewers">⏱ 00:15</span>
-              </div>
-              <div className="leaderboard">
-                <div className="lb-head text-white/50 tracking-wider font-mono text-[9px] mb-2">
-                  Bidding ends in <b className="text-neon-cyan">00:15</b>
-                </div>
-                <div className="lb-row top mb-1 flex justify-between">
-                  <span className="name text-white/90">Global News</span>
-                  <span className="val text-white">$1,500</span>
-                </div>
-                <div className="lb-row mb-1 flex justify-between">
-                  <span className="name text-white/70">NEWS24</span>
-                  <span className="val text-white">$1,300</span>
-                </div>
-                <div className="lb-row mb-1 flex justify-between">
-                  <span className="name text-white/70">WB News</span>
-                  <span className="val text-white">$1,100</span>
-                </div>
-                <div className="lb-place mt-auto font-bold tracking-tight text-white cursor-pointer">
-                  PLACE BID
-                </div>
-              </div>
+              <Image 
+                src="/03/03-full-size.webp" 
+                alt="How it Works" 
+                width={600} 
+                height={320} 
+                className="w-full h-auto"
+              />
             </div>
           </div>
         </div>
@@ -363,32 +340,13 @@ export default function Home() {
             </div>
 
             <div className="biz-chart">
-              <div className="biz-chart-head">
-                <span className="ttl">Earnings Overview · This Month</span>
-                <span className="top text-white/60 font-medium">Top Earners</span>
-              </div>
-              <div className="biz-chart-row">
-                <div>
-                  <div className="figure">$128,750</div>
-                  <div className="delta">+24.2% vs last month</div>
-                  <svg viewBox="0 0 200 70" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
-                        <stop offset="0%" stopColor="#d63cff" stopOpacity="0.45" />
-                        <stop offset="100%" stopColor="#d63cff" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M0 55 L20 50 L40 52 L60 40 L80 42 L100 30 L120 32 L140 22 L160 18 L180 12 L200 8 L200 70 L0 70 Z" fill="url(#g1)" />
-                    <path d="M0 55 L20 50 L40 52 L60 40 L80 42 L100 30 L120 32 L140 22 L160 18 L180 12 L200 8" fill="none" stroke="#d63cff" strokeWidth="1.8" />
-                  </svg>
-                </div>
-                <div className="biz-leaders">
-                  <div className="row flex justify-between"><span>FashionMax</span><span className="v font-mono">$19,540</span></div>
-                  <div className="row flex justify-between"><span>CityWalker</span><span className="v font-mono">$14,230</span></div>
-                  <div className="row flex justify-between"><span>TravelVibe</span><span className="v font-mono">$12,860</span></div>
-                  <div className="row flex justify-between"><span>LiveHunter</span><span className="v font-mono">$11,420</span></div>
-                </div>
-              </div>
+              <Image 
+                src="/04/04-full-image.webp" 
+                alt="Earnings Overview" 
+                width={600} 
+                height={320} 
+                className="w-full h-auto"
+              />
             </div>
           </div>
         </div>
@@ -470,7 +428,15 @@ export default function Home() {
               </ul>
             </div>
 
-            <div className="scale-map min-h-[190px]"></div>
+            <div className="scale-map">
+              <Image 
+                src="/06/06-full-image.webp" 
+                alt="Global Market Connectivity" 
+                width={800} 
+                height={400} 
+                className="w-full h-auto"
+              />
+            </div>
 
             <div className="scale-stats">
               <div className="scale-stat">
@@ -494,32 +460,27 @@ export default function Home() {
       <section className="band s-future">
         <div className="band-inner">
           <div className="future-grid">
-            <div>
+            <div className="future-text max-w-[340px]">
               <div className="eyebrow">
                 <span className="num">07</span>
                 <span className="bar"></span>
                 <span>The Future</span>
               </div>
               <h2 className="section-title">
-                Building the Infrastructure of <span className="accent">Live Reality</span>.
+                The Infrastructure of <span className="accent">Live Reality</span>
               </h2>
-              <p className="section-sub">
+              <p className="section-desc mt-6">
                 From real-time news to exclusive experiences, SpEyePhone becomes the global layer for live human connection.
               </p>
             </div>
-            <div className="future-images">
-              <div className="future-img-card">
-                <div className="img-fill fi1"></div>
-                <div className="img-cap">Breaking News Live</div>
-              </div>
-              <div className="future-img-card">
-                <div className="img-fill fi2"></div>
-                <div className="img-cap">Exclusive Events</div>
-              </div>
-              <div className="future-img-card">
-                <div className="img-fill fi3"></div>
-                <div className="img-cap">Global Creators</div>
-              </div>
+            <div className="future-image-wide">
+              <Image 
+                src="/07/07-full-image.webp" 
+                alt="Infrastructure of Live Reality" 
+                width={1200} 
+                height={500} 
+                className="w-full h-auto rounded-2xl border border-white/10"
+              />
             </div>
           </div>
         </div>
@@ -586,7 +547,7 @@ export default function Home() {
               <a href="https://speyephone.com" target="_blank" className="contact-link"><Globe className="w-5 h-5" /> speyephone.com</a>
             </div>
             <div className="cta-logo">
-              <Image src="/speye-phone-logo-white.png" alt="SpEyePhone" width={160} height={36} className="h-8 w-auto opacity-80" />
+              <Image src="/speye-phone-logo-white.webp" alt="SpEyePhone" width={160} height={36} className="h-8 w-auto opacity-80" />
             </div>
           </div>
         </div>
