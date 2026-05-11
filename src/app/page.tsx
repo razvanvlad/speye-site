@@ -117,8 +117,8 @@ export default function Home() {
   return (
     <div ref={containerRef} className="bg-void min-h-screen text-foreground max-w-[1440px] mx-auto relative">
       {/* Top Navigation */}
-      <nav className="topnav relative">
-        <div className="topnav-brand cursor-pointer flex-shrink-0 z-10">
+      <nav className="topnav relative flex flex-col md:flex-row items-center gap-4 md:gap-0">
+        <div className="topnav-brand cursor-pointer flex-shrink-0 z-10 w-full md:w-auto flex justify-center md:justify-start">
           <Image src="/speye-phone-logo-white.webp" alt="SpEyePhone" width={180} height={40} className="h-8 w-auto" />
         </div>
         <div className="topnav-links absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center gap-8">
@@ -128,8 +128,8 @@ export default function Home() {
           <a href="#biz" className="hover:text-white transition duration-200">Business</a>
           <a href="#inv" className="hover:text-white transition duration-200">Investors</a>
         </div>
-        <div className="z-10 flex-shrink-0">
-          <a href="#foot" className="btn btn-primary text-xs flex items-center gap-1.5 py-2 px-4">
+        <div className="z-10 flex-shrink-0 w-full md:w-auto flex justify-center md:justify-end">
+          <a href="#foot" className="btn btn-primary text-[10px] md:text-xs flex items-center gap-1 md:gap-1.5 py-1.5 md:py-2 px-3 md:px-4">
             Request Private Access <ArrowRight className="arrow w-3 h-3" />
           </a>
         </div>
@@ -146,35 +146,35 @@ export default function Home() {
                 <span className="bar"></span>
                 <span>The Vision</span>
               </div>
-              <h1 className="font-extrabold text-white leading-none">
+              <h1 className="font-extrabold text-white">
                 We're Not Building an App.
-                <span className="accent block mt-1">We're Building a New Market.</span>
+                <span className="accent block">We're Building a New Market.</span>
               </h1>
               <p className="sub text-lg text-white/70 max-w-sm mt-4">
                 Real-time. Controlled. Monetized.
               </p>
-              <div className="hero-ctas mt-8">
-                <a href="#foot" className="btn btn-primary flex items-center">
+              <div className="hero-ctas mt-8 flex flex-col sm:flex-row items-center gap-4">
+                <a href="#foot" className="btn btn-primary flex items-center justify-center w-full sm:w-fit">
                   Request Private Access <ArrowRight className="arrow w-4 h-4 ml-1" />
                 </a>
-                <button className="btn btn-ghost flex items-center">
+                <button className="btn btn-ghost flex items-center justify-center w-full sm:w-fit">
                   <Film className="w-4 h-4 mr-1.5" /> Watch Vision
                 </button>
               </div>
             </div>
 
-            <div className="hero-art relative flex items-end justify-center overflow-visible">
+            <div className="hero-art relative flex items-end justify-center overflow-visible order-last md:order-none mt-12 md:mt-0">
               <Image 
                 src="/01/hero-image-speyephone.webp" 
                 alt="SpEyePhone Experience" 
                 width={800}
                 height={600}
-                className="relative z-10 w-full h-auto object-contain pointer-events-none"
+                className="relative z-10 w-full h-auto object-contain pointer-events-none -mb-20 md:mb-0"
                 priority
               />
             </div>
 
-            <div className="hero-features">
+            <div className="hero-features flex flex-col sm:flex-row gap-4 mt-12 md:mt-0">
               <div className="feature-pill">
                 <div className="icon"><Globe className="w-8 h-8" /></div>
                 <div>
@@ -314,22 +314,22 @@ export default function Home() {
               <div className="biz-icons">
                 <div className="biz-icon">
                   <div className="ic"><Timer className="w-8 h-8" /></div>
-                  <span className="how-arrow hidden md:block" style={{position:'absolute',right:'-22px',top:'36px'}}>→</span>
+                  <span className="how-arrow">→</span>
                   <div className="lbl"><b>Pay-per-minute</b> sessions</div>
                 </div>
-                <div className="biz-icon" style={{position:'relative'}}>
+                <div className="biz-icon">
                   <div className="ic"><Heart className="w-8 h-8" /></div>
-                  <span className="how-arrow hidden md:block" style={{position:'absolute',right:'-22px',top:'36px'}}>→</span>
+                  <span className="how-arrow">→</span>
                   <div className="lbl"><b>Tips &amp;</b> Requests</div>
                 </div>
-                <div className="biz-icon" style={{position:'relative'}}>
+                <div className="biz-icon">
                   <div className="ic"><Crown className="w-8 h-8" /></div>
-                  <span className="how-arrow hidden md:block" style={{position:'absolute',right:'-22px',top:'36px'}}>→</span>
+                  <span className="how-arrow">→</span>
                   <div className="lbl"><b>Premium</b> Access</div>
                 </div>
-                <div className="biz-icon" style={{position:'relative'}}>
+                <div className="biz-icon">
                   <div className="ic"><Zap className="w-8 h-8" /></div>
-                  <span className="how-arrow hidden md:block" style={{position:'absolute',right:'-22px',top:'36px'}}>→</span>
+                  <span className="how-arrow">→</span>
                   <div className="lbl"><b>Media Bidding</b> System</div>
                 </div>
                 <div className="biz-icon">
@@ -467,9 +467,9 @@ export default function Home() {
       {/* 07 FUTURE */}
       <section className="band s-future">
         <div className="band-inner">
-          <div className="future-grid">
-            <div className="future-text max-w-[340px]">
-              <div className="eyebrow">
+          <div className="future-grid flex flex-col items-center text-center md:text-left md:grid md:grid-cols-[1fr_2fr]">
+            <div className="future-title-wrapper">
+              <div className="eyebrow flex justify-center md:justify-start">
                 <span className="num">07</span>
                 <span className="bar"></span>
                 <span>The Future</span>
@@ -477,11 +477,9 @@ export default function Home() {
               <h2 className="section-title">
                 The Infrastructure of <span className="accent">Live Reality</span>
               </h2>
-              <p className="section-desc mt-6">
-                From real-time news to exclusive experiences, SpEyePhone becomes the global layer for live human connection.
-              </p>
             </div>
-            <div className="future-image-wide">
+            
+            <div className="future-image-wide my-8 md:my-0">
               <Image 
                 src="/07/07-full-image.webp" 
                 alt="Infrastructure of Live Reality" 
@@ -489,6 +487,12 @@ export default function Home() {
                 height={500} 
                 className="w-full h-auto rounded-2xl border border-white/10"
               />
+            </div>
+
+            <div className="future-desc-wrapper max-w-[480px] md:max-w-none">
+              <p className="section-desc mt-0 md:mt-6 text-white/70">
+                From real-time news to exclusive experiences, SpEyePhone becomes the global layer for live human connection.
+              </p>
             </div>
           </div>
         </div>
@@ -515,17 +519,17 @@ export default function Home() {
 
             <div className="inv-cards">
               <div className="inv-card">
-                <div className="ic"><MoveUpRight className="w-8 h-8" /></div>
+                <div className="icon-box"><MoveUpRight className="w-8 h-8" /></div>
                 <div className="ttl">High Growth Market</div>
                 <div className="body">Massive global demand for real-time content and interactive experiences.</div>
               </div>
               <div className="inv-card">
-                <div className="ic"><Lock className="w-8 h-8" /></div>
+                <div className="icon-box"><Lock className="w-8 h-8" /></div>
                 <div className="ttl">Scalable &amp; Defensible</div>
                 <div className="body">Unique technology and network effects create a strong competitive moat.</div>
               </div>
               <div className="inv-card">
-                <div className="ic"><Sparkles className="w-8 h-8" /></div>
+                <div className="icon-box"><Sparkles className="w-8 h-8" /></div>
                 <div className="ttl">Long-Term Vision</div>
                 <div className="body">Building a category-defining platform with global impact and returns.</div>
               </div>
@@ -554,7 +558,7 @@ export default function Home() {
               <a href="mailto:contact@speyephone.com" className="contact-link"><Mail className="w-5 h-5" /> contact@speyephone.com</a>
               <a href="https://speyephone.com" target="_blank" className="contact-link"><Globe className="w-5 h-5" /> speyephone.com</a>
             </div>
-            <div className="cta-logo">
+            <div className="cta-logo flex justify-center md:justify-end">
               <Image src="/speye-phone-logo-white.webp" alt="SpEyePhone" width={160} height={36} className="h-8 w-auto opacity-80" />
             </div>
           </div>
