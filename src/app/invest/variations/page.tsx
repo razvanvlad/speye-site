@@ -173,37 +173,43 @@ export default function VariationsPage() {
               <div className="relative z-10 w-full max-w-[960px] grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                 
                 {/* Left Column (3-span): TAM/SAM/SOM badge cards */}
-                <div className="md:col-span-3 flex flex-col gap-6 order-2 md:order-1">
+                <div className="md:col-span-3 flex flex-col gap-2 order-2 md:order-1 border-t md:border-t-0 border-white/10 pt-6 md:pt-0">
                   {/* TAM Item */}
-                  <div className="flex items-center gap-3.5 p-3.5 rounded-xl border border-white/5 bg-[#0a0d1a]/50 hover:bg-[#0a0d1a] transition-all duration-300 group">
-                    <div className="w-10 h-10 rounded-full border border-cyan-500/30 bg-cyan-500/5 flex items-center justify-center text-cyan-400 shrink-0">
-                      <BarChart2 className="w-4 h-4" />
+                  <div className="flex items-center gap-4 py-4 border-b border-white/10 group transition-all duration-300">
+                    <div className="w-14 h-14 rounded-full border-2 border-[#2c7bff] bg-[#2c7bff]/5 flex items-center justify-center text-[#4ad6ff] shadow-[0_0_15px_rgba(44,123,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                      <BarChart2 className="w-6 h-6" />
                     </div>
                     <div>
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 font-bold mb-0.5">TAM: $75B</div>
-                      <div className="text-[10px] text-white/40 leading-tight">Monetized Market</div>
+                      <div className="text-sm font-bold text-[#4ad6ff] tracking-tight mb-1 font-sans">TAM: $75B</div>
+                      <div className="text-[11px] text-white/70 leading-normal font-sans">
+                        Monetized Live<br />Streaming Market
+                      </div>
                     </div>
                   </div>
 
                   {/* SAM Item */}
-                  <div className="flex items-center gap-3.5 p-3.5 rounded-xl border border-white/5 bg-[#0a0d1a]/50 hover:bg-[#0a0d1a] transition-all duration-300 group">
-                    <div className="w-10 h-10 rounded-full border border-purple-500/30 bg-purple-500/5 flex items-center justify-center text-purple-400 shrink-0">
-                      <Users className="w-4 h-4" />
+                  <div className="flex items-center gap-4 py-4 border-b border-white/10 group transition-all duration-300">
+                    <div className="w-14 h-14 rounded-full border-2 border-[#7a3cff] bg-[#7a3cff]/5 flex items-center justify-center text-[#7a3cff] shadow-[0_0_15px_rgba(122,60,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                      <Users className="w-6 h-6" />
                     </div>
                     <div>
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-purple-400 font-bold mb-0.5">SAM: $45B</div>
-                      <div className="text-[10px] text-white/40 leading-tight">Interactive Segment</div>
+                      <div className="text-sm font-bold text-[#7a3cff] tracking-tight mb-1 font-sans">SAM: $45B</div>
+                      <div className="text-[11px] text-white/70 leading-normal font-sans">
+                        Interactive<br />Streaming Segment
+                      </div>
                     </div>
                   </div>
 
                   {/* SOM Item */}
-                  <div className="flex items-center gap-3.5 p-3.5 rounded-xl border border-white/5 bg-[#0a0d1a]/50 hover:bg-[#0a0d1a] transition-all duration-300 group">
-                    <div className="w-10 h-10 rounded-full border border-pink-500/30 bg-pink-500/5 flex items-center justify-center text-pink-400 shrink-0">
-                      <Target className="w-4 h-4" />
+                  <div className="flex items-center gap-4 py-4 border-b border-white/10 group transition-all duration-300">
+                    <div className="w-14 h-14 rounded-full border-2 border-[#ff3ea5] bg-[#ff3ea5]/5 flex items-center justify-center text-[#ff3ea5] shadow-[0_0_15px_rgba(255,62,165,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                      <Target className="w-6 h-6" />
                     </div>
                     <div>
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-pink-400 font-bold mb-0.5">SOM: $15B</div>
-                      <div className="text-[10px] text-white/40 leading-tight">Controlled Niche</div>
+                      <div className="text-sm font-bold text-[#ff3ea5] tracking-tight mb-1 font-sans">SOM: $15B</div>
+                      <div className="text-[11px] text-white/70 leading-normal font-sans">
+                        Controlled Streaming<br />Niche
+                      </div>
                     </div>
                   </div>
                 </div>

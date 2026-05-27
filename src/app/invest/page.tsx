@@ -687,37 +687,43 @@ export default function InvestPage() {
           {/* Grid Layout (Perfect Symmetrical Sizing: 3-6-3) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fade-in">
             {/* Left Side: TAM/SAM/SOM badges */}
-            <div className="lg:col-span-3 flex flex-col gap-8 order-2 lg:order-1">
+            <div className="lg:col-span-3 flex flex-col gap-2 order-2 lg:order-1">
               {/* TAM Item */}
-              <div className="flex items-center gap-4 p-4 rounded-xl border border-white/5 bg-[#0a0d1a]/40 hover:bg-[#0a0d1a]/80 transition-all duration-300 group">
-                <div className="w-12 h-12 rounded-full border border-[#2c7bff]/30 bg-[#2c7bff]/5 flex items-center justify-center text-[#4ad6ff] shadow-[0_0_15px_rgba(44,123,255,0.15)] group-hover:scale-110 transition-transform">
-                  <BarChart2 className="w-5 h-5" />
+              <div className="flex items-center gap-5 py-5 border-b border-white/10 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#2c7bff] bg-[#2c7bff]/5 flex items-center justify-center text-[#4ad6ff] shadow-[0_0_20px_rgba(44,123,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <BarChart2 className="w-7 h-7 md:w-9 md:h-9" />
                 </div>
                 <div>
-                  <div className="text-xs font-mono uppercase tracking-wider text-[#4ad6ff] font-bold mb-0.5">TAM: $75B</div>
-                  <div className="text-xs text-white/50 leading-tight">Monetized Live Streaming Market</div>
+                  <div className="text-base md:text-lg lg:text-xl font-bold text-[#4ad6ff] tracking-tight mb-1 font-sans">TAM: $75B</div>
+                  <div className="text-xs sm:text-sm text-white/70 leading-normal font-sans">
+                    Monetized Live<br />Streaming Market
+                  </div>
                 </div>
               </div>
 
               {/* SAM Item */}
-              <div className="flex items-center gap-4 p-4 rounded-xl border border-white/5 bg-[#0a0d1a]/40 hover:bg-[#0a0d1a]/80 transition-all duration-300 group">
-                <div className="w-12 h-12 rounded-full border border-[#7a3cff]/30 bg-[#7a3cff]/5 flex items-center justify-center text-[#7a3cff] shadow-[0_0_15px_rgba(122,60,255,0.15)] group-hover:scale-110 transition-transform">
-                  <Users className="w-5 h-5" />
+              <div className="flex items-center gap-5 py-5 border-b border-white/10 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#7a3cff] bg-[#7a3cff]/5 flex items-center justify-center text-[#7a3cff] shadow-[0_0_20px_rgba(122,60,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <Users className="w-7 h-7 md:w-9 md:h-9" />
                 </div>
                 <div>
-                  <div className="text-xs font-mono uppercase tracking-wider text-[#7a3cff] font-bold mb-0.5">SAM: $45B</div>
-                  <div className="text-xs text-white/50 leading-tight">Interactive Streaming Segment</div>
+                  <div className="text-base md:text-lg lg:text-xl font-bold text-[#7a3cff] tracking-tight mb-1 font-sans">SAM: $45B</div>
+                  <div className="text-xs sm:text-sm text-white/70 leading-normal font-sans">
+                    Interactive<br />Streaming Segment
+                  </div>
                 </div>
               </div>
 
               {/* SOM Item */}
-              <div className="flex items-center gap-4 p-4 rounded-xl border border-white/5 bg-[#0a0d1a]/40 hover:bg-[#0a0d1a]/80 transition-all duration-300 group">
-                <div className="w-12 h-12 rounded-full border border-[#ff3ea5]/30 bg-[#ff3ea5]/5 flex items-center justify-center text-[#ff3ea5] shadow-[0_0_15px_rgba(255,62,165,0.15)] group-hover:scale-110 transition-transform">
-                  <Target className="w-5 h-5" />
+              <div className="flex items-center gap-5 py-5 border-b border-white/10 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#ff3ea5] bg-[#ff3ea5]/5 flex items-center justify-center text-[#ff3ea5] shadow-[0_0_20px_rgba(255,62,165,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <Target className="w-7 h-7 md:w-9 md:h-9" />
                 </div>
                 <div>
-                  <div className="text-xs font-mono uppercase tracking-wider text-[#ff3ea5] font-bold mb-0.5">SOM: $15B</div>
-                  <div className="text-xs text-white/50 leading-tight">Controlled Streaming Niche</div>
+                  <div className="text-base md:text-lg lg:text-xl font-bold text-[#ff3ea5] tracking-tight mb-1 font-sans">SOM: $15B</div>
+                  <div className="text-xs sm:text-sm text-white/70 leading-normal font-sans">
+                    Controlled Streaming<br />Niche
+                  </div>
                 </div>
               </div>
             </div>
@@ -865,50 +871,50 @@ export default function InvestPage() {
           </div>
 
           {/* Bottom Card Row */}
-          <div className="mt-10 rounded-2xl border border-[#2c7bff]/15 bg-[#0a0d1a]/60 backdrop-blur-md px-6 py-5 shadow-[0_0_30px_rgba(44,123,255,0.03),inset_0_0_15px_rgba(44,123,255,0.02)]">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-center">
+          <div className="mt-10 rounded-2xl border border-[#2c7bff]/15 bg-[#0a0d1a]/60 backdrop-blur-md px-8 py-8 shadow-[0_0_30px_rgba(44,123,255,0.03),inset_0_0_15px_rgba(44,123,255,0.02)]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-center">
               
               {/* Early Position */}
-              <div className="flex items-center gap-4">
-                <div className="w-11 h-11 rounded-xl border border-[#2c7bff]/20 bg-[#2c7bff]/5 flex items-center justify-center text-[#4ad6ff] shrink-0 shadow-[0_0_10px_rgba(44,123,255,0.1)]">
-                  <Rocket className="w-5 h-5" />
+              <div className="flex items-center gap-5 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#2c7bff] bg-[#2c7bff]/5 flex items-center justify-center text-[#4ad6ff] shadow-[0_0_20px_rgba(44,123,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <Rocket className="w-7 h-7 md:w-9 md:h-9" />
                 </div>
                 <div>
-                  <h4 className="text-[11px] font-mono font-bold text-[#4ad6ff] tracking-wider uppercase mb-0.5">EARLY POSITION</h4>
-                  <p className="text-[11px] text-white/50 leading-snug">Be part of a category defining the future.</p>
+                  <h4 className="text-xs sm:text-sm md:text-base font-mono font-bold text-[#4ad6ff] tracking-wider uppercase mb-1">EARLY POSITION</h4>
+                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-sans">Be part of a category defining the future.</p>
                 </div>
               </div>
 
               {/* Massive Scale */}
-              <div className="flex items-center gap-4">
-                <div className="w-11 h-11 rounded-xl border border-[#7a3cff]/20 bg-[#7a3cff]/5 flex items-center justify-center text-[#7a3cff] shrink-0 shadow-[0_0_10px_rgba(122,60,255,0.1)]">
-                  <TrendingUp className="w-5 h-5" />
+              <div className="flex items-center gap-5 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#7a3cff] bg-[#7a3cff]/5 flex items-center justify-center text-[#7a3cff] shadow-[0_0_20px_rgba(122,60,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <TrendingUp className="w-7 h-7 md:w-9 md:h-9" />
                 </div>
                 <div>
-                  <h4 className="text-[11px] font-mono font-bold text-[#7a3cff] tracking-wider uppercase mb-0.5">MASSIVE SCALE</h4>
-                  <p className="text-[11px] text-white/50 leading-snug">Tap into a multi-billion dollar global market.</p>
+                  <h4 className="text-xs sm:text-sm md:text-base font-mono font-bold text-[#7a3cff] tracking-wider uppercase mb-1">MASSIVE SCALE</h4>
+                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-sans">Tap into a multi-billion dollar global market.</p>
                 </div>
               </div>
 
               {/* Strong Economic Moat */}
-              <div className="flex items-center gap-4">
-                <div className="w-11 h-11 rounded-xl border border-[#ff3ea5]/20 bg-[#ff3ea5]/5 flex items-center justify-center text-[#ff3ea5] shrink-0 shadow-[0_0_10px_rgba(255,62,165,0.1)]">
-                  <Gem className="w-5 h-5" />
+              <div className="flex items-center gap-5 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#ff3ea5] bg-[#ff3ea5]/5 flex items-center justify-center text-[#ff3ea5] shadow-[0_0_20px_rgba(255,62,165,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <Gem className="w-7 h-7 md:w-9 md:h-9" />
                 </div>
                 <div>
-                  <h4 className="text-[11px] font-mono font-bold text-[#ff3ea5] tracking-wider uppercase mb-0.5">STRONG ECONOMIC MOAT</h4>
-                  <p className="text-[11px] text-white/50 leading-snug">Built on real utility, real demand, real revenue.</p>
+                  <h4 className="text-xs sm:text-sm md:text-base font-mono font-bold text-[#ff3ea5] tracking-wider uppercase mb-1">ECONOMIC MOAT</h4>
+                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-sans">Built on real utility, real demand, real revenue.</p>
                 </div>
               </div>
 
               {/* Sustainable Advantage */}
-              <div className="flex items-center gap-4">
-                <div className="w-11 h-11 rounded-xl border border-[#2c7bff]/20 bg-[#2c7bff]/5 flex items-center justify-center text-[#2c7bff] shrink-0 shadow-[0_0_10px_rgba(44,123,255,0.1)]">
-                  <Shield className="w-5 h-5" />
+              <div className="flex items-center gap-5 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#2c7bff] bg-[#2c7bff]/5 flex items-center justify-center text-[#2c7bff] shadow-[0_0_20px_rgba(44,123,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <Shield className="w-7 h-7 md:w-9 md:h-9" />
                 </div>
                 <div>
-                  <h4 className="text-[11px] font-mono font-bold text-[#2c7bff] tracking-wider uppercase mb-0.5">SUSTAINABLE ADVANTAGE</h4>
-                  <p className="text-[11px] text-white/50 leading-snug">Proprietary technology, network effects, and brand.</p>
+                  <h4 className="text-xs sm:text-sm md:text-base font-mono font-bold text-[#2c7bff] tracking-wider uppercase mb-1">SUSTAINABLE</h4>
+                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-sans">Proprietary tech, network effects, and brand.</p>
                 </div>
               </div>
 
