@@ -165,7 +165,7 @@ export default function Home() {
 
             <div className="hero-art relative flex items-end justify-center overflow-visible order-last md:order-none mt-12 md:mt-0">
               <Image 
-                src="/01/hero-image-speyephone.webp" 
+                src="/01/hero-image-speyephone.png" 
                 alt="SpEyePhone Experience" 
                 width={800}
                 height={600}
