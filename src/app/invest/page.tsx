@@ -202,12 +202,12 @@ function PaymentModal({ tier, onClose }: { tier: Tier; onClose: () => void }) {
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-white/10 px-8 pt-5 gap-1">
+        <div className="flex justify-center sm:justify-start border-b border-white/10 px-2 sm:px-8 pt-5 gap-1 sm:gap-2 overflow-x-auto scrollbar-hide">
           {tabs.map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs font-bold uppercase tracking-wider transition-all ${
+              className={`flex items-center justify-center text-center gap-2 px-3 sm:px-4 py-2.5 rounded-t-lg text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
                 activeTab === tab
                   ? 'text-white border-b-2 -mb-px'
                   : 'text-white/40 hover:text-white/70'
@@ -476,11 +476,11 @@ export default function InvestPage() {
         </div>
 
         {/* Pricing Tiers Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-8 md:gap-4 mb-16">
           {tiers.map((tier) => (
             <div
               key={tier.name}
-              className={`relative flex flex-col p-4 rounded-2xl border transition-all duration-300 hover:-translate-y-2 group ${tier.popular ? 'bg-[#141a35] scale-105 z-10 shadow-[0_0_40px_rgba(255,193,7,0.15)]' : 'bg-[#0a0d1a] hover:bg-[#141a35]'}`}
+              className={`relative flex flex-col p-6 md:p-4 w-full max-w-[340px] mx-auto md:max-w-none rounded-2xl border transition-all duration-300 hover:-translate-y-2 group ${tier.popular ? 'bg-[#141a35] scale-105 z-10 shadow-[0_0_40px_rgba(255,193,7,0.15)]' : 'bg-[#0a0d1a] hover:bg-[#141a35]'}`}
               style={{
                 borderColor: tier.popular ? tier.color : 'rgba(255,255,255,0.1)',
                 boxShadow: tier.popular ? `0 0 20px ${tier.color}40, inset 0 0 20px ${tier.color}10` : 'none',
@@ -605,46 +605,48 @@ export default function InvestPage() {
         {/* Footer Assurances */}
         <div className="flex flex-col gap-3 pt-5 pb-4 border-t border-white/10">
 
-          <div className="flex flex-col xl:flex-row items-center justify-center gap-10 xl:gap-14 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md px-6 py-5 w-full">
+          <div className="flex flex-col xl:flex-row items-center justify-center gap-8 xl:gap-14 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md px-4 sm:px-6 py-8 xl:py-5 w-full overflow-hidden">
             
             {/* SECURE & TRUSTED */}
-            <div className="flex items-center gap-4 shrink-0 mb-6 xl:mb-0">
-              <div className="flex items-center gap-4">
+            <div className="flex flex-col xl:flex-row items-center gap-6 xl:gap-4 w-full xl:w-auto">
+              <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4">
                 <ShieldCheck className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
                 <div>
                   <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">SECURE & TRUSTED</h4>
-                  <p className="text-[11px] text-white/50 leading-tight">All payments are securely<br/>processed by Stripe.</p>
+                  <p className="text-[11px] text-white/50 leading-tight">All payments are securely<br className="hidden sm:block"/>processed by Stripe.</p>
                 </div>
               </div>
               <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0 mx-2" />
-              <div className="flex items-center gap-3 flex-nowrap">
-                <Image src="/payments/stripe-icon.svg" alt="Stripe" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
-                <Image src="/payments/visa-logo.svg" alt="Visa" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
-                <Image src="/payments/Mastercard-logo.svg" alt="Mastercard" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
-                <Image src="/payments/apple-pay-svgrepo-com.svg" alt="Apple Pay" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
-                <Image src="/payments/google-pay.svg" alt="Google Pay" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
+              <div className="flex flex-wrap items-center justify-center gap-4 xl:gap-5 w-full xl:w-auto px-2 xl:px-0">
+                <img src="/payments/stripe-icon.svg" alt="Stripe" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
+                <img src="/payments/visa-logo.svg" alt="Visa" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
+                <img src="/payments/Mastercard-logo.svg" alt="Mastercard" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
+                <img src="/payments/apple-pay-svgrepo-com.svg" alt="Apple Pay" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
+                <img src="/payments/google-pay.svg" alt="Google Pay" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
               </div>
             </div>
 
             <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0" />
+            <div className="xl:hidden w-full max-w-[200px] h-px bg-white/10" />
 
             {/* AUTOMATIC CERTIFICATE */}
-            <div className="flex items-center gap-4 shrink-0 mb-6 xl:mb-0">
+            <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4 w-full xl:w-auto justify-center xl:justify-start">
               <Award className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
               <div>
                 <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">AUTOMATIC CERTIFICATE</h4>
-                <p className="text-[11px] text-white/50 leading-tight">Receive your personalized investor<br/>certificate instantly after payment.</p>
+                <p className="text-[11px] text-white/50 leading-tight">Receive your personalized investor<br className="hidden sm:block"/>certificate instantly after payment.</p>
               </div>
             </div>
 
             <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0" />
+            <div className="xl:hidden w-full max-w-[200px] h-px bg-white/10" />
 
             {/* SAFE & COMPLIANT */}
-            <div className="flex items-center gap-4 shrink-0">
+            <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4 w-full xl:w-auto justify-center xl:justify-start">
               <LockKeyhole className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
               <div>
                 <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">SAFE & COMPLIANT</h4>
-                <p className="text-[11px] text-white/50 leading-tight">Your investment is protected with<br/>legal agreements and compliance.</p>
+                <p className="text-[11px] text-white/50 leading-tight">Your investment is protected with<br className="hidden sm:block"/>legal agreements and compliance.</p>
               </div>
             </div>
 
