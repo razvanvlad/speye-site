@@ -86,7 +86,7 @@ const tiers = [
   },
   {
     name: "PREMIUM PARTNER",
-    price: "€50,000",
+    price: "€25,000",
     equity: "1.40%",
     equityLabel: "EQUITY",
     color: "#ffc107",
@@ -104,7 +104,7 @@ const tiers = [
   },
   {
     name: "EXECUTIVE PARTNER",
-    price: "€100,000",
+    price: "€50,000",
     equity: "3.00%",
     equityLabel: "EQUITY",
     color: "#ff4d4d",
@@ -122,7 +122,7 @@ const tiers = [
   },
   {
     name: "FOUNDING PARTNER",
-    price: "€250,000+",
+    price: "€100,000+",
     equity: "Custom Strategic Allocation",
     equityLabel: "NEGOTIATED TERMS",
     color: "#d63cff",
@@ -149,6 +149,7 @@ function PaymentModal({ tier, onClose }: { tier: Tier; onClose: () => void }) {
   const tabs: Tab[] = tier.hasCard ? ["card", "bank", "crypto"] : ["bank", "crypto"];
   const [activeTab, setActiveTab] = useState<Tab>(tabs[0]);
   const [copied, setCopied] = useState<string | null>(null);
+  const [hoveredBtn, setHoveredBtn] = useState(false);
 
   const copy = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
@@ -246,13 +247,21 @@ function PaymentModal({ tier, onClose }: { tier: Tier; onClose: () => void }) {
                 href={tier.stripeUrl!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all hover:brightness-110 active:scale-95"
+                onMouseEnter={() => setHoveredBtn(true)}
+                onMouseLeave={() => setHoveredBtn(false)}
+                className="w-full py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 active:scale-95"
                 style={{
-                  background: `linear-gradient(90deg, ${tier.color}50, ${tier.color}90)`,
-                  boxShadow: `0 4px 20px ${tier.color}30`,
-                  border: `1px solid ${tier.color}60`,
+                  background: hoveredBtn
+                    ? `linear-gradient(90deg, ${tier.color}90, ${tier.color})`
+                    : `linear-gradient(90deg, ${tier.color}40, ${tier.color}80)`,
+                  boxShadow: hoveredBtn
+                    ? `0 0 28px ${tier.color}cc, 0 0 60px ${tier.color}55, 0 6px 20px ${tier.color}80`
+                    : `0 4px 15px ${tier.color}25`,
+                  border: `1px solid ${tier.color}`,
                   color: 'white',
                   textDecoration: 'none',
+                  transform: hoveredBtn ? 'translateY(-2px) scale(1.02)' : 'none',
+                  transition: 'all 0.2s ease',
                 }}
               >
                 CONTINUE TO SECURE PAYMENT <ArrowRight className="w-4 h-4" />
