@@ -394,9 +394,6 @@ export default function InvestPage() {
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12">
-          <p className="text-[10px] tracking-[0.25em] uppercase text-white/20 font-mono mb-5 select-none">
-            Limited to 10 Strategic Founding Partners Worldwide
-          </p>
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.03] text-white/50 text-[11px] font-semibold tracking-[0.2em] uppercase mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-white/30 inline-block" />
             BY INVITATION ONLY
@@ -416,34 +413,41 @@ export default function InvestPage() {
 
         {/* Stats Grid & Progress */}
         <div className="flex flex-col lg:flex-row gap-6 mb-16">
-          <div className="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md">
-            <div className="flex flex-col items-start gap-2 border-r border-white/5 last:border-0 pr-4">
-              <div className="flex items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-wider">
-                <Clock className="w-4 h-4 text-cyan-400" />
-                TOTAL RAISE
-              </div>
-              <div className="text-2xl font-display font-bold">€500,000</div>
+          <div className="flex-1 flex flex-col gap-6 p-6 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md">
+            
+            <div className="text-[11px] tracking-[0.2em] uppercase text-white font-semibold font-mono text-center lg:text-left border-b border-white/5 pb-4">
+              Limited to 10 Strategic Founding Partners Worldwide
             </div>
-            <div className="flex flex-col items-start gap-2 border-r border-white/5 last:border-0 pr-4 pl-4 lg:pl-0">
-              <div className="flex items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-wider">
-                <Users className="w-4 h-4 text-blue-400" />
-                PRIVATE EQUITY ALLOCATION
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="flex flex-col items-start gap-2 border-r border-white/5 last:border-0 pr-4">
+                <div className="flex items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-wider">
+                  <Clock className="w-4 h-4 text-cyan-400" />
+                  TOTAL RAISE
+                </div>
+                <div className="text-2xl font-display font-bold">€500,000</div>
               </div>
-              <div className="text-2xl font-display font-bold">20%</div>
-            </div>
-            <div className="flex flex-col items-start gap-2 border-r border-white/5 last:border-0 pr-4 pt-4 lg:pt-0 lg:pl-4">
-              <div className="flex items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4 text-purple-400" />
-                VALUATION (POST-MONEY)
+              <div className="flex flex-col items-start gap-2 border-r border-white/5 last:border-0 pr-4 pl-4 lg:pl-0">
+                <div className="flex items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-wider">
+                  <Users className="w-4 h-4 text-blue-400" />
+                  PRIVATE EQUITY ALLOCATION
+                </div>
+                <div className="text-2xl font-display font-bold">20%</div>
               </div>
-              <div className="text-2xl font-display font-bold">€2,500,000</div>
-            </div>
-            <div className="flex flex-col items-start gap-2 pt-4 lg:pt-0 pl-4 lg:pl-4">
-              <div className="flex items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-wider">
-                <CalendarCheck className="w-4 h-4 text-green-400" />
-                ROUND STATUS
+              <div className="flex flex-col items-start gap-2 border-r border-white/5 last:border-0 pr-4 pt-4 lg:pt-0 lg:pl-4">
+                <div className="flex items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-wider">
+                  <ShieldCheck className="w-4 h-4 text-purple-400" />
+                  VALUATION (POST-MONEY)
+                </div>
+                <div className="text-2xl font-display font-bold">€2,500,000</div>
               </div>
-              <div className="text-xl font-display font-bold text-green-400">PRIVATE ROUND</div>
+              <div className="flex flex-col items-start gap-2 pt-4 lg:pt-0 pl-4 lg:pl-4">
+                <div className="flex items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-wider">
+                  <CalendarCheck className="w-4 h-4 text-green-400" />
+                  ROUND STATUS
+                </div>
+                <div className="text-xl font-display font-bold text-green-400">PRIVATE ROUND</div>
+              </div>
             </div>
           </div>
 
