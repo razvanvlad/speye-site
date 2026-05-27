@@ -129,8 +129,8 @@ export default function Home() {
           <a href="#inv" className="hover:text-white transition duration-200">Investors</a>
         </div>
         <div className="z-10 flex-shrink-0 w-full md:w-auto flex justify-center md:justify-end">
-          <a href="#foot" className="btn btn-primary text-[10px] md:text-xs flex items-center gap-1 md:gap-1.5 py-1.5 md:py-2 px-3 md:px-4">
-            Request Private Access <ArrowRight className="arrow w-3 h-3" />
+          <a href="/invest" className="btn btn-primary text-[10px] md:text-xs flex items-center gap-1 md:gap-1.5 py-1.5 md:py-2 px-3 md:px-4">
+            Early Invest <ArrowRight className="arrow w-3 h-3" />
           </a>
         </div>
       </nav>
@@ -154,8 +154,8 @@ export default function Home() {
                 Real-time. Controlled. Monetized.
               </p>
               <div className="hero-ctas mt-8 flex flex-col sm:flex-row items-center gap-4">
-                <a href="#foot" className="btn btn-primary flex items-center justify-center w-full sm:w-fit">
-                  Request Private Access <ArrowRight className="arrow w-4 h-4 ml-1" />
+                <a href="/invest" className="btn btn-primary flex items-center justify-center w-full sm:w-fit">
+                  Early Invest <ArrowRight className="arrow w-4 h-4 ml-1" />
                 </a>
                 <button className="btn btn-ghost flex items-center justify-center w-full sm:w-fit">
                   <Film className="w-4 h-4 mr-1.5" /> Watch Vision
@@ -552,7 +552,7 @@ export default function Home() {
               <p className="sub">SpEyePhone — A new market category.</p>
             </div>
             <div className="cta-col">
-              <a href="#foot" className="btn btn-primary w-fit">Request Private Access <ArrowRight className="arrow w-4 h-4" /></a>
+              <a href="/invest" className="btn btn-primary w-fit">Early Invest <ArrowRight className="arrow w-4 h-4" /></a>
             </div>
             <div className="cta-contact">
               <a href="mailto:contact@speyephone.com" className="contact-link"><Mail className="w-5 h-5" /> contact@speyephone.com</a>

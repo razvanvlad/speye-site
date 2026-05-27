@@ -1,11 +1,20 @@
 "use client";
 
 import { useState } from 'react';
-import { Lock, Clock, Users, ShieldCheck, CalendarCheck, Check, Shield, Award, LockKeyhole, ArrowRight, User, TrendingUp, Target, Gem, Briefcase, Crown, Copy, X, Building2 } from 'lucide-react';
+import Image from 'next/image';
+import {
+  Lock, Clock, Users, ShieldCheck, CalendarCheck, CheckCircle2, Shield, Award,
+  LockKeyhole, ArrowRight, User, TrendingUp, Target, Gem, Briefcase,
+  Crown, Copy, X, Building2, CreditCard, FileText,
+} from 'lucide-react';
+
+/* ─────────────────────────────── CONSTANTS ─────────────────────────────── */
 
 const BANK_INFO = {
   company: "SC BETRADER PROFESSIONAL S.R.L",
   address: "Bulevardul Independenței Nr. 26/37, Maramureș, Romania",
+  bank: "Intesa Sanpaolo Bank",
+  bankAddress: "Bulevardul Dimitrie Cantermir 1, 040231 București",
   ibans: [
     { currency: "RON", iban: "RO08WBAN0245F2462546R001" },
     { currency: "EUR", iban: "RO62WBAN0245F2462546EU01" },
@@ -13,255 +22,413 @@ const BANK_INFO = {
   ],
 };
 
+const CRYPTO_INFO = {
+  symbol: "USDt",
+  network: "TRC20",
+  address: "TSMUKqCiUkvvCsRQhLbtZ9nhEr7pZyC4HZ",
+  qr: "/payments/USDt-TRC20.jpeg",
+};
+
 const tiers = [
   {
     name: "ENTRY PARTNER",
-    price: "€1,000",
-    equity: "0.05%",
+    price: "$1,000",
+    equity: "0.10%",
+    equityLabel: "EQUITY",
     color: "#00d2ff",
-    icon: <User className="w-5 h-5" />,
+    icon: <User className="w-7 h-7" />,
     features: [
-      "Access to early investor updates",
-      "Welcome package",
-      "Quarterly newsletter"
+      "Access to investor updates",
+      "Founding member status",
+      "Quarterly reports",
+      "Early product access",
     ],
     popular: false,
-    paymentType: "stripe",
-    stripeUrl: "https://buy.stripe.com/PLACEHOLDER_1000",
+    hasCard: true,
+    stripeUrl: "https://buy.stripe.com/aFaaEQ9Ll3iyd5n4yQ9MY01",
+    cta: "BECOME INVESTOR",
   },
   {
     name: "GROWTH PARTNER",
-    price: "€5,000",
-    equity: "0.25%",
+    price: "$5,000",
+    equity: "0.22%",
+    equityLabel: "EQUITY",
     color: "#2c7bff",
-    icon: <TrendingUp className="w-5 h-5" />,
+    icon: <TrendingUp className="w-7 h-7" />,
     features: [
-      "All Entry Partner benefits",
-      "Priority updates",
-      "Behind-the-scenes content"
+      "All Entry benefits",
+      "Priority communication",
+      "Behind-the-scenes development updates",
+      "Private investor newsletter",
     ],
     popular: false,
-    paymentType: "stripe",
-    stripeUrl: "https://buy.stripe.com/PLACEHOLDER_5000",
+    hasCard: true,
+    stripeUrl: "https://buy.stripe.com/cNicMY4r1bP41mF6GY9MY02",
+    cta: "BECOME INVESTOR",
   },
   {
     name: "STRATEGIC PARTNER",
-    price: "€10,000",
-    equity: "0.50%",
+    price: "$10,000",
+    equity: "0.65%",
+    equityLabel: "EQUITY",
     color: "#7a3cff",
-    icon: <Target className="w-5 h-5" />,
+    icon: <Target className="w-7 h-7" />,
     features: [
-      "All Growth Partner benefits",
-      "Early access to new features",
-      "Invitations to private AMA sessions"
+      "All Growth benefits",
+      "Early access to future features",
+      "Invitations to private online sessions",
+      "Strategic partner status",
     ],
     popular: false,
-    paymentType: "stripe",
-    stripeUrl: "https://buy.stripe.com/PLACEHOLDER_10000",
+    hasCard: true,
+    stripeUrl: "https://buy.stripe.com/eVqcMYbTt9GW8P7fdu9MY03",
+    cta: "BECOME INVESTOR",
   },
   {
     name: "PREMIUM PARTNER",
-    price: "€25,000",
-    equity: "1.25%",
+    price: "€50,000",
+    equity: "1.40%",
+    equityLabel: "EQUITY",
     color: "#ffc107",
-    icon: <Gem className="w-5 h-5" />,
+    icon: <Gem className="w-7 h-7" />,
     features: [
-      "All Strategic Partner benefits",
+      "All Strategic benefits",
       "Private investor group access",
-      "Priority communication",
-      "Exclusive updates"
+      "Priority founder communication",
+      "Exclusive project updates",
     ],
     popular: true,
-    paymentType: "bank",
+    hasCard: false,
     stripeUrl: null,
+    cta: "BECOME INVESTOR",
   },
   {
     name: "EXECUTIVE PARTNER",
-    price: "€50,000",
-    equity: "2.50%",
+    price: "€100,000",
+    equity: "3.00%",
+    equityLabel: "EQUITY",
     color: "#ff4d4d",
-    icon: <Briefcase className="w-5 h-5" />,
+    icon: <Briefcase className="w-7 h-7" />,
     features: [
-      "All Premium Partner benefits",
-      "Direct communication channel",
+      "All Premium benefits",
+      "Direct founder communication",
       "Strategic business updates",
-      "Potential co-marketing opportunities"
+      "Potential co-marketing opportunities",
     ],
     popular: false,
-    paymentType: "bank",
+    hasCard: false,
     stripeUrl: null,
+    cta: "BECOME INVESTOR",
   },
   {
     name: "FOUNDING PARTNER",
-    price: "€100,000",
-    equity: "5.00%",
+    price: "€250,000+",
+    equity: "Custom Strategic Allocation",
+    equityLabel: "NEGOTIATED TERMS",
     color: "#d63cff",
-    icon: <Crown className="w-5 h-5" />,
+    icon: <Crown className="w-7 h-7" />,
     features: [
-      "All Executive Partner benefits",
       "Founding Circle status",
       "Potential advisory involvement",
-      "Invitation to special events & dinners"
+      "Invitation to private events & dinners",
+      "Direct strategic participation",
     ],
     popular: false,
-    paymentType: "bank",
+    hasCard: false,
     stripeUrl: null,
-  }
+    cta: "BY SELECTION ONLY",
+  },
 ];
 
-function BankModal({ tier, onClose }: { tier: typeof tiers[0]; onClose: () => void }) {
+type Tier = typeof tiers[0];
+type Tab = "card" | "bank" | "crypto";
+
+/* ────────────────────────────── MODAL ────────────────────────────────────── */
+
+function PaymentModal({ tier, onClose }: { tier: Tier; onClose: () => void }) {
+  const tabs: Tab[] = tier.hasCard ? ["card", "bank", "crypto"] : ["bank", "crypto"];
+  const [activeTab, setActiveTab] = useState<Tab>(tabs[0]);
   const [copied, setCopied] = useState<string | null>(null);
 
-  const copy = (text: string, label: string) => {
+  const copy = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
-    setCopied(label);
+    setCopied(key);
     setTimeout(() => setCopied(null), 2000);
+  };
+
+  const tabLabel: Record<Tab, string> = {
+    card: "Card",
+    bank: "Bank Transfer",
+    crypto: "Crypto",
+  };
+
+  const tabIcon: Record<Tab, React.ReactNode> = {
+    card: <CreditCard className="w-4 h-4" />,
+    bank: <Building2 className="w-4 h-4" />,
+    crypto: <Image src="/payments/usdt-icon.svg" alt="USDT" width={16} height={16} />,
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Backdrop */}
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
-      {/* Modal */}
       <div
-        className="relative w-full max-w-lg rounded-2xl border bg-[#0a0d1a] p-8 shadow-2xl"
-        style={{ borderColor: `${tier.color}40`, boxShadow: `0 0 40px ${tier.color}20` }}
+        className="relative w-full max-w-lg rounded-2xl border bg-[#0a0d1a] shadow-2xl overflow-hidden"
+        style={{ borderColor: `${tier.color}40`, boxShadow: `0 0 60px ${tier.color}15` }}
       >
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-white/40 hover:text-white/80 transition-colors"
+        {/* Modal header */}
+        <div
+          className="flex items-center justify-between px-8 pt-7 pb-5 border-b border-white/10"
+          style={{ background: `linear-gradient(135deg, ${tier.color}08, transparent)` }}
         >
-          <X className="w-5 h-5" />
-        </button>
-
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-6">
-          <div
-            className="w-10 h-10 rounded-full flex items-center justify-center"
-            style={{ backgroundColor: `${tier.color}15`, color: tier.color, border: `1px solid ${tier.color}40` }}
-          >
-            <Building2 className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="text-[11px] uppercase tracking-widest font-mono" style={{ color: tier.color }}>
-              Bank Transfer
-            </div>
-            <div className="text-lg font-display font-bold">{tier.name} — {tier.price}</div>
-          </div>
-        </div>
-
-        <p className="text-sm text-white/50 mb-6 leading-relaxed">
-          Please transfer <strong className="text-white">{tier.price}</strong> to the account below and mention your full name and email in the payment reference. We will confirm your investment within 24–48 hours.
-        </p>
-
-        {/* Company Info */}
-        <div className="rounded-xl border border-white/10 bg-white/5 p-4 mb-4">
-          <div className="text-[10px] uppercase tracking-widest text-white/40 mb-1 font-mono">Beneficiary</div>
-          <div className="text-sm font-semibold text-white">{BANK_INFO.company}</div>
-          <div className="text-xs text-white/50 mt-0.5">{BANK_INFO.address}</div>
-        </div>
-
-        {/* IBANs */}
-        <div className="flex flex-col gap-3 mb-6">
-          {BANK_INFO.ibans.map(({ currency, iban }) => (
+          <div className="flex items-center gap-3">
             <div
-              key={currency}
-              className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 group"
+              className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
+              style={{ backgroundColor: `${tier.color}15`, color: tier.color, border: `1px solid ${tier.color}40` }}
             >
-              <div>
-                <div className="text-[10px] uppercase tracking-widest font-mono mb-1" style={{ color: tier.color }}>{currency}</div>
-                <div className="text-sm font-mono tracking-wider text-white">{iban}</div>
-              </div>
-              <button
-                onClick={() => copy(iban, currency)}
-                className="ml-4 p-2 rounded-lg border border-white/10 text-white/40 hover:text-white hover:border-white/30 transition-all shrink-0"
-                title="Copy IBAN"
-              >
-                {copied === currency ? (
-                  <Check className="w-4 h-4 text-green-400" />
-                ) : (
-                  <Copy className="w-4 h-4" />
-                )}
-              </button>
+              {tier.icon}
             </div>
+            <div>
+              <div className="text-[11px] uppercase tracking-widest font-mono mb-0.5" style={{ color: tier.color }}>
+                Investment — {tier.price}
+              </div>
+              <div className="text-base font-display font-bold leading-tight">{tier.name}</div>
+            </div>
+          </div>
+          <button onClick={onClose} className="text-white/30 hover:text-white/70 transition-colors ml-4 shrink-0">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Tabs */}
+        <div className="flex border-b border-white/10 px-8 pt-5 gap-1">
+          {tabs.map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs font-bold uppercase tracking-wider transition-all ${
+                activeTab === tab
+                  ? 'text-white border-b-2 -mb-px'
+                  : 'text-white/40 hover:text-white/70'
+              }`}
+              style={activeTab === tab ? { borderColor: tier.color, color: tier.color } : {}}
+            >
+              {tabIcon[tab]}
+              {tabLabel[tab]}
+            </button>
           ))}
         </div>
 
-        {/* Note */}
-        <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4 text-xs text-yellow-200/70 leading-relaxed">
-          <strong className="text-yellow-300">Important:</strong> Include your full name and e-mail address in the transfer reference. After payment, please email us at{" "}
-          <a href="mailto:invest@seyephone.com" className="underline text-yellow-300/80 hover:text-yellow-300">invest@seyephone.com</a>{" "}
-          to expedite your confirmation.
+        {/* Tab content */}
+        <div className="px-8 py-7 overflow-y-auto max-h-[60vh]">
+
+          {/* ── CARD TAB ── */}
+          {activeTab === "card" && tier.hasCard && (
+            <div className="flex flex-col items-center text-center gap-6">
+              <div className="w-16 h-16 rounded-2xl flex items-center justify-center"
+                style={{ backgroundColor: `${tier.color}10`, border: `1px solid ${tier.color}30` }}>
+                <CreditCard className="w-8 h-8" style={{ color: tier.color }} />
+              </div>
+              <div>
+                <p className="text-white/70 text-sm leading-relaxed mb-4">
+                  Secure payment of <strong className="text-white">{tier.price}</strong> via Stripe.
+                </p>
+                {/* Card logos */}
+                <div className="flex items-center justify-center gap-4 flex-wrap">
+                  <Image src="/payments/stripe-icon.svg" alt="Stripe" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
+                  <Image src="/payments/visa-logo.svg" alt="Visa" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
+                  <Image src="/payments/Mastercard-logo.svg" alt="Mastercard" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
+                  <Image src="/payments/apple-pay-svgrepo-com.svg" alt="Apple Pay" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
+                  <Image src="/payments/google-pay.svg" alt="Google Pay" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
+                </div>
+              </div>
+              <a
+                href={tier.stripeUrl!}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all hover:brightness-110 active:scale-95"
+                style={{
+                  background: `linear-gradient(90deg, ${tier.color}50, ${tier.color}90)`,
+                  boxShadow: `0 4px 20px ${tier.color}30`,
+                  border: `1px solid ${tier.color}60`,
+                  color: 'white',
+                  textDecoration: 'none',
+                }}
+              >
+                CONTINUE TO SECURE PAYMENT <ArrowRight className="w-4 h-4" />
+              </a>
+              <p className="text-[10px] text-white/25 uppercase tracking-widest font-mono">
+                Powered by Stripe · SSL Encrypted
+              </p>
+            </div>
+          )}
+
+          {/* ── BANK TRANSFER TAB ── */}
+          {activeTab === "bank" && (
+            <div className="flex flex-col gap-4">
+              <p className="text-sm text-white/50 leading-relaxed">
+                Transfer <strong className="text-white">{tier.price}</strong> to the account below. Include your full name and email in the reference.
+              </p>
+
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+                <div className="text-[10px] uppercase tracking-widest text-white/40 mb-1 font-mono">Beneficiary</div>
+                <div className="text-sm font-semibold text-white">{BANK_INFO.company}</div>
+                <div className="text-xs text-white/50 mt-0.5">{BANK_INFO.address}</div>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+                <div className="text-[10px] uppercase tracking-widest text-white/40 mb-1 font-mono">Bank</div>
+                <div className="text-sm font-semibold text-white">{BANK_INFO.bank}</div>
+                <div className="text-xs text-white/50 mt-0.5">{BANK_INFO.bankAddress}</div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                {BANK_INFO.ibans.map(({ currency, iban }) => (
+                  <div key={currency} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+                    <div>
+                      <div className="text-[10px] uppercase tracking-widest font-mono mb-1" style={{ color: tier.color }}>{currency}</div>
+                      <div className="text-sm font-mono tracking-wider text-white">{iban}</div>
+                    </div>
+                    <button
+                      onClick={() => copy(iban, currency)}
+                      className="ml-4 p-2 rounded-lg border border-white/10 text-white/40 hover:text-white hover:border-white/30 transition-all shrink-0"
+                    >
+                      {copied === currency ? <CheckCircle2 className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4 text-xs text-yellow-200/70 leading-relaxed">
+                <strong className="text-yellow-300">Important:</strong> After transfer, email us at{" "}
+                <a href="mailto:contact@speyephone.com" className="underline text-yellow-300/80 hover:text-yellow-300">
+                  contact@speyephone.com
+                </a>{" "}
+                with your name and payment reference.
+              </div>
+            </div>
+          )}
+
+          {/* ── CRYPTO TAB ── */}
+          {activeTab === "crypto" && (
+            <div className="flex flex-col gap-4">
+              <p className="text-sm text-white/50 leading-relaxed text-center">
+                Send the equivalent of <strong className="text-white">{tier.price}</strong> in{" "}
+                <strong className="text-white">{CRYPTO_INFO.symbol}</strong> on the{" "}
+                <strong className="text-white">{CRYPTO_INFO.network}</strong> network only.
+              </p>
+
+              <div className="flex justify-center">
+                <div className="p-3 bg-white rounded-2xl shadow-lg">
+                  <Image
+                    src={CRYPTO_INFO.qr}
+                    alt="USDt TRC20 QR Code"
+                    width={160}
+                    height={160}
+                    className="rounded-xl"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-center">
+                <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-green-500/10 border border-green-500/30 text-green-400 flex items-center gap-1.5">
+                  <Image src="/payments/usdt-icon.svg" alt="USDT" width={14} height={14} />
+                  {CRYPTO_INFO.network} · {CRYPTO_INFO.symbol}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+                <div className="overflow-hidden">
+                  <div className="text-[10px] uppercase tracking-widest font-mono mb-1" style={{ color: tier.color }}>Wallet Address</div>
+                  <div className="text-xs font-mono tracking-wider text-white break-all">{CRYPTO_INFO.address}</div>
+                </div>
+                <button
+                  onClick={() => copy(CRYPTO_INFO.address, "wallet")}
+                  className="ml-4 p-2 rounded-lg border border-white/10 text-white/40 hover:text-white hover:border-white/30 transition-all shrink-0"
+                >
+                  {copied === "wallet" ? <CheckCircle2 className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+                </button>
+              </div>
+
+              <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4 text-xs text-yellow-200/70 leading-relaxed">
+                <strong className="text-yellow-300">Important:</strong> Only send {CRYPTO_INFO.symbol} on the{" "}
+                <strong className="text-yellow-200">{CRYPTO_INFO.network}</strong> network. Wrong network = lost funds.
+                After sending, email your transaction hash to{" "}
+                <a href="mailto:contact@speyephone.com" className="underline text-yellow-300/80 hover:text-yellow-300">
+                  contact@speyephone.com
+                </a>.
+              </div>
+            </div>
+          )}
+
         </div>
       </div>
     </div>
   );
 }
 
+/* ──────────────────────────────── PAGE ──────────────────────────────────── */
+
 export default function InvestPage() {
-  const [bankTier, setBankTier] = useState<typeof tiers[0] | null>(null);
+  const [activeTier, setActiveTier] = useState<Tier | null>(null);
+  const [hoveredTier, setHoveredTier] = useState<string | null>(null);
 
   return (
     <div className="min-h-screen bg-[#05060d] text-white font-sans selection:bg-[#7a3cff] selection:text-white pb-20 relative overflow-hidden">
 
-      {/* Background Glow Effects */}
       <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-500/10 blur-[150px] pointer-events-none" />
       <div className="absolute top-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-500/10 blur-[150px] pointer-events-none" />
 
-      {/* Bank Transfer Modal */}
-      {bankTier && <BankModal tier={bankTier} onClose={() => setBankTier(null)} />}
+      {activeTier && <PaymentModal tier={activeTier} onClose={() => setActiveTier(null)} />}
 
-      {/* Container */}
       <div className="max-w-[1440px] mx-auto px-6 pt-16 relative z-10">
 
-        {/* Header Area */}
+        {/* Header */}
         <div className="flex flex-col items-center text-center mb-12">
-
+          <p className="text-[10px] tracking-[0.25em] uppercase text-white/20 font-mono mb-5 select-none">
+            Limited to 10 Strategic Founding Partners Worldwide
+          </p>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.03] text-white/50 text-[11px] font-semibold tracking-[0.2em] uppercase mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-white/30 inline-block" />
+            BY INVITATION ONLY
+            <span className="w-1.5 h-1.5 rounded-full bg-white/30 inline-block" />
+          </div>
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-xs font-semibold tracking-widest uppercase mb-6 shadow-[0_0_20px_rgba(44,123,255,0.2)]">
             <Lock className="w-3.5 h-3.5" />
             PRIVATE EARLY INVESTMENT ROUND
           </div>
-
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight">
             CHOOSE YOUR <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500">PARTNER TIER</span>
           </h1>
-
           <p className="text-white/60 max-w-2xl text-lg md:text-xl">
-            Join the Founding Circle of SpEyePhone and secure your equity position before the public launch.
+            Join the Founding Circle of SpEyePhone and secure your strategic position before the public launch.
           </p>
         </div>
 
         {/* Stats Grid & Progress */}
         <div className="flex flex-col lg:flex-row gap-6 mb-16">
-
-          {/* Left Stats */}
           <div className="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md">
-
             <div className="flex flex-col items-start gap-2 border-r border-white/5 last:border-0 pr-4">
               <div className="flex items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-wider">
                 <Clock className="w-4 h-4 text-cyan-400" />
-                TOTAL ALLOCATED
+                TOTAL RAISE
               </div>
-              <div className="text-2xl font-display font-bold">€1,000,000</div>
+              <div className="text-2xl font-display font-bold">€500,000</div>
             </div>
-
             <div className="flex flex-col items-start gap-2 border-r border-white/5 last:border-0 pr-4 pl-4 lg:pl-0">
               <div className="flex items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-wider">
                 <Users className="w-4 h-4 text-blue-400" />
-                EQUITY AVAILABLE
+                PRIVATE EQUITY ALLOCATION
               </div>
-              <div className="text-2xl font-display font-bold">50%</div>
+              <div className="text-2xl font-display font-bold">20%</div>
             </div>
-
             <div className="flex flex-col items-start gap-2 border-r border-white/5 last:border-0 pr-4 pt-4 lg:pt-0 lg:pl-4">
               <div className="flex items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-wider">
                 <ShieldCheck className="w-4 h-4 text-purple-400" />
                 VALUATION (POST-MONEY)
               </div>
-              <div className="text-2xl font-display font-bold">€2,000,000</div>
+              <div className="text-2xl font-display font-bold">€2,500,000</div>
             </div>
-
             <div className="flex flex-col items-start gap-2 pt-4 lg:pt-0 pl-4 lg:pl-4">
               <div className="flex items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-wider">
                 <CalendarCheck className="w-4 h-4 text-green-400" />
@@ -269,45 +436,34 @@ export default function InvestPage() {
               </div>
               <div className="text-xl font-display font-bold text-green-400">PRIVATE ROUND</div>
             </div>
-
           </div>
 
-          {/* Right Progress Card */}
           <div className="w-full lg:w-[320px] shrink-0 p-6 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md flex flex-col justify-center">
-            <div className="flex items-center justify-between mb-4">
-              <div className="text-xs font-mono uppercase text-blue-400 tracking-wider font-semibold">INVESTMENT PROGRESS</div>
-            </div>
-
+            <div className="text-xs font-mono uppercase text-blue-400 tracking-wider font-semibold mb-4">INVESTMENT PROGRESS</div>
             <div className="flex items-center gap-6">
-              {/* Progress Circle Visual */}
               <div className="relative w-20 h-20 shrink-0">
                 <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
                   <circle cx="50" cy="50" r="40" fill="transparent" stroke="rgba(255,255,255,0.1)" strokeWidth="8" />
                   <circle cx="50" cy="50" r="40" fill="transparent" stroke="#2c7bff" strokeWidth="8" strokeDasharray="251.2" strokeDashoffset={251.2 * (1 - 0.32)} strokeLinecap="round" />
                 </svg>
-                <div className="absolute inset-0 flex items-center justify-center font-display font-bold text-xl">
-                  32%
-                </div>
+                <div className="absolute inset-0 flex items-center justify-center font-display font-bold text-xl">32%</div>
               </div>
-
               <div className="flex flex-col gap-2">
                 <div>
-                  <div className="text-sm font-semibold">€320,000</div>
+                  <div className="text-sm font-semibold">€160,000</div>
                   <div className="text-xs text-white/50">already allocated</div>
                 </div>
                 <div>
-                  <div className="text-sm font-semibold">€680,000</div>
+                  <div className="text-sm font-semibold">€340,000</div>
                   <div className="text-xs text-white/50">remaining</div>
                 </div>
               </div>
             </div>
-
             <div className="mt-4 w-full h-1 bg-white/10 rounded-full overflow-hidden">
               <div className="h-full bg-gradient-to-r from-blue-500 to-purple-500 w-[32%]" />
             </div>
-            <div className="mt-2 text-[11px] text-center text-white/40 uppercase tracking-widest">Limited spots available!</div>
+            <div className="mt-2 text-[11px] text-center text-white/40 uppercase tracking-widest">Limited spots available</div>
           </div>
-
         </div>
 
         {/* Pricing Tiers Grid */}
@@ -315,7 +471,7 @@ export default function InvestPage() {
           {tiers.map((tier) => (
             <div
               key={tier.name}
-              className={`relative flex flex-col p-6 rounded-2xl border transition-all duration-300 hover:-translate-y-2 group ${tier.popular ? 'bg-[#141a35] scale-105 z-10 shadow-[0_0_40px_rgba(255,193,7,0.15)]' : 'bg-[#0a0d1a] hover:bg-[#141a35]'}`}
+              className={`relative flex flex-col p-4 rounded-2xl border transition-all duration-300 hover:-translate-y-2 group ${tier.popular ? 'bg-[#141a35] scale-105 z-10 shadow-[0_0_40px_rgba(255,193,7,0.15)]' : 'bg-[#0a0d1a] hover:bg-[#141a35]'}`}
               style={{
                 borderColor: tier.popular ? tier.color : 'rgba(255,255,255,0.1)',
                 boxShadow: tier.popular ? `0 0 20px ${tier.color}40, inset 0 0 20px ${tier.color}10` : 'none',
@@ -330,7 +486,6 @@ export default function InvestPage() {
                 </div>
               )}
 
-              {/* Hover Glow on normal tiers */}
               {!tier.popular && (
                 <div
                   className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
@@ -338,109 +493,152 @@ export default function InvestPage() {
                 />
               )}
 
+              {/* Tier header */}
               <div className="flex flex-col items-center text-center mb-6 pb-6 border-b border-white/10 relative z-10">
                 <div
-                  className="w-12 h-12 rounded-full border mb-4 flex items-center justify-center text-2xl"
-                  style={{ borderColor: `${tier.color}40`, backgroundColor: `${tier.color}10`, color: tier.color, boxShadow: `0 0 15px ${tier.color}20` }}
+                  className="w-16 h-16 rounded-full border mb-4 flex items-center justify-center"
+                  style={{ borderColor: `${tier.color}50`, backgroundColor: `${tier.color}12`, color: tier.color, boxShadow: `0 0 24px ${tier.color}30` }}
                 >
                   {tier.icon}
                 </div>
                 <h3 className="text-[13px] font-bold uppercase tracking-wider mb-4" style={{ color: tier.color }}>{tier.name}</h3>
                 <div className="text-3xl font-display font-bold mb-3">{tier.price}</div>
-                <div className="text-lg font-bold" style={{ color: tier.color }}>{tier.equity}</div>
-                <div className="text-[10px] text-white/50 uppercase tracking-widest mt-1">EQUITY</div>
+                <div
+                  className={`font-bold ${tier.equity === "Custom Strategic Allocation" ? "text-sm text-center leading-tight" : "text-lg"}`}
+                  style={{ color: tier.color }}
+                >
+                  {tier.equity}
+                </div>
+                <div className="text-[10px] text-white/50 uppercase tracking-widest mt-1">{tier.equityLabel}</div>
               </div>
 
+              {/* Features */}
               <ul className="flex-1 flex flex-col gap-4 mb-8 relative z-10">
                 {tier.features.map((feature, idx) => (
                   <li key={idx} className="flex gap-3 text-[13px] text-white/70 leading-snug">
-                    <Check className="w-4 h-4 shrink-0 mt-0.5" style={{ color: tier.color }} />
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: tier.color }} />
                     {feature}
                   </li>
                 ))}
               </ul>
 
-              {/* CTA Button */}
-              {tier.paymentType === "stripe" ? (
-                <a
-                  href={tier.stripeUrl!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2 transition-all relative z-10 hover:brightness-110 active:scale-95"
-                  style={{
-                    background: `linear-gradient(90deg, ${tier.color}40, ${tier.color}80)`,
-                    boxShadow: `0 4px 15px ${tier.color}30`,
-                    border: `1px solid ${tier.color}60`,
-                    color: 'white',
-                    textDecoration: 'none',
-                  }}
-                >
-                  PAY WITH CARD <ArrowRight className="w-4 h-4" />
-                </a>
-              ) : (
+              {/* Single CTA */}
+              <div className="relative z-10">
                 <button
-                  onClick={() => setBankTier(tier)}
-                  className="w-full py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2 transition-all relative z-10 hover:brightness-110 active:scale-95"
+                  onClick={() => setActiveTier(tier)}
+                  onMouseEnter={() => setHoveredTier(tier.name)}
+                  onMouseLeave={() => setHoveredTier(null)}
+                  className="w-full py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2 active:scale-95"
                   style={{
-                    background: `linear-gradient(90deg, ${tier.color}40, ${tier.color}80)`,
-                    boxShadow: `0 4px 15px ${tier.color}30`,
-                    border: `1px solid ${tier.color}60`,
+                    background: hoveredTier === tier.name
+                      ? `linear-gradient(90deg, ${tier.color}90, ${tier.color})`
+                      : `linear-gradient(90deg, ${tier.color}40, ${tier.color}80)`,
+                    boxShadow: hoveredTier === tier.name
+                      ? `0 0 28px ${tier.color}cc, 0 0 60px ${tier.color}55, 0 6px 20px ${tier.color}80`
+                      : `0 4px 15px ${tier.color}25`,
+                    border: `1px solid ${tier.color}`,
+                    color: 'white',
+                    transform: hoveredTier === tier.name ? 'translateY(-2px) scale(1.02)' : 'none',
+                    transition: 'all 0.2s ease',
                   }}
                 >
-                  BANK TRANSFER <Building2 className="w-4 h-4" />
+                  {tier.cta} <ArrowRight className="w-4 h-4" />
                 </button>
-              )}
 
-              {/* Payment method badge */}
-              <div className="mt-3 text-center relative z-10">
-                <span className="text-[10px] text-white/30 uppercase tracking-widest font-mono">
-                  {tier.paymentType === "stripe" ? "💳 Card / Apple Pay / Google Pay" : "🏦 Wire Transfer"}
-                </span>
+                {/* Payment method hint */}
+                <div className="mt-3 flex items-center justify-center gap-3 flex-nowrap whitespace-nowrap">
+                  {tier.hasCard && (
+                    <span className="text-[9px] text-white/70 font-mono uppercase tracking-wide">💳 Card</span>
+                  )}
+                  {tier.hasCard && <span className="text-white/20 text-[9px]">·</span>}
+                  <span className="text-[9px] text-white/70 font-mono uppercase tracking-wide">🏦 Bank</span>
+                  <span className="text-white/20 text-[9px]">·</span>
+                  <span className="text-[9px] text-white/70 font-mono uppercase tracking-wide flex items-center gap-1">
+                    <Image src="/payments/usdt-icon.svg" alt="USDT" width={10} height={10} />
+                    Crypto
+                  </span>
+                </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Footer Assurances */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-8 border-t border-white/10">
-
-          <div className="flex items-start gap-4">
-            <Shield className="w-8 h-8 text-blue-400 shrink-0" />
+        {/* Contract Download Notice */}
+        <div className="mb-8 rounded-2xl border border-blue-500/20 bg-blue-500/[0.04] p-6 flex flex-col sm:flex-row items-center justify-between gap-5">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center shrink-0">
+              <FileText className="w-6 h-6 text-blue-400" />
+            </div>
             <div>
-              <h4 className="text-xs font-mono uppercase text-white/80 tracking-wider mb-1">SECURE & TRUSTED</h4>
-              <p className="text-xs text-white/50 mb-3">Card payments securely processed by Stripe. Bank transfers via verified IBAN accounts.</p>
-              <div className="flex items-center gap-3">
-                <div className="text-sm font-bold opacity-70">stripe</div>
-                <div className="text-sm font-bold opacity-70 italic">VISA</div>
-                <div className="w-6 h-4 bg-orange-500/70 rounded-sm" />
-                <div className="text-sm font-bold opacity-70">Pay</div>
-                <div className="text-sm font-bold opacity-70">G Pay</div>
+              <div className="text-sm font-bold text-white mb-0.5 uppercase tracking-wide">
+                Investment Agreement — Early Investment 2.0
+              </div>
+              <div className="text-xs text-white/50 leading-relaxed max-w-lg">
+                Please download and read the full investment contract before proceeding with any payment. Participation is subject to agreement with these terms.
+              </div>
+            </div>
+          </div>
+          <a
+            href="/payments/EARLY%20INVESTMENT%202.0.pdf"
+            download
+            className="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm uppercase tracking-widest whitespace-nowrap transition-all hover:brightness-110 active:scale-95 shrink-0"
+            style={{
+              background: 'linear-gradient(90deg, rgba(44,123,255,0.3), rgba(122,60,255,0.3))',
+              border: '1px solid rgba(44,123,255,0.4)',
+              color: 'white',
+            }}
+          >
+            <FileText className="w-4 h-4" />
+            DOWNLOAD CONTRACT
+          </a>
+        </div>
+
+        {/* Footer Assurances */}
+        <div className="flex flex-col gap-3 pt-5 pb-4 border-t border-white/10">
+
+          {/* Payment methods bar */}
+          <div className="inline-flex items-center gap-4 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md px-5 py-3 w-fit">
+            <Shield className="w-4 h-4 text-blue-400 shrink-0" />
+            <div className="shrink-0">
+              <h4 className="text-[10px] font-mono uppercase text-blue-400 tracking-wider font-semibold leading-none">SECURE & TRUSTED</h4>
+              <p className="text-[10px] text-white/50 mt-0.5 leading-none whitespace-nowrap">All payments securely processed.</p>
+            </div>
+            <div className="w-px h-7 bg-white/10 shrink-0" />
+            <div className="flex items-center gap-3 flex-nowrap">
+              <Image src="/payments/stripe-icon.svg" alt="Stripe" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
+              <Image src="/payments/visa-logo.svg" alt="Visa" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
+              <Image src="/payments/Mastercard-logo.svg" alt="Mastercard" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
+              <Image src="/payments/apple-pay-svgrepo-com.svg" alt="Apple Pay" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
+              <Image src="/payments/google-pay.svg" alt="Google Pay" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
+              <Image src="/payments/bank-transfer.svg" alt="Bank Transfer" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
+              <Image src="/payments/usdt-icon.svg" alt="USDt" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
+            </div>
+          </div>
+
+          {/* Other assurances */}
+          <div className="flex flex-col md:flex-row gap-6">
+            <div className="flex items-start gap-3">
+              <Award className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
+              <div>
+                <h4 className="text-[10px] font-mono uppercase text-white/70 tracking-wider mb-0.5">AUTOMATED DOCUMENTATION</h4>
+                <p className="text-[11px] text-white/45 leading-snug">Personalized investment agreement<br />and investor certificate after approval.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <LockKeyhole className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+              <div>
+                <h4 className="text-[10px] font-mono uppercase text-white/70 tracking-wider mb-0.5">SAFE & COMPLIANT</h4>
+                <p className="text-[11px] text-white/45 leading-snug">Participation subject to verification<br />and final legal agreement.</p>
               </div>
             </div>
           </div>
 
-          <div className="flex items-start gap-4">
-            <Award className="w-8 h-8 text-purple-400 shrink-0" />
-            <div>
-              <h4 className="text-xs font-mono uppercase text-white/80 tracking-wider mb-1">AUTOMATIC CERTIFICATE</h4>
-              <p className="text-xs text-white/50">Receive your personalized investor certificate instantly after payment.</p>
-            </div>
-          </div>
+        </div>{/* end footer assurances */}
 
-          <div className="flex items-start gap-4">
-            <LockKeyhole className="w-8 h-8 text-cyan-400 shrink-0" />
-            <div>
-              <h4 className="text-xs font-mono uppercase text-white/80 tracking-wider mb-1">SAFE & COMPLIANT</h4>
-              <p className="text-xs text-white/50">Your investment is protected with legal agreements and compliance.</p>
-            </div>
-          </div>
-
-        </div>
-
-        <div className="mt-8 text-center pb-8">
-          <p className="text-[11px] text-white/40 flex items-center justify-center gap-1.5">
-            <span className="inline-flex items-center justify-center w-3 h-3 rounded-full border border-white/40 text-[8px]">i</span>
-            This is a private investment round. No guaranteed returns. Participation is subject to verification and final legal agreement.
+        <div className="mt-4 text-center pb-5">
+          <p className="text-[11px] text-white/35 max-w-2xl mx-auto leading-relaxed">
+            This is a private investment opportunity intended for strategic partners only.
+            No guaranteed returns are offered. Participation is subject to approval and legal verification.
           </p>
         </div>
 
