@@ -5,7 +5,7 @@ import Image from 'next/image';
 import {
   Lock, Clock, Users, ShieldCheck, CalendarCheck, CheckCircle2, Shield, Award,
   LockKeyhole, ArrowRight, User, TrendingUp, Target, Gem, Briefcase,
-  Crown, Copy, X, Building2, CreditCard, FileText,
+  Crown, Copy, X, Building2, CreditCard, FileText, Info
 } from 'lucide-react';
 
 /* ─────────────────────────────── CONSTANTS ─────────────────────────────── */
@@ -596,51 +596,60 @@ export default function InvestPage() {
         {/* Footer Assurances */}
         <div className="flex flex-col gap-3 pt-5 pb-4 border-t border-white/10">
 
-          {/* Payment methods bar */}
-          <div className="inline-flex items-center gap-4 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md px-5 py-3 w-fit">
-            <Shield className="w-4 h-4 text-blue-400 shrink-0" />
-            <div className="shrink-0">
-              <h4 className="text-[10px] font-mono uppercase text-blue-400 tracking-wider font-semibold leading-none">SECURE & TRUSTED</h4>
-              <p className="text-[10px] text-white/50 mt-0.5 leading-none whitespace-nowrap">All payments securely processed.</p>
+          <div className="flex flex-col xl:flex-row items-center justify-center gap-10 xl:gap-14 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md px-6 py-5 w-full">
+            
+            {/* SECURE & TRUSTED */}
+            <div className="flex items-center gap-4 shrink-0 mb-6 xl:mb-0">
+              <div className="flex items-center gap-4">
+                <ShieldCheck className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
+                <div>
+                  <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">SECURE & TRUSTED</h4>
+                  <p className="text-[11px] text-white/50 leading-tight">All payments are securely<br/>processed by Stripe.</p>
+                </div>
+              </div>
+              <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0 mx-2" />
+              <div className="flex items-center gap-3 flex-nowrap">
+                <Image src="/payments/stripe-icon.svg" alt="Stripe" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
+                <Image src="/payments/visa-logo.svg" alt="Visa" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
+                <Image src="/payments/Mastercard-logo.svg" alt="Mastercard" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
+                <Image src="/payments/apple-pay-svgrepo-com.svg" alt="Apple Pay" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
+                <Image src="/payments/google-pay.svg" alt="Google Pay" height={28} width={0} style={{ height: 28, width: 'auto' }} className="opacity-80" />
+              </div>
             </div>
-            <div className="w-px h-7 bg-white/10 shrink-0" />
-            <div className="flex items-center gap-3 flex-nowrap">
-              <Image src="/payments/stripe-icon.svg" alt="Stripe" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
-              <Image src="/payments/visa-logo.svg" alt="Visa" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
-              <Image src="/payments/Mastercard-logo.svg" alt="Mastercard" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
-              <Image src="/payments/apple-pay-svgrepo-com.svg" alt="Apple Pay" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
-              <Image src="/payments/google-pay.svg" alt="Google Pay" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
-              <Image src="/payments/bank-transfer.svg" alt="Bank Transfer" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
-              <Image src="/payments/usdt-icon.svg" alt="USDt" height={20} width={0} style={{ height: 20, width: 'auto' }} className="opacity-80" />
+
+            <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0" />
+
+            {/* AUTOMATIC CERTIFICATE */}
+            <div className="flex items-center gap-4 shrink-0 mb-6 xl:mb-0">
+              <Award className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
+              <div>
+                <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">AUTOMATIC CERTIFICATE</h4>
+                <p className="text-[11px] text-white/50 leading-tight">Receive your personalized investor<br/>certificate instantly after payment.</p>
+              </div>
             </div>
+
+            <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0" />
+
+            {/* SAFE & COMPLIANT */}
+            <div className="flex items-center gap-4 shrink-0">
+              <LockKeyhole className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
+              <div>
+                <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">SAFE & COMPLIANT</h4>
+                <p className="text-[11px] text-white/50 leading-tight">Your investment is protected with<br/>legal agreements and compliance.</p>
+              </div>
+            </div>
+
           </div>
 
-          {/* Other assurances */}
-          <div className="flex flex-col md:flex-row gap-6">
-            <div className="flex items-start gap-3">
-              <Award className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
-              <div>
-                <h4 className="text-[10px] font-mono uppercase text-white/70 tracking-wider mb-0.5">AUTOMATED DOCUMENTATION</h4>
-                <p className="text-[11px] text-white/45 leading-snug">Personalized investment agreement<br />and investor certificate after approval.</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <LockKeyhole className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
-              <div>
-                <h4 className="text-[10px] font-mono uppercase text-white/70 tracking-wider mb-0.5">SAFE & COMPLIANT</h4>
-                <p className="text-[11px] text-white/45 leading-snug">Participation subject to verification<br />and final legal agreement.</p>
-              </div>
-            </div>
+          {/* Info Disclaimer */}
+          <div className="flex items-center justify-center gap-2 rounded-xl border border-white/5 bg-[#0a0d1a]/50 backdrop-blur-sm p-3 text-center w-full">
+             <Info className="w-4 h-4 text-white/40 shrink-0" />
+             <p className="text-[11px] text-white/40">
+               This is a private investment round. No guaranteed returns. Participation is subject to verification and final legal agreement.
+             </p>
           </div>
 
         </div>{/* end footer assurances */}
-
-        <div className="mt-4 text-center pb-5">
-          <p className="text-[11px] text-white/35 max-w-2xl mx-auto leading-relaxed">
-            This is a private investment opportunity intended for strategic partners only.
-            No guaranteed returns are offered. Participation is subject to approval and legal verification.
-          </p>
-        </div>
 
       </div>
     </div>
