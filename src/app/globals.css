@@ -110,9 +110,15 @@
 
 * { box-sizing: border-box; }
 
-html, body {
+html {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
   margin: 0; padding: 0;
-  background: var(--abyss);
+  min-height: 100%;
+  background: #000;
   color: var(--fg-1);
   font-family: var(--font-body);
   font-size: var(--fs-body);
@@ -121,7 +127,6 @@ html, body {
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
   overflow-x: hidden;
-  max-width: 100vw;
 }
 
 img { max-width: 100%; display: block; }
@@ -588,8 +593,11 @@ img { max-width: 100%; display: block; }
 /* ---------- FOOTER BAR ---------- */
 .s-foot {
   padding: 20px 40px;
-  background: rgba(0,0,0,0.4);
+  background: #000;
   border-top: 1px solid rgba(255,255,255,0.22);
+}
+@media (max-width: 768px) {
+  .s-foot { padding: 24px 20px 48px; }
 }
 
 /* Clean up old insufficient media queries */
