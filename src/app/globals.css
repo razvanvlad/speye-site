@@ -832,4 +832,59 @@ img { max-width: 100%; display: block; }
   filter: brightness(1.15);
 }
 
+/* Glowing traveling lighting beams around Venn circles */
+@keyframes venn-light-flow {
+  from {
+    stroke-dashoffset: 660;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+
+
+/* Continuous gradient rotation animations around respective centroids */
+@keyframes spin-tam {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-sam {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-som {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-tam {
+  animation: spin-tam 6s linear infinite;
+  transform-origin: 200px 140px;
+}
+
+.animate-spin-sam {
+  animation: spin-sam 8s linear infinite;
+  transform-origin: 145px 245px;
+}
+
+.animate-spin-som {
+  animation: spin-som 7s linear infinite;
+  transform-origin: 255px 245px;
+}
+
 

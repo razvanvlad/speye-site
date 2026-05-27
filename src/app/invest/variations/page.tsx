@@ -246,17 +246,40 @@ export default function VariationsPage() {
                           <stop stopColor="#ff3ea5" stopOpacity="0.4" />
                           <stop offset="1" stopColor="#d63cff" stopOpacity="0.1" />
                         </linearGradient>
+
+                        {/* Seamless linear gradients of circle colors with deep blending shadows */}
+                        <linearGradient id="tam-spin-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stopColor="#4ad6ff" />
+                          <stop offset="35%" stopColor="#2c7bff" />
+                          <stop offset="70%" stopColor="#050b1e" />
+                          <stop offset="100%" stopColor="#4ad6ff" />
+                        </linearGradient>
+
+                        <linearGradient id="sam-spin-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stopColor="#b87cff" />
+                          <stop offset="35%" stopColor="#7a3cff" />
+                          <stop offset="70%" stopColor="#100520" />
+                          <stop offset="100%" stopColor="#b87cff" />
+                        </linearGradient>
+
+                        <linearGradient id="som-spin-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stopColor="#ff7dbb" />
+                          <stop offset="35%" stopColor="#ff3ea5" />
+                          <stop offset="70%" stopColor="#200314" />
+                          <stop offset="100%" stopColor="#ff7dbb" />
+                        </linearGradient>
                       </defs>
 
                       {/* 01. CIRCLES VARIATION */}
                       {selectedShape === "circles" && (
                         <g transform="translate(200, 200) scale(1.2) translate(-200, -200)">
-                          {/* Circle TAM (Top) */}
-                          <circle cx="200" cy="140" r="105" stroke="#2c7bff" strokeWidth="2.5" fill="none" filter="url(#glow-medium)" />
-                          {/* Circle SAM (Bottom Left) */}
-                          <circle cx="145" cy="245" r="105" stroke="#7a3cff" strokeWidth="2.5" fill="none" filter="url(#glow-medium)" />
-                          {/* Circle SOM (Bottom Right) */}
-                          <circle cx="255" cy="245" r="105" stroke="#ff3ea5" strokeWidth="2.5" fill="none" filter="url(#glow-medium)" />
+                          {/* Circle TAM (Top) - Rotates Clockwise */}
+                          <circle cx="200" cy="140" r="105" stroke="url(#tam-spin-grad)" strokeWidth="2.5" fill="none" filter="url(#glow-medium)" className="animate-spin-tam" />
+                          {/* Circle SAM (Bottom Left) - Rotates Clockwise */}
+                          <circle cx="145" cy="245" r="105" stroke="url(#sam-spin-grad)" strokeWidth="2.5" fill="none" filter="url(#glow-medium)" className="animate-spin-sam" />
+                          {/* Circle SOM (Bottom Right) - Rotates Counter-Clockwise */}
+                          <circle cx="255" cy="245" r="105" stroke="url(#som-spin-grad)" strokeWidth="2.5" fill="none" filter="url(#glow-medium)" className="animate-spin-som" />
+
                           {/* Central Ring Outline */}
                           <circle cx="200" cy="210" r="62" stroke="rgba(122, 60, 255, 0.6)" strokeWidth="1.6" fill="#04050a" filter="url(#glow-medium)" />
                         </g>
