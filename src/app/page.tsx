@@ -369,11 +369,11 @@ export default function Home() {
 
             <div className="diff-eye">
               <Image 
-                src="/05/05-full.webp" 
+                src="/speye-logo-eye.webp" 
                 alt="The Difference" 
                 width={300} 
                 height={300} 
-                className="w-full h-auto"
+                className="w-full h-auto filter drop-shadow-[0_0_30px_rgba(122,60,255,0.65)] animate-pulse"
               />
             </div>
 

@@ -670,6 +670,12 @@ export default function InvestPage() {
 
         {/* Market Opportunity Section */}
         <div className="mt-28 mb-24 relative z-10">
+          {/* Symmetrical unboxed Earth planet background on the right side */}
+          <div 
+            className="absolute right-[-10%] top-[-10%] w-[60%] h-[120%] z-0 bg-contain bg-right bg-no-repeat opacity-35 mix-blend-screen pointer-events-none" 
+            style={{ backgroundImage: "url('/earth_nebula_bg.png')" }}
+          />
+
           {/* Header */}
           <div className="flex flex-col items-center text-center mb-16">
             <h2 className="font-display text-4xl md:text-5xl font-bold mb-3 tracking-tight">
@@ -811,31 +817,20 @@ export default function InvestPage() {
 
                   {/* Unified Center Core Intersection Content */}
                   <div className="absolute top-[52.5%] left-[50%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center">
-                    {/* Beautiful custom glowing SVG eye graphic */}
-                    <svg className="w-14 h-9 text-cyan-400 drop-shadow-[0_0_12px_rgba(122,60,255,0.85)] mb-1.5 animate-pulse" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M10 30C30 10 70 10 90 30C70 50 30 50 10 30Z" stroke="url(#eye-lid-grad-main)" strokeWidth="3.5" strokeLinecap="round" />
-                      <path d="M22 30C35 17 65 17 78 30" stroke="rgba(255,255,255,0.4)" strokeWidth="1" />
-                      <circle cx="50" cy="30" r="13" fill="url(#iris-grad-main)" stroke="#d63cff" strokeWidth="1.5" />
-                      <circle cx="50" cy="30" r="5.5" fill="#000" />
-                      <circle cx="47" cy="27" r="2.5" fill="#fff" />
-                      
-                      <defs>
-                        <linearGradient id="eye-lid-grad-main" x1="0" y1="0" x2="1" y2="0">
-                          <stop stopColor="#4ad6ff" />
-                          <stop offset="0.5" stopColor="#7a3cff" />
-                          <stop offset="1" stopColor="#ff3ea5" />
-                        </linearGradient>
-                        <radialGradient id="iris-grad-main" cx="50%" cy="50%" r="50%">
-                          <stop stopColor="#ff3ea5" />
-                          <stop offset="60%" stopColor="#7a3cff" />
-                          <stop offset="100%" stopColor="#04050a" />
-                        </radialGradient>
-                      </defs>
-                    </svg>
+                    {/* Glowing Logo Eye Image */}
+                    <img 
+                      src="/speye-logo-eye.webp" 
+                      alt="SpEyePhone Eye Logo" 
+                      className="w-14 h-auto object-contain mb-1.5 drop-shadow-[0_0_12px_rgba(122,60,255,0.75)] animate-pulse shrink-0"
+                    />
                     
-                    <span className="venn-text-center-title italic tracking-tight leading-none mb-1">
-                      <span className="text-[#4ad6ff]">Sp</span><span className="text-[#7a3cff]">Eye</span><span className="text-[#ff3ea5]">Phone</span>
-                    </span>
+                    {/* White Logo Text Image */}
+                    <img 
+                      src="/speye-phone-logo-white.webp" 
+                      alt="SpEyePhone Text Logo" 
+                      className="w-28 md:w-32 h-auto object-contain mb-2 filter drop-shadow-[0_0_8px_rgba(255,255,255,0.15)] shrink-0"
+                    />
+
                     <span className="venn-text-center-desc text-white/85 tracking-widest uppercase text-center mt-1.5 w-[16cqw] block">
                       REAL-TIME<br />INTERACTIVE<br />EXPERIENCES
                     </span>
@@ -845,27 +840,29 @@ export default function InvestPage() {
               </div>
             </div>
 
-            {/* Right Side: Description and Space Earth BG (lg:col-span-3) */}
-            <div className="lg:col-span-3 order-3">
-              <div className="relative p-6 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md overflow-hidden min-h-[300px] flex flex-col justify-center shadow-[inset_0_0_20px_rgba(255,255,255,0.02)]">
-                {/* Earth Nebula Background inside the card */}
-                <div 
-                  className="absolute inset-0 z-0 bg-cover bg-right opacity-35 mix-blend-screen pointer-events-none" 
-                  style={{ backgroundImage: "url('/earth_nebula_bg.png')" }}
-                />
-                
-                {/* Content over background */}
-                <div className="relative z-10">
-                  <div className="flex items-start gap-3 mb-4">
-                    <ArrowRight className="w-5 h-5 text-[#ff3ea5] shrink-0 mt-1 shadow-[0_0_10px_rgba(255,62,165,0.3)] animate-pulse" />
-                    <h3 className="text-lg md:text-xl font-display font-bold tracking-tight leading-tight">
-                      CAPTURING A <span className="text-[#ff3ea5]">$15B NICHE</span> IN THE <span className="text-[#4ad6ff]">$75B MARKET</span>
-                    </h3>
-                  </div>
-                  <p className="text-xs text-white/70 leading-relaxed font-sans">
-                    We focus on the most valuable intersection: <strong className="text-white">real-time, interactive, controlled</strong> live experiences.
-                  </p>
+            {/* Right Side: Description with Glowing Vertical Line & Arrow (lg:col-span-3) */}
+            <div className="lg:col-span-3 order-3 flex items-stretch gap-4 relative z-10 mt-8 lg:mt-0">
+              {/* Vertical Glowing Line & Arrow */}
+              <div className="relative flex items-center justify-center w-8 shrink-0 min-h-[180px]">
+                {/* Glowing Vertical Line */}
+                <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-gradient-to-b from-transparent via-[#7a3cff] to-transparent shadow-[0_0_8px_rgba(122,60,255,0.5)]" />
+                {/* Centered Glowing Purple Arrow */}
+                <div className="relative z-10 bg-[#05060d] py-1 text-[#ff3ea5] drop-shadow-[0_0_8px_rgba(255,62,165,0.9)] animate-pulse">
+                  <ArrowRight className="w-6 h-6 stroke-[2.5]" />
                 </div>
+              </div>
+
+              {/* High-Contrast Symmetrical Brand Typography */}
+              <div className="flex flex-col justify-center flex-1 pr-4">
+                <h3 className="font-display text-2xl sm:text-3xl md:text-3xl font-extrabold tracking-tight uppercase leading-tight text-white mb-4">
+                  CAPTURING A<br />
+                  <span className="text-[#ff3ea5]">$15B NICHE</span><br />
+                  IN THE<br />
+                  <span className="text-[#4ad6ff]">$75B MARKET</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-sans">
+                  We focus on the most valuable intersection: <strong className="text-white">real-time, interactive, controlled</strong> live experiences.
+                </p>
               </div>
             </div>
           </div>
