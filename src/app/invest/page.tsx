@@ -221,7 +221,7 @@ function PaymentModal({ tier, onClose }: { tier: Tier; onClose: () => void }) {
         </div>
 
         {/* Tab content */}
-        <div className="px-8 py-7 overflow-y-auto max-h-[60vh]">
+        <div className="px-8 py-7 overflow-y-auto max-h-[85vh] scrollbar-hide">
 
           {/* ── CARD TAB ── */}
           {activeTab === "card" && tier.hasCard && (
@@ -479,9 +479,258 @@ export default function InvestPage() {
           </div>
         </div>
 
+        {/* Market Opportunity Section */}
+        <div className="mt-28 mb-24 relative z-10">
+          {/* Symmetrical unboxed Earth planet background on the right side */}
+          <div 
+            className="absolute right-[-10%] top-[-10%] w-[60%] h-[120%] z-0 bg-contain bg-right bg-no-repeat opacity-35 mix-blend-screen pointer-events-none" 
+            style={{ backgroundImage: "url('/earth_nebula_bg.png')" }}
+          />
 
+          {/* Header */}
+          <div className="flex flex-col items-center text-center mb-16">
+            <h2 className="font-display text-4xl md:text-5xl font-bold mb-3 tracking-tight">
+              THE <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4ad6ff] via-[#2c7bff] to-[#d63cff]">MARKET OPPORTUNITY</span>
+            </h2>
+            <div className="flex items-center gap-4 w-full max-w-2xl justify-center px-4">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-white/40" />
+              <span className="text-xs md:text-sm font-mono tracking-[0.2em] text-white/70 uppercase text-center max-w-[85%] md:max-w-none md:whitespace-nowrap">
+                UNLEASHING THE FULL POTENTIAL OF MONETIZED LIVE STREAMING
+              </span>
+              <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/20 to-white/40" />
+            </div>
+          </div>
 
-        {/* Pricing Tiers Grid */}
+          {/* Grid Layout (Perfect Symmetrical Sizing: 3-6-3) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fade-in">
+            {/* Left Side: TAM/SAM/SOM badges */}
+            <div className="lg:col-span-3 flex flex-col gap-2 order-2 lg:order-1">
+              {/* TAM Item */}
+              <div className="flex items-center gap-5 py-5 border-b border-white/10 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#2c7bff] bg-[#2c7bff]/5 flex items-center justify-center text-[#4ad6ff] shadow-[0_0_20px_rgba(44,123,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <BarChart2 className="w-7 h-7 md:w-9 md:h-9" />
+                </div>
+                <div>
+                  <div className="text-base md:text-lg lg:text-xl font-bold text-[#4ad6ff] tracking-tight mb-1 font-sans">TAM: $75B</div>
+                  <div className="text-xs sm:text-sm text-white/70 leading-normal font-sans">
+                    Monetized Live<br />Streaming Market
+                  </div>
+                </div>
+              </div>
+
+              {/* SAM Item */}
+              <div className="flex items-center gap-5 py-5 border-b border-white/10 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#7a3cff] bg-[#7a3cff]/5 flex items-center justify-center text-[#7a3cff] shadow-[0_0_20px_rgba(122,60,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <Users className="w-7 h-7 md:w-9 md:h-9" />
+                </div>
+                <div>
+                  <div className="text-base md:text-lg lg:text-xl font-bold text-[#7a3cff] tracking-tight mb-1 font-sans">SAM: $45B</div>
+                  <div className="text-xs sm:text-sm text-white/70 leading-normal font-sans">
+                    Interactive<br />Streaming Segment
+                  </div>
+                </div>
+              </div>
+
+              {/* SOM Item */}
+              <div className="flex items-center gap-5 py-5 border-b border-white/10 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#ff3ea5] bg-[#ff3ea5]/5 flex items-center justify-center text-[#ff3ea5] shadow-[0_0_20px_rgba(255,62,165,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <Target className="w-7 h-7 md:w-9 md:h-9" />
+                </div>
+                <div>
+                  <div className="text-base md:text-lg lg:text-xl font-bold text-[#ff3ea5] tracking-tight mb-1 font-sans">SOM: $15B</div>
+                  <div className="text-xs sm:text-sm text-white/70 leading-normal font-sans">
+                    Controlled Streaming<br />Niche
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Center: Intersecting Venn Diagram (lg:col-span-6 is perfectly centered on desktop) */}
+            <div className="lg:col-span-6 flex justify-center order-1 lg:order-2 my-8 lg:my-0">
+              <div className="venn-diagram-container">
+                {/* Symmetrical Vector SVG Circles (01. Classic Neon Circles) */}
+                <svg className="absolute inset-0 w-full h-full drop-shadow-[0_0_15px_rgba(122,60,255,0.08)]" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <filter id="glow-medium-main" x="-15%" y="-15%" width="130%" height="130%">
+                      <feGaussianBlur stdDeviation="4" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    
+                    {/* Seamless linear gradients of circle colors with deep blending shadows */}
+                    <linearGradient id="tam-spin-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#00ffff" />
+                      <stop offset="50%" stopColor="#0055ff" />
+                      <stop offset="80%" stopColor="#ccffff" />
+                      <stop offset="100%" stopColor="#00ffff" />
+                    </linearGradient>
+
+                    <linearGradient id="sam-spin-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#d500ff" />
+                      <stop offset="50%" stopColor="#4400cc" />
+                      <stop offset="80%" stopColor="#eeddff" />
+                      <stop offset="100%" stopColor="#d500ff" />
+                    </linearGradient>
+
+                    <linearGradient id="som-spin-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#ff007f" />
+                      <stop offset="50%" stopColor="#aa0055" />
+                      <stop offset="80%" stopColor="#ffddf0" />
+                      <stop offset="100%" stopColor="#ff007f" />
+                    </linearGradient>
+                  </defs>
+                  
+                  {/* Scaled group by exactly 20% around diagram center (200, 200) */}
+                  <g transform="translate(200, 200) scale(1.2) translate(-200, -200)">
+                    {/* Circle TAM (Top) - Rotates Clockwise */}
+                    <circle cx="200" cy="140" r="105" stroke="url(#tam-spin-grad)" strokeWidth="2.5" fill="none" filter="url(#glow-medium-main)" className="animate-spin-tam" />
+                    {/* Circle SAM (Bottom Left) - Rotates Clockwise */}
+                    <circle cx="145" cy="245" r="105" stroke="url(#sam-spin-grad)" strokeWidth="2.5" fill="none" filter="url(#glow-medium-main)" className="animate-spin-sam" />
+                    {/* Circle SOM (Bottom Right) - Rotates Counter-Clockwise */}
+                    <circle cx="255" cy="245" r="105" stroke="url(#som-spin-grad)" strokeWidth="2.5" fill="none" filter="url(#glow-medium-main)" className="animate-spin-som" />
+                    
+                    {/* Central Ring Outline (Solid opaque backdrop to cover overlaps) */}
+                    <circle cx="200" cy="210" r="62" stroke="rgba(122, 60, 255, 0.6)" strokeWidth="1.6" fill="#04050a" filter="url(#glow-medium-main)" />
+                  </g>
+                </svg>
+
+                {/* ABSOLUTE HTML OVERLAYS LAYERED SYMMETRICALLY (Scaled by exactly 20% around center) */}
+                <div className="absolute inset-0 z-20 pointer-events-none origin-center scale-[1.2]">
+                  
+                  {/* TAM label (positioned strictly in the top segment) */}
+                  <div className="absolute top-[16%] left-[50%] -translate-x-1/2 flex flex-col items-center text-center">
+                    <span className="venn-text-title text-[#4ad6ff] uppercase tracking-wider mb-0.5">TAM</span>
+                    <span className="venn-text-value leading-none mb-1 text-white tracking-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">$75B</span>
+                    <span className="venn-text-desc text-white/60 tracking-wider w-[24cqw] block text-center uppercase">
+                      MONETIZED LIVE<br />STREAMING MARKET
+                    </span>
+                  </div>
+
+                  {/* SAM label (positioned strictly in the bottom-left segment) */}
+                  <div className="absolute bottom-[25%] left-[26.5%] -translate-x-1/2 flex flex-col items-center text-center">
+                    <span className="venn-text-title text-[#7a3cff] uppercase tracking-wider mb-0.5">SAM</span>
+                    <span className="venn-text-value leading-none mb-1 text-white tracking-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">$45B</span>
+                    <span className="venn-text-desc text-white/60 tracking-wider w-[24cqw] block text-center uppercase">
+                      INTERACTIVE<br />STREAMING SEGMENT
+                    </span>
+                  </div>
+
+                  {/* SOM label (positioned strictly in the bottom-right segment) */}
+                  <div className="absolute bottom-[25%] left-[73.5%] -translate-x-1/2 flex flex-col items-center text-center">
+                    <span className="venn-text-title text-[#ff3ea5] uppercase tracking-wider mb-0.5">SOM</span>
+                    <span className="venn-text-value leading-none mb-1 text-white tracking-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">$15B</span>
+                    <span className="venn-text-desc text-white/60 tracking-wider w-[24cqw] block text-center uppercase">
+                      CONTROLLED<br />STREAMING NICHE
+                    </span>
+                  </div>
+
+                  {/* Unified Center Core Intersection Content */}
+                  <div className="absolute top-[52.5%] left-[50%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center">
+                    {/* Glowing Logo Eye Image */}
+                    <img 
+                      src="/speye-logo-eye.webp" 
+                      alt="SpEyePhone Eye Logo" 
+                      className="w-14 h-auto object-contain mb-1.5 drop-shadow-[0_0_12px_rgba(122,60,255,0.75)] animate-pulse shrink-0"
+                    />
+                    
+                    {/* White Logo Text Image */}
+                    <img 
+                      src="/speye-phone-logo-white.webp" 
+                      alt="SpEyePhone Text Logo" 
+                      className="w-28 md:w-32 h-auto object-contain mb-2 filter drop-shadow-[0_0_8px_rgba(255,255,255,0.15)] shrink-0"
+                    />
+
+                    <span className="venn-text-center-desc text-white/85 tracking-widest uppercase text-center mt-1.5 w-[16cqw] block">
+                      REAL-TIME<br />INTERACTIVE<br />EXPERIENCES
+                    </span>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            {/* Right Side: Description with Glowing Vertical Line & Arrow (lg:col-span-3) */}
+            <div className="lg:col-span-3 order-3 flex items-stretch gap-4 relative z-10 mt-8 lg:mt-0">
+              {/* Vertical Glowing Line & Arrow */}
+              <div className="relative flex items-center justify-center w-8 shrink-0 min-h-[180px]">
+                {/* Glowing Vertical Line */}
+                <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-gradient-to-b from-transparent via-[#7a3cff] to-transparent shadow-[0_0_8px_rgba(122,60,255,0.5)]" />
+                {/* Centered Glowing Purple Arrow */}
+                <div className="relative z-10 bg-[#05060d] py-1 text-[#ff3ea5] drop-shadow-[0_0_8px_rgba(255,62,165,0.9)] animate-pulse">
+                  <ArrowRight className="w-6 h-6 stroke-[2.5]" />
+                </div>
+              </div>
+
+              {/* High-Contrast Symmetrical Brand Typography */}
+              <div className="flex flex-col justify-center flex-1 pr-4">
+                <h3 className="font-display text-2xl sm:text-3xl md:text-3xl font-extrabold tracking-tight uppercase leading-tight text-white mb-4">
+                  CAPTURING A<br />
+                  <span className="text-[#ff3ea5]">$15B NICHE</span><br />
+                  IN THE<br />
+                  <span className="text-[#4ad6ff]">$75B MARKET</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-sans">
+                  We focus on the most valuable intersection: <strong className="text-white">real-time, interactive, controlled</strong> live experiences.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Card Row */}
+          <div className="mt-10 rounded-2xl border border-[#2c7bff]/15 bg-[#0a0d1a]/60 backdrop-blur-md px-8 py-8 shadow-[0_0_30px_rgba(44,123,255,0.03),inset_0_0_15px_rgba(44,123,255,0.02)]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-center">
+              
+              {/* Early Position */}
+              <div className="flex items-center gap-5 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#2c7bff] bg-[#2c7bff]/5 flex items-center justify-center text-[#4ad6ff] shadow-[0_0_20px_rgba(44,123,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <Rocket className="w-7 h-7 md:w-9 md:h-9" />
+                </div>
+                <div>
+                  <h4 className="text-xs sm:text-sm md:text-base font-mono font-bold text-[#4ad6ff] tracking-wider uppercase mb-1">EARLY POSITION</h4>
+                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-sans">Be part of a category defining the future.</p>
+                </div>
+              </div>
+
+              {/* Massive Scale */}
+              <div className="flex items-center gap-5 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#7a3cff] bg-[#7a3cff]/5 flex items-center justify-center text-[#7a3cff] shadow-[0_0_20px_rgba(122,60,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <TrendingUp className="w-7 h-7 md:w-9 md:h-9" />
+                </div>
+                <div>
+                  <h4 className="text-xs sm:text-sm md:text-base font-mono font-bold text-[#7a3cff] tracking-wider uppercase mb-1">MASSIVE SCALE</h4>
+                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-sans">Tap into a multi-billion dollar global market.</p>
+                </div>
+              </div>
+
+              {/* Strong Economic Moat */}
+              <div className="flex items-center gap-5 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#ff3ea5] bg-[#ff3ea5]/5 flex items-center justify-center text-[#ff3ea5] shadow-[0_0_20px_rgba(255,62,165,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <Gem className="w-7 h-7 md:w-9 md:h-9" />
+                </div>
+                <div>
+                  <h4 className="text-xs sm:text-sm md:text-base font-mono font-bold text-[#ff3ea5] tracking-wider uppercase mb-1">ECONOMIC MOAT</h4>
+                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-sans">Built on real utility, real demand, real revenue.</p>
+                </div>
+              </div>
+
+              {/* Sustainable Advantage */}
+              <div className="flex items-center gap-5 group transition-all duration-300">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#2c7bff] bg-[#2c7bff]/5 flex items-center justify-center text-[#2c7bff] shadow-[0_0_20px_rgba(44,123,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
+                  <Shield className="w-7 h-7 md:w-9 md:h-9" />
+                </div>
+                <div>
+                  <h4 className="text-xs sm:text-sm md:text-base font-mono font-bold text-[#2c7bff] tracking-wider uppercase mb-1">SUSTAINABLE</h4>
+                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-sans">Proprietary tech, network effects, and brand.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+{/* Pricing Tiers Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-8 md:gap-4 mb-16">
           {tiers.map((tier) => (
             <div
@@ -668,258 +917,242 @@ export default function InvestPage() {
 
         </div>{/* end footer assurances */}
 
-        {/* Market Opportunity Section */}
-        <div className="mt-28 mb-24 relative z-10">
-          {/* Symmetrical unboxed Earth planet background on the right side */}
-          <div 
-            className="absolute right-[-10%] top-[-10%] w-[60%] h-[120%] z-0 bg-contain bg-right bg-no-repeat opacity-35 mix-blend-screen pointer-events-none" 
-            style={{ backgroundImage: "url('/earth_nebula_bg.png')" }}
-          />
-
+        {/* ── $1B OPPORTUNITY SECTION ── */}
+        <div className="mt-20 relative z-10 font-sans">
+          
           {/* Header */}
           <div className="flex flex-col items-center text-center mb-16">
             <h2 className="font-display text-4xl md:text-5xl font-bold mb-3 tracking-tight">
-              THE <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4ad6ff] via-[#2c7bff] to-[#d63cff]">MARKET OPPORTUNITY</span>
+              WHY THIS IS A <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4ad6ff] via-[#2c7bff] to-[#d63cff]">$1B OPPORTUNITY</span>
             </h2>
-            <div className="flex items-center gap-4 w-full max-w-2xl justify-center">
+            <div className="flex items-center gap-4 w-full max-w-2xl justify-center px-4">
               <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-white/40" />
-              <span className="text-xs md:text-sm font-mono tracking-[0.2em] text-white/70 uppercase whitespace-nowrap">
-                UNLEASHING THE FULL POTENTIAL OF MONETIZED LIVE STREAMING
+              <span className="text-xs md:text-sm font-mono tracking-[0.2em] text-white/70 uppercase text-center max-w-[85%] md:max-w-none md:whitespace-nowrap">
+                We don't just generate revenue. We create a self-sustaining <span className="text-[#2c7bff] font-bold">attention economy.</span>
               </span>
               <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/20 to-white/40" />
             </div>
           </div>
 
-          {/* Grid Layout (Perfect Symmetrical Sizing: 3-6-3) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fade-in">
-            {/* Left Side: TAM/SAM/SOM badges */}
-            <div className="lg:col-span-3 flex flex-col gap-2 order-2 lg:order-1">
-              {/* TAM Item */}
-              <div className="flex items-center gap-5 py-5 border-b border-white/10 group transition-all duration-300">
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#2c7bff] bg-[#2c7bff]/5 flex items-center justify-center text-[#4ad6ff] shadow-[0_0_20px_rgba(44,123,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
-                  <BarChart2 className="w-7 h-7 md:w-9 md:h-9" />
-                </div>
-                <div>
-                  <div className="text-base md:text-lg lg:text-xl font-bold text-[#4ad6ff] tracking-tight mb-1 font-sans">TAM: $75B</div>
-                  <div className="text-xs sm:text-sm text-white/70 leading-normal font-sans">
-                    Monetized Live<br />Streaming Market
+          {/* Grid Layout (3 Cards) */}
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-6">
+            
+            {/* Uber Card */}
+            <div className="lg:col-span-1 relative h-[420px] rounded-2xl border border-white/10 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:border-[#2c7bff]/40 hover:shadow-[0_0_30px_rgba(44,123,255,0.15)] flex flex-col justify-center p-8">
+              {/* Background image */}
+              <div 
+                className="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style={{ backgroundImage: "url('/uber_bg.png')" }}
+              />
+              {/* Deep Gradient overlay */}
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#05060d] via-[#05060d]/75 to-[#05060d]/20" />
+              
+              {/* Content */}
+              <div className="relative z-20 flex flex-col h-full justify-center">
+                <div className="flex flex-col gap-6">
+                  {/* Top: Logo & Title Row */}
+                  <div className="flex items-center gap-5">
+                    <div className="w-20 h-20 bg-black border border-white/10 rounded-2xl shrink-0 flex items-center justify-center p-4 shadow-lg">
+                      <img src="/logos/uber.svg" alt="Uber Logo" className="w-full h-full object-contain brightness-0 invert" />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                      <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-none mb-2">Uber</h3>
+                      <span className="text-xs font-mono font-bold tracking-widest text-[#4ad6ff] uppercase">RIDES AS A SERVICE</span>
+                    </div>
                   </div>
+
+                  <div className="w-10 h-[2px] bg-[#4ad6ff]/50 rounded-full" />
+
+                  {/* Bottom: Description */}
+                  <p className="text-sm md:text-base text-white/80 leading-relaxed font-sans max-w-[95%]">
+                    Transformed car rides into a global on-demand economy worth hundreds of billions.
+                  </p>
                 </div>
               </div>
+            </div>
 
-              {/* SAM Item */}
-              <div className="flex items-center gap-5 py-5 border-b border-white/10 group transition-all duration-300">
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#7a3cff] bg-[#7a3cff]/5 flex items-center justify-center text-[#7a3cff] shadow-[0_0_20px_rgba(122,60,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
-                  <Users className="w-7 h-7 md:w-9 md:h-9" />
-                </div>
-                <div>
-                  <div className="text-base md:text-lg lg:text-xl font-bold text-[#7a3cff] tracking-tight mb-1 font-sans">SAM: $45B</div>
-                  <div className="text-xs sm:text-sm text-white/70 leading-normal font-sans">
-                    Interactive<br />Streaming Segment
+            {/* Airbnb Card */}
+            <div className="lg:col-span-1 relative h-[420px] rounded-2xl border border-white/10 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:border-red-500/40 hover:shadow-[0_0_30px_rgba(239,68,68,0.15)] flex flex-col justify-center p-8">
+              {/* Background image */}
+              <div 
+                className="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style={{ backgroundImage: "url('/airbnb_bg.png')" }}
+              />
+              {/* Deep Gradient overlay */}
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#05060d] via-[#05060d]/75 to-[#05060d]/20" />
+              
+              {/* Content */}
+              <div className="relative z-20 flex flex-col h-full justify-center">
+                <div className="flex flex-col gap-6">
+                  {/* Top: Logo & Title Row */}
+                  <div className="flex items-center gap-5">
+                    <div className="w-20 h-20 bg-[#ff385c] border border-white/10 rounded-2xl shrink-0 flex items-center justify-center p-4 shadow-lg">
+                      <img src="/logos/airbnb.svg" alt="Airbnb Logo" className="w-full h-full object-contain brightness-0 invert" />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                      <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-none mb-2">airbnb</h3>
+                      <span className="text-xs font-mono font-bold tracking-widest text-[#ff385c] uppercase">ROOMS AS A SERVICE</span>
+                    </div>
                   </div>
+
+                  <div className="w-10 h-[2px] bg-[#ff385c]/50 rounded-full" />
+
+                  {/* Bottom: Description */}
+                  <p className="text-sm md:text-base text-white/80 leading-relaxed font-sans max-w-[95%]">
+                    Turned empty rooms into a global hospitality marketplace worth tens of billions.
+                  </p>
                 </div>
               </div>
+            </div>
 
-              {/* SOM Item */}
-              <div className="flex items-center gap-5 py-5 border-b border-white/10 group transition-all duration-300">
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#ff3ea5] bg-[#ff3ea5]/5 flex items-center justify-center text-[#ff3ea5] shadow-[0_0_20px_rgba(255,62,165,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
-                  <Target className="w-7 h-7 md:w-9 md:h-9" />
-                </div>
-                <div>
-                  <div className="text-base md:text-lg lg:text-xl font-bold text-[#ff3ea5] tracking-tight mb-1 font-sans">SOM: $15B</div>
-                  <div className="text-xs sm:text-sm text-white/70 leading-normal font-sans">
-                    Controlled Streaming<br />Niche
+            {/* SpEyePhone Card */}
+            <div className="lg:col-span-2 relative h-[420px] rounded-2xl border border-purple-500/25 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:border-[#7a3cff]/50 hover:shadow-[0_0_35px_rgba(122,60,255,0.25)] flex flex-col">
+              {/* Background image */}
+              <div 
+                className="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style={{ backgroundImage: "url('/speyephone_bg.png')" }}
+              />
+              {/* Left-to-right deep Gradient overlay */}
+              <div className="absolute inset-0 z-10 bg-gradient-to-r from-transparent via-[#05060d]/60 to-[#05060d]/95" />
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#05060d]/60 via-transparent to-transparent md:hidden" />
+              
+              {/* Content */}
+              <div className="relative z-20 flex flex-col h-full justify-end md:justify-center items-start md:items-end p-8 text-left md:text-left">
+                <div className="w-full md:w-[65%] flex flex-col items-start md:items-start gap-8">
+                  
+                  {/* Top: Logo & Title Row */}
+                  <div className="flex flex-col lg:flex-row items-start lg:items-center gap-5 justify-start w-full">
+                    <div className="w-20 h-20 bg-[#0a0d1a]/80 backdrop-blur-md border border-[#7a3cff]/40 rounded-2xl shrink-0 flex items-center justify-center p-3.5 shadow-[0_0_25px_rgba(214,60,255,0.35)]">
+                      <img src="/speye-logo-eye.webp" alt="SpEyePhone Logo" className="w-full h-full object-contain animate-pulse" />
+                    </div>
+                    <div className="flex flex-col items-start justify-center">
+                      <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-none mb-2">SpEyePhone</h3>
+                      <span className="text-xs font-mono font-bold tracking-widest text-[#d63cff] uppercase">LIVE ATTENTION AS A SERVICE</span>
+                    </div>
+                  </div>
+
+                  <div className="w-10 h-[2px] bg-[#d63cff]/50 rounded-full" />
+
+                  {/* Bottom: Description */}
+                  <div className="flex flex-col items-start gap-2">
+                    <p className="text-sm md:text-base text-white/80 leading-relaxed font-sans max-w-[95%]">
+                      We turn live human attention and real-time experiences into a scalable marketplace.
+                    </p>
+                    <p className="text-sm md:text-base font-bold font-sans text-[#d63cff] drop-shadow-[0_0_8px_rgba(214,60,255,0.4)]">
+                      A completely new category.
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Center: Intersecting Venn Diagram (lg:col-span-6 is perfectly centered on desktop) */}
-            <div className="lg:col-span-6 flex justify-center order-1 lg:order-2 my-8 lg:my-0">
-              <div className="venn-diagram-container">
-                {/* Symmetrical Vector SVG Circles (01. Classic Neon Circles) */}
-                <svg className="absolute inset-0 w-full h-full drop-shadow-[0_0_15px_rgba(122,60,255,0.08)]" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <filter id="glow-medium-main" x="-15%" y="-15%" width="130%" height="130%">
-                      <feGaussianBlur stdDeviation="4" result="blur" />
-                      <feMerge>
-                        <feMergeNode in="blur" />
-                        <feMergeNode in="SourceGraphic" />
-                      </feMerge>
-                    </filter>
-                    
-                    {/* Seamless linear gradients of circle colors with deep blending shadows */}
-                    <linearGradient id="tam-spin-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#4ad6ff" />
-                      <stop offset="35%" stopColor="#2c7bff" />
-                      <stop offset="70%" stopColor="#050b1e" />
-                      <stop offset="100%" stopColor="#4ad6ff" />
-                    </linearGradient>
+          </div>
 
-                    <linearGradient id="sam-spin-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#b87cff" />
-                      <stop offset="35%" stopColor="#7a3cff" />
-                      <stop offset="70%" stopColor="#100520" />
-                      <stop offset="100%" stopColor="#b87cff" />
-                    </linearGradient>
+          {/* Valuation Row Box */}
+          <div className="flex flex-col md:flex-row items-center justify-between border border-white/10 rounded-2xl bg-[#05060d]/60 backdrop-blur-md p-6 md:px-12 md:py-8 gap-8 mb-6">
+            <div className="flex flex-col md:flex-row items-center text-center md:text-left gap-8 flex-1">
+              {/* Icon circle */}
+              <div className="w-20 h-20 rounded-full border border-[#7a3cff]/50 bg-transparent text-white flex items-center justify-center shrink-0 shadow-[0_0_30px_rgba(122,60,255,0.3)]">
+                <TrendingUp className="w-8 h-8 text-[#d63cff]" strokeWidth={1.5} />
+              </div>
+              <div className="flex flex-col">
+                <h4 className="text-2xl sm:text-3xl font-bold font-sans text-white tracking-tight mb-2">
+                  You don't need a big percentage to win big.
+                </h4>
+                <p className="text-sm sm:text-base text-white/50 mb-1 font-sans">
+                  The biggest companies in history were once startups.
+                </p>
+                <p className="text-sm sm:text-base text-[#d63cff] font-sans drop-shadow-[0_0_8px_rgba(214,60,255,0.3)]">
+                  Early ownership in category-defining companies creates exponential upside.
+                </p>
+              </div>
+            </div>
+            
+            {/* Divider */}
+            <div className="hidden md:block w-px h-24 bg-white/10 mx-4 shrink-0" />
+            <div className="md:hidden w-full h-px bg-white/10 my-2" />
 
-                    <linearGradient id="som-spin-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#ff7dbb" />
-                      <stop offset="35%" stopColor="#ff3ea5" />
-                      <stop offset="70%" stopColor="#200314" />
-                      <stop offset="100%" stopColor="#ff7dbb" />
-                    </linearGradient>
-                  </defs>
-                  
-                  {/* Scaled group by exactly 20% around diagram center (200, 200) */}
-                  <g transform="translate(200, 200) scale(1.2) translate(-200, -200)">
-                    {/* Circle TAM (Top) - Rotates Clockwise */}
-                    <circle cx="200" cy="140" r="105" stroke="url(#tam-spin-grad)" strokeWidth="2.5" fill="none" filter="url(#glow-medium-main)" className="animate-spin-tam" />
-                    {/* Circle SAM (Bottom Left) - Rotates Clockwise */}
-                    <circle cx="145" cy="245" r="105" stroke="url(#sam-spin-grad)" strokeWidth="2.5" fill="none" filter="url(#glow-medium-main)" className="animate-spin-sam" />
-                    {/* Circle SOM (Bottom Right) - Rotates Counter-Clockwise */}
-                    <circle cx="255" cy="245" r="105" stroke="url(#som-spin-grad)" strokeWidth="2.5" fill="none" filter="url(#glow-medium-main)" className="animate-spin-som" />
-                    
-                    {/* Central Ring Outline (Solid opaque backdrop to cover overlaps) */}
-                    <circle cx="200" cy="210" r="62" stroke="rgba(122, 60, 255, 0.6)" strokeWidth="1.6" fill="#04050a" filter="url(#glow-medium-main)" />
-                  </g>
-                </svg>
+            {/* Valuation callout */}
+            <div className="flex flex-col items-center justify-center shrink-0 text-center md:pl-8 md:pr-4">
+              <span className="text-6xl font-bold font-sans tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#2c7bff] to-[#9d4edd] pb-1">
+                $1B+
+              </span>
+              <span className="text-[11px] font-sans font-semibold tracking-[0.15em] text-white/90 mt-1 uppercase">
+                TARGET VALUATION
+              </span>
+            </div>
+          </div>
 
-                {/* ABSOLUTE HTML OVERLAYS LAYERED SYMMETRICALLY (Scaled by exactly 20% around center) */}
-                <div className="absolute inset-0 z-20 pointer-events-none origin-center scale-[1.2]">
-                  
-                  {/* TAM label (positioned strictly in the top segment) */}
-                  <div className="absolute top-[16%] left-[50%] -translate-x-1/2 flex flex-col items-center text-center">
-                    <span className="venn-text-title text-[#4ad6ff] uppercase tracking-wider mb-0.5">TAM</span>
-                    <span className="venn-text-value leading-none mb-1 text-white tracking-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">$75B</span>
-                    <span className="venn-text-desc text-white/60 tracking-wider w-[24cqw] block text-center uppercase">
-                      MONETIZED LIVE<br />STREAMING MARKET
-                    </span>
-                  </div>
-
-                  {/* SAM label (positioned strictly in the bottom-left segment) */}
-                  <div className="absolute bottom-[25%] left-[26.5%] -translate-x-1/2 flex flex-col items-center text-center">
-                    <span className="venn-text-title text-[#7a3cff] uppercase tracking-wider mb-0.5">SAM</span>
-                    <span className="venn-text-value leading-none mb-1 text-white tracking-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">$45B</span>
-                    <span className="venn-text-desc text-white/60 tracking-wider w-[24cqw] block text-center uppercase">
-                      INTERACTIVE<br />STREAMING SEGMENT
-                    </span>
-                  </div>
-
-                  {/* SOM label (positioned strictly in the bottom-right segment) */}
-                  <div className="absolute bottom-[25%] left-[73.5%] -translate-x-1/2 flex flex-col items-center text-center">
-                    <span className="venn-text-title text-[#ff3ea5] uppercase tracking-wider mb-0.5">SOM</span>
-                    <span className="venn-text-value leading-none mb-1 text-white tracking-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">$15B</span>
-                    <span className="venn-text-desc text-white/60 tracking-wider w-[24cqw] block text-center uppercase">
-                      CONTROLLED<br />STREAMING NICHE
-                    </span>
-                  </div>
-
-                  {/* Unified Center Core Intersection Content */}
-                  <div className="absolute top-[52.5%] left-[50%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center">
-                    {/* Glowing Logo Eye Image */}
-                    <img 
-                      src="/speye-logo-eye.webp" 
-                      alt="SpEyePhone Eye Logo" 
-                      className="w-14 h-auto object-contain mb-1.5 drop-shadow-[0_0_12px_rgba(122,60,255,0.75)] animate-pulse shrink-0"
-                    />
-                    
-                    {/* White Logo Text Image */}
-                    <img 
-                      src="/speye-phone-logo-white.webp" 
-                      alt="SpEyePhone Text Logo" 
-                      className="w-28 md:w-32 h-auto object-contain mb-2 filter drop-shadow-[0_0_8px_rgba(255,255,255,0.15)] shrink-0"
-                    />
-
-                    <span className="venn-text-center-desc text-white/85 tracking-widest uppercase text-center mt-1.5 w-[16cqw] block">
-                      REAL-TIME<br />INTERACTIVE<br />EXPERIENCES
-                    </span>
-                  </div>
-
-                </div>
+          {/* Four trust badges row */}
+          <div className="flex flex-col lg:flex-row items-stretch justify-between border border-white/10 rounded-2xl bg-[#05060d]/60 backdrop-blur-md p-6 lg:p-8 mb-6 gap-8 lg:gap-0 shadow-[0_0_30px_rgba(122,60,255,0.03)]">
+            
+            {/* Badge 1: Early Entry */}
+            <div className="flex flex-1 gap-4 items-center lg:items-start lg:pr-6 group">
+              <Clock className="w-12 h-12 text-[#2c7bff] shrink-0 drop-shadow-[0_0_12px_rgba(44,123,255,0.4)] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.2} />
+              <div className="flex flex-col">
+                <h5 className="text-[13px] font-bold tracking-wider text-[#4ad6ff] uppercase mb-1">EARLY ENTRY</h5>
+                <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-sans">
+                  Get in before mainstream adoption.
+                </p>
               </div>
             </div>
 
-            {/* Right Side: Description with Glowing Vertical Line & Arrow (lg:col-span-3) */}
-            <div className="lg:col-span-3 order-3 flex items-stretch gap-4 relative z-10 mt-8 lg:mt-0">
-              {/* Vertical Glowing Line & Arrow */}
-              <div className="relative flex items-center justify-center w-8 shrink-0 min-h-[180px]">
-                {/* Glowing Vertical Line */}
-                <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-gradient-to-b from-transparent via-[#7a3cff] to-transparent shadow-[0_0_8px_rgba(122,60,255,0.5)]" />
-                {/* Centered Glowing Purple Arrow */}
-                <div className="relative z-10 bg-[#05060d] py-1 text-[#ff3ea5] drop-shadow-[0_0_8px_rgba(255,62,165,0.9)] animate-pulse">
-                  <ArrowRight className="w-6 h-6 stroke-[2.5]" />
-                </div>
-              </div>
+            <div className="hidden lg:block w-px bg-white/10 shrink-0" />
 
-              {/* High-Contrast Symmetrical Brand Typography */}
-              <div className="flex flex-col justify-center flex-1 pr-4">
-                <h3 className="font-display text-2xl sm:text-3xl md:text-3xl font-extrabold tracking-tight uppercase leading-tight text-white mb-4">
-                  CAPTURING A<br />
-                  <span className="text-[#ff3ea5]">$15B NICHE</span><br />
-                  IN THE<br />
-                  <span className="text-[#4ad6ff]">$75B MARKET</span>
-                </h3>
-                <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-sans">
-                  We focus on the most valuable intersection: <strong className="text-white">real-time, interactive, controlled</strong> live experiences.
+            {/* Badge 2: Exponential Upside */}
+            <div className="flex flex-1 gap-4 items-center lg:items-start lg:px-6 group">
+              <TrendingUp className="w-12 h-12 text-[#2c7bff] shrink-0 drop-shadow-[0_0_12px_rgba(44,123,255,0.4)] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.2} />
+              <div className="flex flex-col">
+                <h5 className="text-[13px] font-bold tracking-wider text-[#4ad6ff] uppercase mb-1">EXPONENTIAL UPSIDE</h5>
+                <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-sans">
+                  Small equity today, massive value tomorrow.
+                </p>
+              </div>
+            </div>
+
+            <div className="hidden lg:block w-px bg-white/10 shrink-0" />
+
+            {/* Badge 3: Large Addressable Market */}
+            <div className="flex flex-1 gap-4 items-center lg:items-start lg:px-6 group">
+              <Gem className="w-12 h-12 text-[#9d4edd] shrink-0 drop-shadow-[0_0_12px_rgba(157,78,221,0.4)] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.2} />
+              <div className="flex flex-col">
+                <h5 className="text-[13px] font-bold tracking-wider text-[#d63cff] uppercase mb-1">LARGE ADDRESSABLE MARKET</h5>
+                <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-sans">
+                  Content, mobility, travel & attention — all in one.
+                </p>
+              </div>
+            </div>
+
+            <div className="hidden lg:block w-px bg-white/10 shrink-0" />
+
+            {/* Badge 4: Real Utility */}
+            <div className="flex flex-1 gap-4 items-center lg:items-start lg:pl-6 group">
+              <ShieldCheck className="w-12 h-12 text-[#9d4edd] shrink-0 drop-shadow-[0_0_12px_rgba(157,78,221,0.4)] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.2} />
+              <div className="flex flex-col">
+                <h5 className="text-[13px] font-bold tracking-wider text-[#d63cff] uppercase mb-1">REAL UTILITY + REAL REVENUE</h5>
+                <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-sans">
+                  Built on utility, not hype. Revenue-generating from day one.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Bottom Card Row */}
-          <div className="mt-10 rounded-2xl border border-[#2c7bff]/15 bg-[#0a0d1a]/60 backdrop-blur-md px-8 py-8 shadow-[0_0_30px_rgba(44,123,255,0.03),inset_0_0_15px_rgba(44,123,255,0.02)]">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-center">
-              
-              {/* Early Position */}
-              <div className="flex items-center gap-5 group transition-all duration-300">
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#2c7bff] bg-[#2c7bff]/5 flex items-center justify-center text-[#4ad6ff] shadow-[0_0_20px_rgba(44,123,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
-                  <Rocket className="w-7 h-7 md:w-9 md:h-9" />
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm md:text-base font-mono font-bold text-[#4ad6ff] tracking-wider uppercase mb-1">EARLY POSITION</h4>
-                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-sans">Be part of a category defining the future.</p>
-                </div>
-              </div>
-
-              {/* Massive Scale */}
-              <div className="flex items-center gap-5 group transition-all duration-300">
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#7a3cff] bg-[#7a3cff]/5 flex items-center justify-center text-[#7a3cff] shadow-[0_0_20px_rgba(122,60,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
-                  <TrendingUp className="w-7 h-7 md:w-9 md:h-9" />
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm md:text-base font-mono font-bold text-[#7a3cff] tracking-wider uppercase mb-1">MASSIVE SCALE</h4>
-                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-sans">Tap into a multi-billion dollar global market.</p>
-                </div>
-              </div>
-
-              {/* Strong Economic Moat */}
-              <div className="flex items-center gap-5 group transition-all duration-300">
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#ff3ea5] bg-[#ff3ea5]/5 flex items-center justify-center text-[#ff3ea5] shadow-[0_0_20px_rgba(255,62,165,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
-                  <Gem className="w-7 h-7 md:w-9 md:h-9" />
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm md:text-base font-mono font-bold text-[#ff3ea5] tracking-wider uppercase mb-1">ECONOMIC MOAT</h4>
-                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-sans">Built on real utility, real demand, real revenue.</p>
-                </div>
-              </div>
-
-              {/* Sustainable Advantage */}
-              <div className="flex items-center gap-5 group transition-all duration-300">
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[#2c7bff] bg-[#2c7bff]/5 flex items-center justify-center text-[#2c7bff] shadow-[0_0_20px_rgba(44,123,255,0.2)] group-hover:scale-105 transition-all duration-300 shrink-0">
-                  <Shield className="w-7 h-7 md:w-9 md:h-9" />
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm md:text-base font-mono font-bold text-[#2c7bff] tracking-wider uppercase mb-1">SUSTAINABLE</h4>
-                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-sans">Proprietary tech, network effects, and brand.</p>
-                </div>
-              </div>
-
+          {/* Invitation banner locked */}
+          <div className="flex flex-col items-center justify-center border border-white/10 rounded-2xl bg-[#05060d]/60 backdrop-blur-md p-6 lg:p-8 gap-1 shadow-[0_0_30px_rgba(122,60,255,0.03)]">
+            <div className="flex items-center gap-3 mb-1">
+              <Lock className="w-6 h-6 text-[#9d4edd] drop-shadow-[0_0_10px_rgba(157,78,221,0.4)]" strokeWidth={1.5} />
+              <h5 className="text-xl sm:text-2xl font-bold font-sans tracking-widest text-[#d63cff] drop-shadow-[0_0_8px_rgba(214,60,255,0.2)] uppercase leading-none mt-0.5">
+                BY INVITATION ONLY
+              </h5>
             </div>
+            <p className="text-sm text-white/50 font-sans mt-1">
+              Limited to 10 Founding Partners Worldwide.
+            </p>
           </div>
+
         </div>
 
-      </div>
+              </div>
     </div>
   );
 }

@@ -621,18 +621,18 @@ img { max-width: 100%; display: block; }
 
 /* Container query text scaling rules for high-fidelity responsive behavior */
 .venn-text-title {
-  font-size: clamp(9px, 2.2cqw, 14px) !important;
+  font-size: clamp(11px, 2.8cqw, 18px) !important;
   font-weight: 700;
   letter-spacing: 0.05em;
 }
 
 .venn-text-value {
-  font-size: clamp(16px, 5.0cqw, 32px) !important;
+  font-size: clamp(20px, 6.0cqw, 40px) !important;
   font-weight: 800;
 }
 
 .venn-text-desc {
-  font-size: clamp(7.5px, 1.6cqw, 10px) !important;
+  font-size: clamp(9px, 2.0cqw, 12px) !important;
   font-weight: 600;
   line-height: 1.25;
 }
