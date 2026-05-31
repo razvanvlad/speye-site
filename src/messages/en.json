@@ -1,0 +1,123 @@
+{
+  "Nav": {
+    "vision": "Vision",
+    "product": "Product",
+    "opportunity": "Opportunity",
+    "business": "Business",
+    "investors": "Investors",
+    "early_invest": "Early Invest"
+  },
+  "Hero": {
+    "eyebrow_num": "01",
+    "eyebrow_text": "The Vision",
+    "title": "We're Not Building an App.",
+    "subtitle": "We're Building a New Market.",
+    "desc": "Real-time. Controlled. Monetized.",
+    "watch_vision": "Watch Vision",
+    "pill1_title": "Live Experiences",
+    "pill1_desc": "Anywhere in the World",
+    "pill2_title": "Viewers Can Control",
+    "pill2_desc": "In Real Time",
+    "pill3_title": "Monetized Access",
+    "pill3_desc": "For Everyone"
+  },
+  "Opportunity": {
+    "eyebrow_num": "02",
+    "eyebrow_text": "The Opportunity",
+    "title": "The world is shifting.",
+    "sub1": "People want real, unfiltered, real-time experiences.",
+    "sub2": "SpEyePhone sits at the intersection of live streaming, the creator economy, and on-demand access.",
+    "tile1": "Breaking News",
+    "tile2": "Exclusive Access",
+    "tile3": "Unique Places",
+    "tile4": "Real People",
+    "tile5": "Unfiltered Reality"
+  },
+  "HowItWorks": {
+    "eyebrow_num": "03",
+    "eyebrow_text": "How it Works",
+    "title1": "Simple. Powerful.",
+    "title_accent": "Live.",
+    "step1": "<b>1.</b> Creator Goes LIVE anywhere",
+    "step2": "<b>2.</b> Viewers Join & Pay instantly",
+    "step3": "<b>3.</b> Viewers Control the Camera",
+    "step4": "<b>4.</b> Creator Streams & Monetizes"
+  },
+  "Business": {
+    "eyebrow_num": "04",
+    "eyebrow_text": "Business Model",
+    "title": "Multiple Revenue Streams.",
+    "stream1": "<b>Pay-per-minute</b> sessions",
+    "stream2": "<b>Tips &</b> Requests",
+    "stream3": "<b>Premium</b> Access",
+    "stream4": "<b>Media Bidding</b> System",
+    "stream5": "<b>Platform</b> Commissions"
+  },
+  "Difference": {
+    "eyebrow_num": "05",
+    "eyebrow_text": "The Difference",
+    "title1": "Not social media.",
+    "title2": "Not streaming.",
+    "title3": "Not the",
+    "title_accent": "gig economy",
+    "diff1": "Real-time Control",
+    "diff2": "Monetized Live Access",
+    "diff3": "Global Marketplace",
+    "diff4": "Scalable Technology",
+    "diff5": "Secure Payments",
+    "diff6": "AI-Powered Moderation"
+  },
+  "Scale": {
+    "eyebrow_num": "06",
+    "eyebrow_text": "Scale",
+    "title1": "Infinite Supply.",
+    "title2": "Infinite Demand.",
+    "list1": "Every user can become a creator",
+    "list2": "Every location becomes content",
+    "list3": "Every moment has value",
+    "stat1_lbl": "Global Market Potential",
+    "stat1_val": "$250B+",
+    "stat2_lbl": "Live Streaming Market CAGR",
+    "stat2_val": "21.7%",
+    "stat3_lbl": "Creator Economy Growth",
+    "stat3_val": "Explosive"
+  },
+  "Future": {
+    "eyebrow_num": "07",
+    "eyebrow_text": "The Future",
+    "title1": "The Infrastructure of",
+    "title_accent": "Live Reality",
+    "desc": "From real-time news to exclusive experiences, SpEyePhone becomes the global layer for live human connection."
+  },
+  "Investor": {
+    "eyebrow_num": "08",
+    "eyebrow_text": "Investor Opportunity",
+    "title": "We are opening private discussions.",
+    "list1": "Early-stage investors",
+    "list2": "Strategic partners",
+    "list3": "Technology & payment partners",
+    "list4": "Global expansion contributors",
+    "card1_ttl": "High Growth Market",
+    "card1_body": "Massive global demand for real-time content and interactive experiences.",
+    "card2_ttl": "Scalable & Defensible",
+    "card2_body": "Unique technology and network effects create a strong competitive moat.",
+    "card3_ttl": "Long-Term Vision",
+    "card3_body": "Building a category-defining platform with global impact and outsized returns."
+  },
+  "CTA": {
+    "eyebrow_num": "09",
+    "eyebrow_text": "Let's Build the Future",
+    "headline1": "The future won't be watched.",
+    "headline_accent": "It will be",
+    "headline_accent2": "experienced live",
+    "sub": "SpEyePhone — A new market category."
+  },
+  "Footer": {
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "moderation": "Content Moderation",
+    "guidelines": "Community Guidelines",
+    "creator": "Creator Policy",
+    "kyc": "KYC & AML"
+  }
+}

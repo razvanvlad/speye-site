@@ -1,0 +1,123 @@
+{
+  "Nav": {
+    "vision": "Viziune",
+    "product": "Produs",
+    "opportunity": "Oportunitate",
+    "business": "Afacere",
+    "investors": "Investitori",
+    "early_invest": "Investiție Timpurie"
+  },
+  "Hero": {
+    "eyebrow_num": "01",
+    "eyebrow_text": "Viziunea",
+    "title": "Nu Construim o Aplicație.",
+    "subtitle": "Construim o Nouă Piață.",
+    "desc": "În timp real. Controlat. Monetizat.",
+    "watch_vision": "Urmărește Viziunea",
+    "pill1_title": "Experiențe Live",
+    "pill1_desc": "Oriunde în Lume",
+    "pill2_title": "Spectatorii Pot Controla",
+    "pill2_desc": "În Timp Real",
+    "pill3_title": "Acces Monetizat",
+    "pill3_desc": "Pentru Toată Lumea"
+  },
+  "Opportunity": {
+    "eyebrow_num": "02",
+    "eyebrow_text": "Oportunitatea",
+    "title": "Lumea se schimbă.",
+    "sub1": "Oamenii își doresc experiențe reale, fără filtre, în timp real.",
+    "sub2": "SpEyePhone se află la intersecția dintre live streaming, economia creatorilor și accesul la cerere.",
+    "tile1": "Știri de Ultimă Oră",
+    "tile2": "Acces Exclusiv",
+    "tile3": "Locuri Unice",
+    "tile4": "Oameni Reali",
+    "tile5": "Realitate Fără Filtre"
+  },
+  "HowItWorks": {
+    "eyebrow_num": "03",
+    "eyebrow_text": "Cum Funcționează",
+    "title1": "Simplu. Puternic.",
+    "title_accent": "Live.",
+    "step1": "<b>1.</b> Creatorul este LIVE oriunde",
+    "step2": "<b>2.</b> Spectatorii se alătură și plătesc",
+    "step3": "<b>3.</b> Spectatorii controlează camera",
+    "step4": "<b>4.</b> Creatorul transmite și monetizează"
+  },
+  "Business": {
+    "eyebrow_num": "04",
+    "eyebrow_text": "Model de Afaceri",
+    "title": "Surse Multiple de Venit.",
+    "stream1": "Sesiuni <b>Plătește-pe-minut</b>",
+    "stream2": "<b>Bacșișuri &</b> Cereri",
+    "stream3": "Acces <b>Premium</b>",
+    "stream4": "Sistem de <b>Licitații Media</b>",
+    "stream5": "Comisioane <b>Platformă</b>"
+  },
+  "Difference": {
+    "eyebrow_num": "05",
+    "eyebrow_text": "Diferența",
+    "title1": "Nu e rețea socială.",
+    "title2": "Nu e streaming.",
+    "title3": "Nu e",
+    "title_accent": "economia gig",
+    "diff1": "Control în Timp Real",
+    "diff2": "Acces Live Monetizat",
+    "diff3": "Piață Globală",
+    "diff4": "Tehnologie Scalabilă",
+    "diff5": "Plăți Securizate",
+    "diff6": "Moderare bazată pe AI"
+  },
+  "Scale": {
+    "eyebrow_num": "06",
+    "eyebrow_text": "Scalabilitate",
+    "title1": "Ofertă Infinită.",
+    "title2": "Cerere Infinită.",
+    "list1": "Fiecare utilizator poate deveni creator",
+    "list2": "Fiecare locație devine conținut",
+    "list3": "Fiecare moment are valoare",
+    "stat1_lbl": "Potențial Piață Globală",
+    "stat1_val": "$250Mld+",
+    "stat2_lbl": "Creștere Piață Live Streaming",
+    "stat2_val": "21.7%",
+    "stat3_lbl": "Creștere Economia Creatorilor",
+    "stat3_val": "Explozivă"
+  },
+  "Future": {
+    "eyebrow_num": "07",
+    "eyebrow_text": "Viitorul",
+    "title1": "Infrastructura",
+    "title_accent": "Realității Live",
+    "desc": "De la știri în timp real la experiențe exclusive, SpEyePhone devine stratul global pentru conexiunea umană live."
+  },
+  "Investor": {
+    "eyebrow_num": "08",
+    "eyebrow_text": "Oportunitate pentru Investitori",
+    "title": "Inițiem discuții private pentru investitori.",
+    "list1": "Investitori early-stage",
+    "list2": "Parteneri strategici",
+    "list3": "Parteneri de tehnologie & plăți",
+    "list4": "Contribuitori expansiune globală",
+    "card1_ttl": "Piață cu Creștere Rapidă",
+    "card1_body": "Cerere globală masivă pentru conținut în timp real și experiențe interactive.",
+    "card2_ttl": "Scalabil & Defensabil",
+    "card2_body": "Tehnologia unică și efectele de rețea creează un avantaj competitiv puternic.",
+    "card3_ttl": "Viziune pe Termen Lung",
+    "card3_body": "Construirea unei platforme definitorii cu impact global și randamente excepționale."
+  },
+  "CTA": {
+    "eyebrow_num": "09",
+    "eyebrow_text": "Să Construim Viitorul",
+    "headline1": "Viitorul nu va fi privit.",
+    "headline_accent": "Va fi",
+    "headline_accent2": "experimentat live",
+    "sub": "SpEyePhone — O nouă categorie de piață."
+  },
+  "Footer": {
+    "terms": "Termeni de Utilizare",
+    "privacy": "Politica de Confidențialitate",
+    "moderation": "Moderarea Conținutului",
+    "guidelines": "Regulile Comunității",
+    "creator": "Politica pentru Creatori",
+    "kyc": "KYC & AML"
+  }
+}

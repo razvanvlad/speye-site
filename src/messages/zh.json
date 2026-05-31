@@ -1,0 +1,123 @@
+{
+  "Nav": {
+    "vision": "愿景",
+    "product": "产品",
+    "opportunity": "机遇",
+    "business": "商业模式",
+    "investors": "投资者",
+    "early_invest": "早期投资"
+  },
+  "Hero": {
+    "eyebrow_num": "01",
+    "eyebrow_text": "愿景",
+    "title": "我们不是在开发一个应用。",
+    "subtitle": "我们在建立一个新市场。",
+    "desc": "实时。可控。商业化。",
+    "watch_vision": "观看愿景",
+    "pill1_title": "现场体验",
+    "pill1_desc": "世界任何角落",
+    "pill2_title": "观众可控制",
+    "pill2_desc": "实时互动",
+    "pill3_title": "付费访问",
+    "pill3_desc": "面向所有人"
+  },
+  "Opportunity": {
+    "eyebrow_num": "02",
+    "eyebrow_text": "机遇",
+    "title": "世界正在改变。",
+    "sub1": "人们想要真实的、无滤镜的、实时的体验。",
+    "sub2": "SpEyePhone 处于直播、创作者经济和按需访问的交汇点。",
+    "tile1": "突发新闻",
+    "tile2": "独家访问",
+    "tile3": "独特地点",
+    "tile4": "真实人物",
+    "tile5": "无滤镜现实"
+  },
+  "HowItWorks": {
+    "eyebrow_num": "03",
+    "eyebrow_text": "如何运作",
+    "title1": "简单。强大。",
+    "title_accent": "实时。",
+    "step1": "<b>1.</b> 创作者在任何地方进行直播",
+    "step2": "<b>2.</b> 观众立即加入并付款",
+    "step3": "<b>3.</b> 观众控制摄像头",
+    "step4": "<b>4.</b> 创作者直播并变现"
+  },
+  "Business": {
+    "eyebrow_num": "04",
+    "eyebrow_text": "商业模式",
+    "title": "多重收入来源。",
+    "stream1": "<b>按分钟付费</b>会话",
+    "stream2": "<b>打赏与</b>请求",
+    "stream3": "<b>高级</b>访问",
+    "stream4": "<b>媒体内容竞价</b>系统",
+    "stream5": "<b>平台</b>佣金"
+  },
+  "Difference": {
+    "eyebrow_num": "05",
+    "eyebrow_text": "与众不同",
+    "title1": "不是社交媒体。",
+    "title2": "不是流媒体。",
+    "title3": "不是",
+    "title_accent": "零工经济",
+    "diff1": "实时控制",
+    "diff2": "商业化的实时访问",
+    "diff3": "全球市场",
+    "diff4": "可扩展技术",
+    "diff5": "安全支付",
+    "diff6": "AI 驱动审核"
+  },
+  "Scale": {
+    "eyebrow_num": "06",
+    "eyebrow_text": "规模",
+    "title1": "无限的供应。",
+    "title2": "无限的需求。",
+    "list1": "每个用户都可以成为创作者",
+    "list2": "每个地点都会成为内容",
+    "list3": "每个时刻都有价值",
+    "stat1_lbl": "全球市场潜力",
+    "stat1_val": "$2500亿+",
+    "stat2_lbl": "直播市场复合年增长率",
+    "stat2_val": "21.7%",
+    "stat3_lbl": "创作者经济增长",
+    "stat3_val": "爆发式"
+  },
+  "Future": {
+    "eyebrow_num": "07",
+    "eyebrow_text": "未来",
+    "title1": "实时现实的",
+    "title_accent": "基础设施",
+    "desc": "从实时新闻到独家体验，SpEyePhone 将成为实时人类连接的全球网络层。"
+  },
+  "Investor": {
+    "eyebrow_num": "08",
+    "eyebrow_text": "投资者机遇",
+    "title": "我们正在开启私募洽谈。",
+    "list1": "早期投资者",
+    "list2": "战略合作伙伴",
+    "list3": "技术和支付合作伙伴",
+    "list4": "全球扩展贡献者",
+    "card1_ttl": "高增长市场",
+    "card1_body": "全球对实时内容和互动体验的巨大需求。",
+    "card2_ttl": "可扩展且具防御性",
+    "card2_body": "独特的技术和网络效应构筑了强大的竞争壁垒。",
+    "card3_ttl": "长期愿景",
+    "card3_body": "构建一个定义品类的平台，具有全球影响力和卓越的回报。"
+  },
+  "CTA": {
+    "eyebrow_num": "09",
+    "eyebrow_text": "共建未来",
+    "headline1": "未来不是用来观看的。",
+    "headline_accent": "而是用来",
+    "headline_accent2": "实时体验的",
+    "sub": "SpEyePhone — 一个新的市场类别。"
+  },
+  "Footer": {
+    "terms": "服务条款",
+    "privacy": "隐私政策",
+    "moderation": "内容审核",
+    "guidelines": "社区准则",
+    "creator": "创作者政策",
+    "kyc": "KYC 和反洗钱"
+  }
+}

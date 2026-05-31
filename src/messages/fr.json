@@ -1,0 +1,123 @@
+{
+  "Nav": {
+    "vision": "Vision",
+    "product": "Produit",
+    "opportunity": "Opportunité",
+    "business": "Business",
+    "investors": "Investisseurs",
+    "early_invest": "Investissement"
+  },
+  "Hero": {
+    "eyebrow_num": "01",
+    "eyebrow_text": "La Vision",
+    "title": "Nous ne construisons pas une application.",
+    "subtitle": "Nous construisons un nouveau marché.",
+    "desc": "En temps réel. Contrôlé. Monétisé.",
+    "watch_vision": "Voir la Vision",
+    "pill1_title": "Expériences en Direct",
+    "pill1_desc": "Partout dans le monde",
+    "pill2_title": "Les Spectateurs Contrôlent",
+    "pill2_desc": "En Temps Réel",
+    "pill3_title": "Accès Monétisé",
+    "pill3_desc": "Pour Tout le Monde"
+  },
+  "Opportunity": {
+    "eyebrow_num": "02",
+    "eyebrow_text": "L'Opportunité",
+    "title": "Le monde évolue.",
+    "sub1": "Les gens veulent des expériences réelles, sans filtre et en temps réel.",
+    "sub2": "SpEyePhone se situe à l'intersection de la diffusion en direct, de l'économie des créateurs et de l'accès à la demande.",
+    "tile1": "Dernières Nouvelles",
+    "tile2": "Accès Exclusif",
+    "tile3": "Lieux Uniques",
+    "tile4": "Vraies Personnes",
+    "tile5": "Réalité Sans Filtre"
+  },
+  "HowItWorks": {
+    "eyebrow_num": "03",
+    "eyebrow_text": "Comment ça Marche",
+    "title1": "Simple. Puissant.",
+    "title_accent": "En Direct.",
+    "step1": "<b>1.</b> Le créateur passe EN DIRECT n'importe où",
+    "step2": "<b>2.</b> Les spectateurs rejoignent et paient",
+    "step3": "<b>3.</b> Les spectateurs contrôlent la caméra",
+    "step4": "<b>4.</b> Le créateur diffuse et monétise"
+  },
+  "Business": {
+    "eyebrow_num": "04",
+    "eyebrow_text": "Modèle Économique",
+    "title": "Multiples Sources de Revenus.",
+    "stream1": "Sessions <b>Pay-per-minute</b>",
+    "stream2": "<b>Pourboires et</b> Demandes",
+    "stream3": "Accès <b>Premium</b>",
+    "stream4": "Système <b>d'Enchères de Médias</b>",
+    "stream5": "Commissions <b>de Plateforme</b>"
+  },
+  "Difference": {
+    "eyebrow_num": "05",
+    "eyebrow_text": "La Différence",
+    "title1": "Pas de réseaux sociaux.",
+    "title2": "Pas de streaming.",
+    "title3": "Pas de",
+    "title_accent": "gig economy",
+    "diff1": "Contrôle en Temps Réel",
+    "diff2": "Accès Monétisé en Direct",
+    "diff3": "Marché Mondial",
+    "diff4": "Technologie Évolutive",
+    "diff5": "Paiements Sécurisés",
+    "diff6": "Modération par l'IA"
+  },
+  "Scale": {
+    "eyebrow_num": "06",
+    "eyebrow_text": "Échelle",
+    "title1": "Offre Infinie.",
+    "title2": "Demande Infinie.",
+    "list1": "Chaque utilisateur peut devenir un créateur",
+    "list2": "Chaque lieu devient du contenu",
+    "list3": "Chaque moment a de la valeur",
+    "stat1_lbl": "Potentiel du Marché Mondial",
+    "stat1_val": "+250 Milliards $",
+    "stat2_lbl": "TCAC du Marché du Live",
+    "stat2_val": "21,7%",
+    "stat3_lbl": "Croissance de l'Économie des Créateurs",
+    "stat3_val": "Explosive"
+  },
+  "Future": {
+    "eyebrow_num": "07",
+    "eyebrow_text": "Le Futur",
+    "title1": "L'Infrastructure de",
+    "title_accent": "la Réalité en Direct",
+    "desc": "De l'actualité en temps réel aux expériences exclusives, SpEyePhone devient la couche mondiale de connexion humaine en direct."
+  },
+  "Investor": {
+    "eyebrow_num": "08",
+    "eyebrow_text": "Opportunité d'Investissement",
+    "title": "Nous ouvrons actuellement des discussions privées.",
+    "list1": "Investisseurs en phase d'amorçage",
+    "list2": "Partenaires stratégiques",
+    "list3": "Partenaires technologiques et de paiement",
+    "list4": "Contributeurs à l'expansion mondiale",
+    "card1_ttl": "Marché à Forte Croissance",
+    "card1_body": "Demande mondiale massive de contenu en temps réel et d'expériences interactives.",
+    "card2_ttl": "Évolutif et Défendable",
+    "card2_body": "Une technologie unique et des effets de réseau créent un avantage concurrentiel solide.",
+    "card3_ttl": "Vision à Long Terme",
+    "card3_body": "Construire une plateforme définissant la catégorie avec un impact et des rendements mondiaux exceptionnels."
+  },
+  "CTA": {
+    "eyebrow_num": "09",
+    "eyebrow_text": "Construisons le Futur",
+    "headline1": "Le futur ne sera pas regardé.",
+    "headline_accent": "Il sera",
+    "headline_accent2": "vécu en direct",
+    "sub": "SpEyePhone — Une nouvelle catégorie de marché."
+  },
+  "Footer": {
+    "terms": "Conditions d'Utilisation",
+    "privacy": "Politique de Confidentialité",
+    "moderation": "Modération du Contenu",
+    "guidelines": "Règles de la Communauté",
+    "creator": "Politique des Créateurs",
+    "kyc": "KYC & AML"
+  }
+}
