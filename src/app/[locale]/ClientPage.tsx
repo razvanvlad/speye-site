@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Link from "next/link";
+import { Link } from "../../i18n/routing";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
@@ -140,9 +140,9 @@ export default function Home() {
                 {tHero('desc')}
               </p>
               <div className="hero-ctas mt-8 flex flex-col sm:flex-row items-center gap-4">
-                <a href="/invest" className="btn btn-primary flex items-center justify-center w-full sm:w-fit">
+                <Link href="/invest" className="btn btn-primary flex items-center justify-center w-full sm:w-fit">
                   {tNav('early_invest')} <ArrowRight className="arrow w-4 h-4 ml-1" />
-                </a>
+                </Link>
                 <button className="btn btn-ghost flex items-center justify-center w-full sm:w-fit">
                   <Film className="w-4 h-4 mr-1.5" /> {tHero('watch_vision')}
                 </button>
@@ -538,7 +538,7 @@ export default function Home() {
               <p className="sub">{tCta('sub')}</p>
             </div>
             <div className="cta-col">
-              <a href="/invest" className="btn btn-primary w-fit">{tNav('early_invest')} <ArrowRight className="arrow w-4 h-4" /></a>
+              <Link href="/invest" className="btn btn-primary w-fit">{tNav('early_invest')} <ArrowRight className="arrow w-4 h-4" /></Link>
             </div>
             <div className="cta-contact">
               <a href="mailto:contact@speyephone.com" className="contact-link"><Mail className="w-5 h-5" /> contact@speyephone.com</a>
