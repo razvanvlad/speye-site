@@ -406,7 +406,7 @@ export default function InvestPage() {
   const [hoveredTier, setHoveredTier] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen bg-[#05060d] text-white font-sans selection:bg-[#7a3cff] selection:text-white pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-[#05060d] text-white font-sans selection:bg-[#7a3cff] selection:text-white pb-8 relative overflow-hidden">
 
       <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-500/10 blur-[150px] pointer-events-none" />
       <div className="absolute top-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-500/10 blur-[150px] pointer-events-none" />
