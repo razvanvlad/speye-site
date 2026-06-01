@@ -630,50 +630,52 @@ export default function InvestPage() {
         </div>
 
         {/* Footer Assurances */}
-        <div className="flex flex-col gap-3 pt-6 pb-4 border-t border-white/10">
-
-          <div className="flex flex-col xl:flex-row items-center justify-center gap-8 xl:gap-14 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md px-4 sm:px-6 py-8 xl:py-5 w-full overflow-hidden">
+        <div className="flex flex-col gap-3 pt-6 pb-4">
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-y-6 gap-x-8 rounded-2xl border border-blue-500/20 bg-blue-500/[0.04] p-6 w-full overflow-hidden divide-y xl:divide-y-0 xl:divide-x divide-blue-500/10">
             
             {/* SECURE & TRUSTED */}
-            <div className="flex flex-col xl:flex-row items-center gap-6 xl:gap-4 w-full xl:w-auto">
-              <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4">
-                <ShieldCheck className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
+            <div className="flex flex-col justify-center gap-4 xl:pr-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-6 h-6 text-blue-400" strokeWidth={1.5} />
+                </div>
                 <div>
-                  <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">{t("footer_secure_title")}</h4>
+                  <h4 className="text-sm font-bold text-white mb-0.5 uppercase tracking-wide">{t("footer_secure_title")}</h4>
                   <p className="text-[11px] text-white/50 leading-tight">{t("footer_secure_desc")}</p>
                 </div>
               </div>
-              <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0 mx-2" />
-              <div className="flex flex-wrap items-center justify-center gap-4 xl:gap-5 w-full xl:w-auto px-2 xl:px-0">
-                <img src="/payments/stripe-icon.svg" alt="Stripe" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
-                <img src="/payments/visa-logo.svg" alt="Visa" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
-                <img src="/payments/Mastercard-logo.svg" alt="Mastercard" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
-                <img src="/payments/apple-pay-svgrepo-com.svg" alt="Apple Pay" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
-                <img src="/payments/google-pay.svg" alt="Google Pay" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
+              <div className="flex flex-wrap items-center gap-3 pl-16">
+                <div className="bg-white/5 rounded px-2 py-1"><img src="/payments/stripe-icon.svg" alt="Stripe" className="h-5 w-auto opacity-90 object-contain" /></div>
+                <div className="bg-white/5 rounded px-2 py-1"><img src="/payments/visa-logo.svg" alt="Visa" className="h-5 w-auto opacity-90 object-contain" /></div>
+                <div className="bg-white/5 rounded px-2 py-1"><img src="/payments/Mastercard-logo.svg" alt="Mastercard" className="h-5 w-auto opacity-90 object-contain" /></div>
+                <div className="bg-white/5 rounded px-2 py-1"><img src="/payments/apple-pay-svgrepo-com.svg" alt="Apple Pay" className="h-5 w-auto opacity-90 object-contain" /></div>
+                <div className="bg-white/5 rounded px-2 py-1"><img src="/payments/google-pay.svg" alt="Google Pay" className="h-5 w-auto opacity-90 object-contain" /></div>
               </div>
             </div>
-
-            <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0" />
-            <div className="xl:hidden w-full max-w-[200px] h-px bg-white/10" />
 
             {/* AUTOMATIC CERTIFICATE */}
-            <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4 w-full xl:w-auto justify-center xl:justify-start">
-              <Award className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
-              <div>
-                <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">{t("footer_cert_title")}</h4>
-                <p className="text-[11px] text-white/50 leading-tight">{t("footer_cert_desc")}</p>
+            <div className="flex flex-col justify-center gap-4 pt-6 xl:pt-0 xl:pl-8 xl:pr-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center shrink-0">
+                  <Award className="w-6 h-6 text-blue-400" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-white mb-0.5 uppercase tracking-wide">{t("footer_cert_title")}</h4>
+                  <p className="text-[11px] text-white/50 leading-tight">{t("footer_cert_desc")}</p>
+                </div>
               </div>
             </div>
 
-            <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0" />
-            <div className="xl:hidden w-full max-w-[200px] h-px bg-white/10" />
-
             {/* SAFE & COMPLIANT */}
-            <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4 w-full xl:w-auto justify-center xl:justify-start">
-              <LockKeyhole className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
-              <div>
-                <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">{t("footer_safe_title")}</h4>
-                <p className="text-[11px] text-white/50 leading-tight">{t("footer_safe_desc")}</p>
+            <div className="flex flex-col justify-center gap-4 pt-6 xl:pt-0 xl:pl-8">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center shrink-0">
+                  <LockKeyhole className="w-6 h-6 text-blue-400" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-white mb-0.5 uppercase tracking-wide">{t("footer_safe_title")}</h4>
+                  <p className="text-[11px] text-white/50 leading-tight">{t("footer_safe_desc")}</p>
+                </div>
               </div>
             </div>
 
