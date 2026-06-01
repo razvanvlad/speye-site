@@ -146,58 +146,63 @@ function PaymentModal({ tier, onClose }: { tier: TierConfig; onClose: () => void
 
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+    <div className="fixed inset-0 z-50 overflow-y-auto">
+      <div className="flex min-h-full items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
-      <div
-        className="relative w-full max-w-lg rounded-2xl border bg-[#0a0d1a] shadow-2xl overflow-hidden"
-        style={{ borderColor: `${tier.color}40`, boxShadow: `0 0 60px ${tier.color}15` }}
-      >
-        {/* Modal header */}
         <div
-          className="flex items-center justify-between px-8 pt-7 pb-5 border-b border-white/10"
-          style={{ background: `linear-gradient(135deg, ${tier.color}08, transparent)` }}
+          className="relative w-full max-w-lg rounded-2xl border bg-[#0a0d1a] shadow-2xl overflow-hidden"
+          style={{ borderColor: `${tier.color}40`, boxShadow: `0 0 60px ${tier.color}15` }}
         >
-          <div className="flex items-center gap-3">
-            <div
-              className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
-              style={{ backgroundColor: `${tier.color}15`, color: tier.color, border: `1px solid ${tier.color}40` }}
-            >
-              {tier.icon}
-            </div>
-            <div>
-              <div className="text-[11px] uppercase tracking-widest font-mono mb-0.5" style={{ color: tier.color }}>
-                {t('modal_investment')} — {tier.price}
+          {/* Modal header */}
+          <div
+            className="relative flex items-center px-6 sm:px-8 pt-7 pb-5 border-b border-white/10"
+            style={{ background: `linear-gradient(135deg, ${tier.color}08, transparent)` }}
+          >
+            <div className="flex items-center gap-3">
+              <div
+                className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
+                style={{ backgroundColor: `${tier.color}15`, color: tier.color, border: `1px solid ${tier.color}40` }}
+              >
+                {tier.icon}
               </div>
-              <div className="text-base font-display font-bold leading-tight">{t(tier.nameKey)}</div>
+              <div className="max-w-[80%] text-start">
+                <div className="text-[11px] uppercase tracking-widest font-mono mb-0.5" style={{ color: tier.color }}>
+                  {t('modal_investment')} — {tier.price}
+                </div>
+                <div className="text-base font-display font-bold leading-tight">{t(tier.nameKey)}</div>
+              </div>
             </div>
-          </div>
-          <button onClick={onClose} className="text-white/30 hover:text-white/70 transition-colors ml-4 shrink-0">
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Tabs */}
-        <div className="flex justify-center sm:justify-start border-b border-white/10 px-2 sm:px-8 pt-5 gap-1 sm:gap-2 overflow-x-auto scrollbar-hide">
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`flex items-center justify-center text-center gap-2 px-3 sm:px-4 py-2.5 rounded-t-lg text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
-                activeTab === tab
-                  ? 'text-white border-b-2 -mb-px'
-                  : 'text-white/40 hover:text-white/70'
-              }`}
-              style={activeTab === tab ? { borderColor: tier.color, color: tier.color } : {}}
+            <button 
+              onClick={onClose} 
+              className="absolute top-1/2 -translate-y-1/2 p-2.5 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all shadow-lg hover:scale-105 active:scale-95"
+              style={{ right: '1.5rem', left: 'auto' }}
             >
-              {tabIcon[tab]}
-              {tabLabel[tab]}
+              <X className="w-5 h-5" />
             </button>
-          ))}
-        </div>
+          </div>
 
-        {/* Tab content */}
-        <div className="px-8 py-7 overflow-y-auto max-h-[85vh] scrollbar-hide">
+          {/* Tabs */}
+          <div className="flex w-full border-b border-white/10 px-4 sm:px-8 pt-5 gap-2">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`flex-1 flex flex-col sm:flex-row items-center justify-center text-center gap-1.5 sm:gap-2 py-3 px-1 sm:px-2 rounded-t-xl text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all ${
+                  activeTab === tab
+                    ? 'text-white border-b-2 -mb-px bg-white/5'
+                    : 'text-white/40 hover:text-white/70 hover:bg-white/[0.02]'
+                }`}
+                style={activeTab === tab ? { borderColor: tier.color, color: tier.color } : {}}
+              >
+                {tabIcon[tab]}
+                <span className="whitespace-nowrap">{tabLabel[tab]}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Tab content */}
+          <div className="px-6 sm:px-8 py-7">
 
           {/* ── CARD TAB ── */}
           {activeTab === "card" && tier.hasCard && (
@@ -389,6 +394,7 @@ function PaymentModal({ tier, onClose }: { tier: TierConfig; onClose: () => void
         </div>
       </div>
     </div>
+  </div>
   );
 }
 
@@ -496,8 +502,464 @@ export default function InvestPage() {
           </div>
         </div>
 
+        {/* Pricing Tiers Grid */}
+        <div id="partnerships" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-8 md:gap-4 mb-16">
+          {TIER_CONFIGS.map((tier) => (
+            <div
+              key={t(tier.nameKey)}
+              className={`relative flex flex-col p-6 md:p-4 w-full max-w-[340px] mx-auto md:max-w-none rounded-2xl border transition-all duration-300 hover:-translate-y-2 group ${tier.popular ? 'bg-[#141a35] scale-105 z-10 shadow-[0_0_40px_rgba(255,193,7,0.15)]' : 'bg-[#0a0d1a] hover:bg-[#141a35]'}`}
+              style={{
+                borderColor: tier.popular ? tier.color : 'rgba(255,255,255,0.1)',
+                boxShadow: tier.popular ? `0 0 20px ${tier.color}40, inset 0 0 20px ${tier.color}10` : 'none',
+              }}
+            >
+              {tier.popular && (
+                <div
+                  className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-black flex items-center gap-1 shadow-lg"
+                  style={{ backgroundColor: tier.color }}
+                >
+                  {t("tier_popular")}
+                </div>
+              )}
+
+              {!tier.popular && (
+                <div
+                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                  style={{ boxShadow: `0 0 20px ${tier.color}20, inset 0 0 1px ${tier.color}80` }}
+                />
+              )}
+
+              {/* Tier header */}
+              <div className="flex flex-col items-center text-center mb-6 pb-6 border-b border-white/10 relative z-10">
+                <div
+                  className="w-16 h-16 rounded-full border mb-4 flex items-center justify-center"
+                  style={{ borderColor: `${tier.color}50`, backgroundColor: `${tier.color}12`, color: tier.color, boxShadow: `0 0 24px ${tier.color}30` }}
+                >
+                  {tier.icon}
+                </div>
+                <h3 className="text-[13px] font-bold uppercase tracking-wider mb-4" style={{ color: tier.color }}>{t(tier.nameKey)}</h3>
+                <div className="text-3xl font-display font-bold mb-3">{tier.price}</div>
+                <div
+                  className={`font-bold ${("equityKey" in tier) ? "text-sm text-center leading-tight" : "text-lg"}`}
+                  style={{ color: tier.color }}
+                >
+                  {("equityKey" in tier && tier.equityKey) ? t(tier.equityKey as string) : tier.equity}
+                </div>
+                <div className="text-[10px] text-white/50 uppercase tracking-widest mt-1">{t(tier.equityLabelKey)}</div>
+              </div>
+
+              {/* Features */}
+              <ul className="flex-1 flex flex-col gap-4 mb-8 relative z-10">
+                {tier.featureKeys.map((featureKey, idx) => (
+                  <li key={idx} className="flex gap-3 text-[13px] text-white/70 leading-snug">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: tier.color }} />
+                    {t(featureKey)}
+                  </li>
+                ))}
+              </ul>
+
+              {/* Single CTA */}
+              <div className="relative z-10">
+                <button
+                  onClick={() => setActiveTier(tier)}
+                  onMouseEnter={() => setHoveredTier(tier.nameKey)}
+                  onMouseLeave={() => setHoveredTier(null)}
+                  className="w-full py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2 active:scale-95"
+                  style={{
+                    background: hoveredTier === tier.nameKey
+                      ? `linear-gradient(90deg, ${tier.color}90, ${tier.color})`
+                      : `linear-gradient(90deg, ${tier.color}40, ${tier.color}80)`,
+                    boxShadow: hoveredTier === tier.nameKey
+                      ? `0 0 28px ${tier.color}cc, 0 0 60px ${tier.color}55, 0 6px 20px ${tier.color}80`
+                      : `0 4px 15px ${tier.color}25`,
+                    border: `1px solid ${tier.color}`,
+                    color: 'white',
+                    transform: hoveredTier === tier.nameKey ? 'translateY(-2px) scale(1.02)' : 'none',
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  {t(tier.ctaKey)} <ArrowRight className="w-4 h-4" />
+                </button>
+
+                {/* Payment method hint */}
+                <div className="mt-3 flex items-center justify-center gap-3 flex-nowrap whitespace-nowrap">
+                  {tier.hasCard && (
+                    <span className="text-[9px] text-white/70 font-mono uppercase tracking-wide">{t("hint_card")}</span>
+                  )}
+                  {tier.hasCard && <span className="text-white/20 text-[9px]">·</span>}
+                  <span className="text-[9px] text-white/70 font-mono uppercase tracking-wide">{t("hint_bank")}</span>
+                  <span className="text-white/20 text-[9px]">·</span>
+                  <span className="text-[9px] text-white/70 font-mono uppercase tracking-wide flex items-center gap-1">
+                    <Image src="/payments/usdt-icon.svg" alt="USDT" width={10} height={10} />
+                    {t("modal_tab_crypto")}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Contract Download Notice */}
+        <div className="mb-6 rounded-2xl border border-blue-500/20 bg-blue-500/[0.04] p-6 flex flex-col sm:flex-row items-center justify-between gap-5">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center shrink-0">
+              <FileText className="w-6 h-6 text-blue-400" />
+            </div>
+            <div>
+              <div className="text-sm font-bold text-white mb-0.5 uppercase tracking-wide">
+                {t("contract_title")}
+              </div>
+              <div className="text-xs text-white/50 leading-relaxed max-w-lg">
+                {t("contract_desc")}
+              </div>
+            </div>
+          </div>
+          <a
+            href="/payments/EARLY%20INVESTMENT%202.0.pdf"
+            download
+            className="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm uppercase tracking-widest whitespace-nowrap transition-all hover:brightness-110 active:scale-95 shrink-0"
+            style={{
+              background: 'linear-gradient(90deg, rgba(44,123,255,0.3), rgba(122,60,255,0.3))',
+              border: '1px solid rgba(44,123,255,0.4)',
+              color: 'white',
+            }}
+          >
+            <FileText className="w-4 h-4" />
+            {t("contract_download")}
+          </a>
+        </div>
+
+        {/* Footer Assurances */}
+        <div className="flex flex-col gap-3 pt-6 pb-4 border-t border-white/10">
+
+          <div className="flex flex-col xl:flex-row items-center justify-center gap-8 xl:gap-14 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md px-4 sm:px-6 py-8 xl:py-5 w-full overflow-hidden">
+            
+            {/* SECURE & TRUSTED */}
+            <div className="flex flex-col xl:flex-row items-center gap-6 xl:gap-4 w-full xl:w-auto">
+              <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4">
+                <ShieldCheck className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
+                <div>
+                  <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">{t("footer_secure_title")}</h4>
+                  <p className="text-[11px] text-white/50 leading-tight">{t("footer_secure_desc")}</p>
+                </div>
+              </div>
+              <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0 mx-2" />
+              <div className="flex flex-wrap items-center justify-center gap-4 xl:gap-5 w-full xl:w-auto px-2 xl:px-0">
+                <img src="/payments/stripe-icon.svg" alt="Stripe" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
+                <img src="/payments/visa-logo.svg" alt="Visa" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
+                <img src="/payments/Mastercard-logo.svg" alt="Mastercard" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
+                <img src="/payments/apple-pay-svgrepo-com.svg" alt="Apple Pay" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
+                <img src="/payments/google-pay.svg" alt="Google Pay" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
+              </div>
+            </div>
+
+            <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0" />
+            <div className="xl:hidden w-full max-w-[200px] h-px bg-white/10" />
+
+            {/* AUTOMATIC CERTIFICATE */}
+            <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4 w-full xl:w-auto justify-center xl:justify-start">
+              <Award className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
+              <div>
+                <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">{t("footer_cert_title")}</h4>
+                <p className="text-[11px] text-white/50 leading-tight">{t("footer_cert_desc")}</p>
+              </div>
+            </div>
+
+            <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0" />
+            <div className="xl:hidden w-full max-w-[200px] h-px bg-white/10" />
+
+            {/* SAFE & COMPLIANT */}
+            <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4 w-full xl:w-auto justify-center xl:justify-start">
+              <LockKeyhole className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
+              <div>
+                <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">{t("footer_safe_title")}</h4>
+                <p className="text-[11px] text-white/50 leading-tight">{t("footer_safe_desc")}</p>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Info Disclaimer */}
+          <div className="flex items-center justify-center gap-2 rounded-xl border border-white/5 bg-[#0a0d1a]/50 backdrop-blur-sm p-3 text-center w-full">
+             <Info className="w-4 h-4 text-white/40 shrink-0" />
+             <p className="text-[11px] text-white/40">
+               {t("footer_disclaimer")}
+             </p>
+          </div>
+
+        </div>{/* end footer assurances */}
+
+{/* ── $1B OPPORTUNITY SECTION ── */}
+        <div id="upside" className="mt-20 relative z-10 font-sans">
+          
+          {/* Header */}
+          <div className="flex flex-col items-center text-center mb-16">
+            <h2 className="font-display text-4xl md:text-5xl font-bold mb-3 tracking-tight">
+              {t("opp_title")} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4ad6ff] via-[#2c7bff] to-[#d63cff]">{t("opp_title_accent")}</span>
+            </h2>
+            <div className="flex items-center gap-4 w-full max-w-2xl justify-center px-4">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-white/40" />
+              <span className="text-xs md:text-sm font-mono tracking-[0.2em] text-white/70 uppercase text-center max-w-[85%] md:max-w-none md:whitespace-nowrap">
+                {t.rich("opp_subtitle", {
+                  accent: (chunks) => <span className="text-[#2c7bff] font-bold">{chunks}</span>
+                })}
+              </span>
+              <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/20 to-white/40" />
+            </div>
+          </div>
+
+          {/* Grid Layout (3 Cards) */}
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-6">
+            
+            {/* Uber Card */}
+            <div className="lg:col-span-1 relative h-[420px] rounded-2xl border border-white/10 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:border-[#2c7bff]/40 hover:shadow-[0_0_30px_rgba(44,123,255,0.15)] flex flex-col justify-center p-8">
+              {/* Background image */}
+              <div 
+                className="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style={{ backgroundImage: "url('/uber_bg.png')" }}
+              />
+              {/* Deep Gradient overlay */}
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#05060d] via-[#05060d]/75 to-[#05060d]/20" />
+              
+              {/* Content */}
+              <div className="relative z-20 flex flex-col h-full justify-center">
+                <div className="flex flex-col gap-6">
+                  {/* Top: Logo & Title Row */}
+                  <div className="flex items-center gap-5">
+                    <div className="w-20 h-20 bg-black border border-white/10 rounded-2xl shrink-0 flex items-center justify-center p-4 shadow-lg">
+                      <img src="/logos/uber.svg" alt="Uber Logo" className="w-full h-full object-contain brightness-0 invert" />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                      <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-none mb-2">Uber</h3>
+                      <span className="text-xs font-mono font-bold tracking-widest text-[#4ad6ff] uppercase">{t("opp_uber_tagline")}</span>
+                    </div>
+                  </div>
+
+                  <div className="w-10 h-[2px] bg-[#4ad6ff]/50 rounded-full" />
+
+                  {/* Bottom: Description */}
+                  <p className="text-sm md:text-base text-white/80 leading-relaxed font-sans max-w-[95%]">
+                    {t("opp_uber_desc")}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Airbnb Card */}
+            <div className="lg:col-span-1 relative h-[420px] rounded-2xl border border-white/10 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:border-red-500/40 hover:shadow-[0_0_30px_rgba(239,68,68,0.15)] flex flex-col justify-center p-8">
+              {/* Background image */}
+              <div 
+                className="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style={{ backgroundImage: "url('/airbnb_bg.png')" }}
+              />
+              {/* Deep Gradient overlay */}
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#05060d] via-[#05060d]/75 to-[#05060d]/20" />
+              
+              {/* Content */}
+              <div className="relative z-20 flex flex-col h-full justify-center">
+                <div className="flex flex-col gap-6">
+                  {/* Top: Logo & Title Row */}
+                  <div className="flex items-center gap-5">
+                    <div className="w-20 h-20 bg-[#ff385c] border border-white/10 rounded-2xl shrink-0 flex items-center justify-center p-4 shadow-lg">
+                      <img src="/logos/airbnb.svg" alt="Airbnb Logo" className="w-full h-full object-contain brightness-0 invert" />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                      <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-none mb-2">airbnb</h3>
+                      <span className="text-xs font-mono font-bold tracking-widest text-[#ff385c] uppercase">{t("opp_airbnb_tagline")}</span>
+                    </div>
+                  </div>
+
+                  <div className="w-10 h-[2px] bg-[#ff385c]/50 rounded-full" />
+
+                  {/* Bottom: Description */}
+                  <p className="text-sm md:text-base text-white/80 leading-relaxed font-sans max-w-[95%]">
+                    {t("opp_airbnb_desc")}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* SpEyePhone Card */}
+            <div className="lg:col-span-2 relative h-[420px] rounded-2xl border border-purple-500/25 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:border-[#7a3cff]/50 hover:shadow-[0_0_35px_rgba(122,60,255,0.25)] flex flex-col">
+              {/* Background image */}
+              <div 
+                className="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style={{ backgroundImage: "url('/speyephone_bg.png')" }}
+              />
+              {/* Left-to-right deep Gradient overlay */}
+              <div className="absolute inset-0 z-10 bg-gradient-to-r from-transparent via-[#05060d]/60 to-[#05060d]/95" />
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#05060d]/60 via-transparent to-transparent md:hidden" />
+              
+              {/* Content */}
+              <div className="relative z-20 flex flex-col h-full justify-end md:justify-center items-start md:items-end p-8 text-left md:text-left">
+                <div className="w-full md:w-[65%] flex flex-col items-start md:items-start gap-8">
+                  
+                  {/* Top: Logo & Title Row */}
+                  <div className="flex flex-col lg:flex-row items-start lg:items-center gap-5 justify-start w-full">
+                    <div className="w-20 h-20 bg-[#0a0d1a]/80 backdrop-blur-md border border-[#7a3cff]/40 rounded-2xl shrink-0 flex items-center justify-center p-3.5 shadow-[0_0_25px_rgba(214,60,255,0.35)]">
+                      <img src="/speye-logo-eye.webp" alt="SpEyePhone Logo" className="w-full h-full object-contain animate-pulse" />
+                    </div>
+                    <div className="flex flex-col items-start justify-center">
+                      <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-none mb-2">SpEyePhone</h3>
+                      <span className="text-xs font-mono font-bold tracking-widest text-[#d63cff] uppercase">{t("opp_speye_tagline")}</span>
+                    </div>
+                  </div>
+
+                  <div className="w-10 h-[2px] bg-[#d63cff]/50 rounded-full" />
+
+                  {/* Bottom: Description */}
+                  <div className="flex flex-col items-start gap-2">
+                    <p className="text-sm md:text-base text-white/80 leading-relaxed font-sans max-w-[95%]">
+                      {t("opp_speye_desc")}
+                    </p>
+                    <p className="text-sm md:text-base font-bold font-sans text-[#d63cff] drop-shadow-[0_0_8px_rgba(214,60,255,0.4)]">
+                      {t("opp_speye_new_cat")}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Simplified Investor Explanation */}
+          <div className="flex flex-col items-center text-center border border-white/10 rounded-2xl bg-[#05060d]/60 backdrop-blur-md p-6 md:px-12 md:py-10 mb-6 shadow-[0_0_30px_rgba(122,60,255,0.03)] w-full">
+            <h4 className="text-[11px] font-mono uppercase tracking-[0.2em] text-white/50 mb-6 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2c7bff] inline-block" />
+              Simplified Investor Explanation
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2c7bff] inline-block" />
+            </h4>
+            
+            <p className="text-white text-lg md:text-xl leading-relaxed font-sans max-w-2xl mx-auto mb-8">
+              The niche SpEyePhone is uniquely positioned to dominate:<br/>
+              <strong className="text-[#d63cff] drop-shadow-[0_0_8px_rgba(214,60,255,0.4)]">real-time controlled live experiences.</strong>
+            </p>
+            
+            <div className="w-24 h-px bg-white/10 mx-auto mb-8" />
+            
+            <p className="text-white/80 text-base md:text-lg leading-relaxed font-sans max-w-2xl mx-auto mb-8">
+              We are not trying to capture the entire streaming market.<br/>
+              We are focusing on a very specific high-value segment:<br/>
+              <strong className="text-[#4ad6ff]">real-time interactive human experiences.</strong>
+            </p>
+            
+            <div className="w-24 h-px bg-[#2c7bff]/30 mx-auto mb-8" />
+            
+            <p className="text-white/60 text-base md:text-lg leading-relaxed italic font-sans max-w-2xl mx-auto">
+              “Uber didn’t own all transportation.<br/>
+              Airbnb didn’t own all hospitality.<br/>
+              They dominated a new category inside a massive market.<br/>
+              <strong className="text-white not-italic">That’s exactly what SpEyePhone is doing.</strong>”
+            </p>
+          </div>
+
+          
+          {/* Valuation Row Box */}
+          <div className="flex flex-col md:flex-row items-center justify-between border border-white/10 rounded-2xl bg-[#05060d]/60 backdrop-blur-md p-6 md:px-12 md:py-8 gap-8 mb-6">
+            <div className="flex flex-col md:flex-row items-center text-center md:text-left gap-8 flex-1">
+              {/* Icon circle */}
+              <div className="w-20 h-20 rounded-full border border-[#7a3cff]/50 bg-transparent text-white flex items-center justify-center shrink-0 shadow-[0_0_30px_rgba(122,60,255,0.3)]">
+                <TrendingUp className="w-8 h-8 text-[#d63cff]" strokeWidth={1.5} />
+              </div>
+              <div className="flex flex-col">
+                <h4 className="text-2xl sm:text-3xl font-bold font-sans text-white tracking-tight mb-2">
+                  {t("opp_val_title")}
+                </h4>
+                <p className="text-sm sm:text-base text-white/50 mb-1 font-sans">
+                  {t("opp_val_sub")}
+                </p>
+                <p className="text-sm sm:text-base text-[#d63cff] font-sans drop-shadow-[0_0_8px_rgba(214,60,255,0.3)]">
+                  {t("opp_val_accent")}
+                </p>
+              </div>
+            </div>
+            
+            {/* Divider */}
+            <div className="hidden md:block w-px h-24 bg-white/10 mx-4 shrink-0" />
+            <div className="md:hidden w-full h-px bg-white/10 my-2" />
+
+            {/* Valuation callout */}
+            <div className="flex flex-col items-center justify-center shrink-0 text-center md:pl-8 md:pr-4">
+              <span className="text-6xl font-bold font-sans tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#2c7bff] to-[#9d4edd] pb-1">
+                $1B+
+              </span>
+              <span className="text-[11px] font-sans font-semibold tracking-[0.15em] text-white/90 mt-1 uppercase">
+                {t("opp_val_target")}
+              </span>
+            </div>
+          </div>
+
+          {/* Four trust badges row */}
+          <div className="flex flex-col lg:flex-row items-stretch justify-between border border-white/10 rounded-2xl bg-[#05060d]/60 backdrop-blur-md p-6 lg:p-8 mb-6 gap-8 lg:gap-0 shadow-[0_0_30px_rgba(122,60,255,0.03)]">
+            
+            {/* Badge 1: Early Entry */}
+            <div className="flex flex-1 gap-4 items-center lg:items-start lg:pr-6 group">
+              <Clock className="w-12 h-12 text-[#2c7bff] shrink-0 drop-shadow-[0_0_12px_rgba(44,123,255,0.4)] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.2} />
+              <div className="flex flex-col">
+                <h5 className="text-[13px] font-bold tracking-wider text-[#4ad6ff] uppercase mb-1">{t("opp_badge_early")}</h5>
+                <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-sans">
+                  {t("opp_badge_early_desc")}
+                </p>
+              </div>
+            </div>
+
+            <div className="hidden lg:block w-px bg-white/10 shrink-0" />
+
+            {/* Badge 2: Exponential Upside */}
+            <div className="flex flex-1 gap-4 items-center lg:items-start lg:px-6 group">
+              <TrendingUp className="w-12 h-12 text-[#2c7bff] shrink-0 drop-shadow-[0_0_12px_rgba(44,123,255,0.4)] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.2} />
+              <div className="flex flex-col">
+                <h5 className="text-[13px] font-bold tracking-wider text-[#4ad6ff] uppercase mb-1">{t("opp_badge_upside")}</h5>
+                <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-sans">
+                  {t("opp_badge_upside_desc")}
+                </p>
+              </div>
+            </div>
+
+            <div className="hidden lg:block w-px bg-white/10 shrink-0" />
+
+            {/* Badge 3: Large Addressable Market */}
+            <div className="flex flex-1 gap-4 items-center lg:items-start lg:px-6 group">
+              <Gem className="w-12 h-12 text-[#9d4edd] shrink-0 drop-shadow-[0_0_12px_rgba(157,78,221,0.4)] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.2} />
+              <div className="flex flex-col">
+                <h5 className="text-[13px] font-bold tracking-wider text-[#d63cff] uppercase mb-1">{t("opp_badge_market")}</h5>
+                <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-sans">
+                  {t("opp_badge_market_desc")}
+                </p>
+              </div>
+            </div>
+
+            <div className="hidden lg:block w-px bg-white/10 shrink-0" />
+
+            {/* Badge 4: Real Utility */}
+            <div className="flex flex-1 gap-4 items-center lg:items-start lg:pl-6 group">
+              <ShieldCheck className="w-12 h-12 text-[#9d4edd] shrink-0 drop-shadow-[0_0_12px_rgba(157,78,221,0.4)] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.2} />
+              <div className="flex flex-col">
+                <h5 className="text-[13px] font-bold tracking-wider text-[#d63cff] uppercase mb-1">{t("opp_badge_utility")}</h5>
+                <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-sans">
+                  {t("opp_badge_utility_desc")}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Invitation banner locked */}
+          <div className="flex flex-col items-center justify-center border border-white/10 rounded-2xl bg-[#05060d]/60 backdrop-blur-md p-6 lg:p-8 gap-1 shadow-[0_0_30px_rgba(122,60,255,0.03)] mb-6 mt-8">
+            <div className="flex items-center gap-3 mb-1">
+              <Lock className="w-6 h-6 text-[#9d4edd] drop-shadow-[0_0_10px_rgba(157,78,221,0.4)]" strokeWidth={1.5} />
+              <h5 className="text-xl sm:text-2xl font-bold font-sans tracking-widest text-[#d63cff] drop-shadow-[0_0_8px_rgba(214,60,255,0.2)] uppercase leading-none mt-0.5">
+                {t("opp_invitation")}
+              </h5>
+            </div>
+            <p className="text-sm text-white/50 font-sans mt-1">
+              {t("progress_limited")}
+            </p>
+          </div>
+
+        </div>
+
         {/* Market Opportunity Section */}
-        <div id="market" className="mt-28 mb-24 relative z-10">
+        <div id="market" className="mt-28 relative z-10">
           {/* Symmetrical unboxed Earth planet background on the right side */}
           <div 
             className="absolute right-[-10%] top-[-10%] w-[60%] h-[120%] z-0 bg-contain bg-right bg-no-repeat opacity-35 mix-blend-screen pointer-events-none" 
@@ -749,431 +1211,7 @@ export default function InvestPage() {
           </div>
         </div>
 
-{/* Pricing Tiers Grid */}
-        <div id="partnerships" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-8 md:gap-4 mb-16">
-          {TIER_CONFIGS.map((tier) => (
-            <div
-              key={t(tier.nameKey)}
-              className={`relative flex flex-col p-6 md:p-4 w-full max-w-[340px] mx-auto md:max-w-none rounded-2xl border transition-all duration-300 hover:-translate-y-2 group ${tier.popular ? 'bg-[#141a35] scale-105 z-10 shadow-[0_0_40px_rgba(255,193,7,0.15)]' : 'bg-[#0a0d1a] hover:bg-[#141a35]'}`}
-              style={{
-                borderColor: tier.popular ? tier.color : 'rgba(255,255,255,0.1)',
-                boxShadow: tier.popular ? `0 0 20px ${tier.color}40, inset 0 0 20px ${tier.color}10` : 'none',
-              }}
-            >
-              {tier.popular && (
-                <div
-                  className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-black flex items-center gap-1 shadow-lg"
-                  style={{ backgroundColor: tier.color }}
-                >
-                  {t("tier_popular")}
-                </div>
-              )}
-
-              {!tier.popular && (
-                <div
-                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                  style={{ boxShadow: `0 0 20px ${tier.color}20, inset 0 0 1px ${tier.color}80` }}
-                />
-              )}
-
-              {/* Tier header */}
-              <div className="flex flex-col items-center text-center mb-6 pb-6 border-b border-white/10 relative z-10">
-                <div
-                  className="w-16 h-16 rounded-full border mb-4 flex items-center justify-center"
-                  style={{ borderColor: `${tier.color}50`, backgroundColor: `${tier.color}12`, color: tier.color, boxShadow: `0 0 24px ${tier.color}30` }}
-                >
-                  {tier.icon}
-                </div>
-                <h3 className="text-[13px] font-bold uppercase tracking-wider mb-4" style={{ color: tier.color }}>{t(tier.nameKey)}</h3>
-                <div className="text-3xl font-display font-bold mb-3">{tier.price}</div>
-                <div
-                  className={`font-bold ${("equityKey" in tier) ? "text-sm text-center leading-tight" : "text-lg"}`}
-                  style={{ color: tier.color }}
-                >
-                  {("equityKey" in tier && tier.equityKey) ? t(tier.equityKey as string) : tier.equity}
-                </div>
-                <div className="text-[10px] text-white/50 uppercase tracking-widest mt-1">{t(tier.equityLabelKey)}</div>
-              </div>
-
-              {/* Features */}
-              <ul className="flex-1 flex flex-col gap-4 mb-8 relative z-10">
-                {tier.featureKeys.map((featureKey, idx) => (
-                  <li key={idx} className="flex gap-3 text-[13px] text-white/70 leading-snug">
-                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: tier.color }} />
-                    {t(featureKey)}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Single CTA */}
-              <div className="relative z-10">
-                <button
-                  onClick={() => setActiveTier(tier)}
-                  onMouseEnter={() => setHoveredTier(tier.nameKey)}
-                  onMouseLeave={() => setHoveredTier(null)}
-                  className="w-full py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2 active:scale-95"
-                  style={{
-                    background: hoveredTier === tier.nameKey
-                      ? `linear-gradient(90deg, ${tier.color}90, ${tier.color})`
-                      : `linear-gradient(90deg, ${tier.color}40, ${tier.color}80)`,
-                    boxShadow: hoveredTier === tier.nameKey
-                      ? `0 0 28px ${tier.color}cc, 0 0 60px ${tier.color}55, 0 6px 20px ${tier.color}80`
-                      : `0 4px 15px ${tier.color}25`,
-                    border: `1px solid ${tier.color}`,
-                    color: 'white',
-                    transform: hoveredTier === tier.nameKey ? 'translateY(-2px) scale(1.02)' : 'none',
-                    transition: 'all 0.2s ease',
-                  }}
-                >
-                  {t(tier.ctaKey)} <ArrowRight className="w-4 h-4" />
-                </button>
-
-                {/* Payment method hint */}
-                <div className="mt-3 flex items-center justify-center gap-3 flex-nowrap whitespace-nowrap">
-                  {tier.hasCard && (
-                    <span className="text-[9px] text-white/70 font-mono uppercase tracking-wide">{t("hint_card")}</span>
-                  )}
-                  {tier.hasCard && <span className="text-white/20 text-[9px]">·</span>}
-                  <span className="text-[9px] text-white/70 font-mono uppercase tracking-wide">{t("hint_bank")}</span>
-                  <span className="text-white/20 text-[9px]">·</span>
-                  <span className="text-[9px] text-white/70 font-mono uppercase tracking-wide flex items-center gap-1">
-                    <Image src="/payments/usdt-icon.svg" alt="USDT" width={10} height={10} />
-                    {t("modal_tab_crypto")}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Contract Download Notice */}
-        <div className="mb-8 rounded-2xl border border-blue-500/20 bg-blue-500/[0.04] p-6 flex flex-col sm:flex-row items-center justify-between gap-5">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center shrink-0">
-              <FileText className="w-6 h-6 text-blue-400" />
-            </div>
-            <div>
-              <div className="text-sm font-bold text-white mb-0.5 uppercase tracking-wide">
-                {t("contract_title")}
-              </div>
-              <div className="text-xs text-white/50 leading-relaxed max-w-lg">
-                {t("contract_desc")}
-              </div>
-            </div>
-          </div>
-          <a
-            href="/payments/EARLY%20INVESTMENT%202.0.pdf"
-            download
-            className="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm uppercase tracking-widest whitespace-nowrap transition-all hover:brightness-110 active:scale-95 shrink-0"
-            style={{
-              background: 'linear-gradient(90deg, rgba(44,123,255,0.3), rgba(122,60,255,0.3))',
-              border: '1px solid rgba(44,123,255,0.4)',
-              color: 'white',
-            }}
-          >
-            <FileText className="w-4 h-4" />
-            {t("contract_download")}
-          </a>
-        </div>
-
-        {/* Footer Assurances */}
-        <div className="flex flex-col gap-3 pt-5 pb-4 border-t border-white/10">
-
-          <div className="flex flex-col xl:flex-row items-center justify-center gap-8 xl:gap-14 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md px-4 sm:px-6 py-8 xl:py-5 w-full overflow-hidden">
-            
-            {/* SECURE & TRUSTED */}
-            <div className="flex flex-col xl:flex-row items-center gap-6 xl:gap-4 w-full xl:w-auto">
-              <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4">
-                <ShieldCheck className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
-                <div>
-                  <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">{t("footer_secure_title")}</h4>
-                  <p className="text-[11px] text-white/50 leading-tight">{t("footer_secure_desc")}</p>
-                </div>
-              </div>
-              <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0 mx-2" />
-              <div className="flex flex-wrap items-center justify-center gap-4 xl:gap-5 w-full xl:w-auto px-2 xl:px-0">
-                <img src="/payments/stripe-icon.svg" alt="Stripe" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
-                <img src="/payments/visa-logo.svg" alt="Visa" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
-                <img src="/payments/Mastercard-logo.svg" alt="Mastercard" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
-                <img src="/payments/apple-pay-svgrepo-com.svg" alt="Apple Pay" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
-                <img src="/payments/google-pay.svg" alt="Google Pay" className="h-8 xl:h-10 w-auto opacity-80 object-contain" />
-              </div>
-            </div>
-
-            <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0" />
-            <div className="xl:hidden w-full max-w-[200px] h-px bg-white/10" />
-
-            {/* AUTOMATIC CERTIFICATE */}
-            <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4 w-full xl:w-auto justify-center xl:justify-start">
-              <Award className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
-              <div>
-                <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">{t("footer_cert_title")}</h4>
-                <p className="text-[11px] text-white/50 leading-tight">{t("footer_cert_desc")}</p>
-              </div>
-            </div>
-
-            <div className="hidden xl:block w-px h-8 bg-white/10 shrink-0" />
-            <div className="xl:hidden w-full max-w-[200px] h-px bg-white/10" />
-
-            {/* SAFE & COMPLIANT */}
-            <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4 w-full xl:w-auto justify-center xl:justify-start">
-              <LockKeyhole className="w-8 h-8 text-blue-500 shrink-0" strokeWidth={1.5} />
-              <div>
-                <h4 className="text-[11px] font-mono uppercase text-blue-500 tracking-wider font-bold leading-none mb-1.5">{t("footer_safe_title")}</h4>
-                <p className="text-[11px] text-white/50 leading-tight">{t("footer_safe_desc")}</p>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Info Disclaimer */}
-          <div className="flex items-center justify-center gap-2 rounded-xl border border-white/5 bg-[#0a0d1a]/50 backdrop-blur-sm p-3 text-center w-full">
-             <Info className="w-4 h-4 text-white/40 shrink-0" />
-             <p className="text-[11px] text-white/40">
-               {t("footer_disclaimer")}
-             </p>
-          </div>
-
-        </div>{/* end footer assurances */}
-
-        {/* ── $1B OPPORTUNITY SECTION ── */}
-        <div id="upside" className="mt-20 relative z-10 font-sans">
-          
-          {/* Header */}
-          <div className="flex flex-col items-center text-center mb-16">
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-3 tracking-tight">
-              {t("opp_title")} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4ad6ff] via-[#2c7bff] to-[#d63cff]">{t("opp_title_accent")}</span>
-            </h2>
-            <div className="flex items-center gap-4 w-full max-w-2xl justify-center px-4">
-              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-white/40" />
-              <span className="text-xs md:text-sm font-mono tracking-[0.2em] text-white/70 uppercase text-center max-w-[85%] md:max-w-none md:whitespace-nowrap">
-                {t.rich("opp_subtitle", {
-                  accent: (chunks) => <span className="text-[#2c7bff] font-bold">{chunks}</span>
-                })}
-              </span>
-              <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/20 to-white/40" />
-            </div>
-          </div>
-
-          {/* Grid Layout (3 Cards) */}
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-6">
-            
-            {/* Uber Card */}
-            <div className="lg:col-span-1 relative h-[420px] rounded-2xl border border-white/10 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:border-[#2c7bff]/40 hover:shadow-[0_0_30px_rgba(44,123,255,0.15)] flex flex-col justify-center p-8">
-              {/* Background image */}
-              <div 
-                className="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                style={{ backgroundImage: "url('/uber_bg.png')" }}
-              />
-              {/* Deep Gradient overlay */}
-              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#05060d] via-[#05060d]/75 to-[#05060d]/20" />
-              
-              {/* Content */}
-              <div className="relative z-20 flex flex-col h-full justify-center">
-                <div className="flex flex-col gap-6">
-                  {/* Top: Logo & Title Row */}
-                  <div className="flex items-center gap-5">
-                    <div className="w-20 h-20 bg-black border border-white/10 rounded-2xl shrink-0 flex items-center justify-center p-4 shadow-lg">
-                      <img src="/logos/uber.svg" alt="Uber Logo" className="w-full h-full object-contain brightness-0 invert" />
-                    </div>
-                    <div className="flex flex-col justify-center">
-                      <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-none mb-2">Uber</h3>
-                      <span className="text-xs font-mono font-bold tracking-widest text-[#4ad6ff] uppercase">{t("opp_uber_tagline")}</span>
-                    </div>
-                  </div>
-
-                  <div className="w-10 h-[2px] bg-[#4ad6ff]/50 rounded-full" />
-
-                  {/* Bottom: Description */}
-                  <p className="text-sm md:text-base text-white/80 leading-relaxed font-sans max-w-[95%]">
-                    {t("opp_uber_desc")}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Airbnb Card */}
-            <div className="lg:col-span-1 relative h-[420px] rounded-2xl border border-white/10 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:border-red-500/40 hover:shadow-[0_0_30px_rgba(239,68,68,0.15)] flex flex-col justify-center p-8">
-              {/* Background image */}
-              <div 
-                className="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                style={{ backgroundImage: "url('/airbnb_bg.png')" }}
-              />
-              {/* Deep Gradient overlay */}
-              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#05060d] via-[#05060d]/75 to-[#05060d]/20" />
-              
-              {/* Content */}
-              <div className="relative z-20 flex flex-col h-full justify-center">
-                <div className="flex flex-col gap-6">
-                  {/* Top: Logo & Title Row */}
-                  <div className="flex items-center gap-5">
-                    <div className="w-20 h-20 bg-[#ff385c] border border-white/10 rounded-2xl shrink-0 flex items-center justify-center p-4 shadow-lg">
-                      <img src="/logos/airbnb.svg" alt="Airbnb Logo" className="w-full h-full object-contain brightness-0 invert" />
-                    </div>
-                    <div className="flex flex-col justify-center">
-                      <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-none mb-2">airbnb</h3>
-                      <span className="text-xs font-mono font-bold tracking-widest text-[#ff385c] uppercase">{t("opp_airbnb_tagline")}</span>
-                    </div>
-                  </div>
-
-                  <div className="w-10 h-[2px] bg-[#ff385c]/50 rounded-full" />
-
-                  {/* Bottom: Description */}
-                  <p className="text-sm md:text-base text-white/80 leading-relaxed font-sans max-w-[95%]">
-                    {t("opp_airbnb_desc")}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* SpEyePhone Card */}
-            <div className="lg:col-span-2 relative h-[420px] rounded-2xl border border-purple-500/25 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:border-[#7a3cff]/50 hover:shadow-[0_0_35px_rgba(122,60,255,0.25)] flex flex-col">
-              {/* Background image */}
-              <div 
-                className="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                style={{ backgroundImage: "url('/speyephone_bg.png')" }}
-              />
-              {/* Left-to-right deep Gradient overlay */}
-              <div className="absolute inset-0 z-10 bg-gradient-to-r from-transparent via-[#05060d]/60 to-[#05060d]/95" />
-              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#05060d]/60 via-transparent to-transparent md:hidden" />
-              
-              {/* Content */}
-              <div className="relative z-20 flex flex-col h-full justify-end md:justify-center items-start md:items-end p-8 text-left md:text-left">
-                <div className="w-full md:w-[65%] flex flex-col items-start md:items-start gap-8">
-                  
-                  {/* Top: Logo & Title Row */}
-                  <div className="flex flex-col lg:flex-row items-start lg:items-center gap-5 justify-start w-full">
-                    <div className="w-20 h-20 bg-[#0a0d1a]/80 backdrop-blur-md border border-[#7a3cff]/40 rounded-2xl shrink-0 flex items-center justify-center p-3.5 shadow-[0_0_25px_rgba(214,60,255,0.35)]">
-                      <img src="/speye-logo-eye.webp" alt="SpEyePhone Logo" className="w-full h-full object-contain animate-pulse" />
-                    </div>
-                    <div className="flex flex-col items-start justify-center">
-                      <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-none mb-2">SpEyePhone</h3>
-                      <span className="text-xs font-mono font-bold tracking-widest text-[#d63cff] uppercase">{t("opp_speye_tagline")}</span>
-                    </div>
-                  </div>
-
-                  <div className="w-10 h-[2px] bg-[#d63cff]/50 rounded-full" />
-
-                  {/* Bottom: Description */}
-                  <div className="flex flex-col items-start gap-2">
-                    <p className="text-sm md:text-base text-white/80 leading-relaxed font-sans max-w-[95%]">
-                      {t("opp_speye_desc")}
-                    </p>
-                    <p className="text-sm md:text-base font-bold font-sans text-[#d63cff] drop-shadow-[0_0_8px_rgba(214,60,255,0.4)]">
-                      {t("opp_speye_new_cat")}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Valuation Row Box */}
-          <div className="flex flex-col md:flex-row items-center justify-between border border-white/10 rounded-2xl bg-[#05060d]/60 backdrop-blur-md p-6 md:px-12 md:py-8 gap-8 mb-6">
-            <div className="flex flex-col md:flex-row items-center text-center md:text-left gap-8 flex-1">
-              {/* Icon circle */}
-              <div className="w-20 h-20 rounded-full border border-[#7a3cff]/50 bg-transparent text-white flex items-center justify-center shrink-0 shadow-[0_0_30px_rgba(122,60,255,0.3)]">
-                <TrendingUp className="w-8 h-8 text-[#d63cff]" strokeWidth={1.5} />
-              </div>
-              <div className="flex flex-col">
-                <h4 className="text-2xl sm:text-3xl font-bold font-sans text-white tracking-tight mb-2">
-                  {t("opp_val_title")}
-                </h4>
-                <p className="text-sm sm:text-base text-white/50 mb-1 font-sans">
-                  {t("opp_val_sub")}
-                </p>
-                <p className="text-sm sm:text-base text-[#d63cff] font-sans drop-shadow-[0_0_8px_rgba(214,60,255,0.3)]">
-                  {t("opp_val_accent")}
-                </p>
-              </div>
-            </div>
-            
-            {/* Divider */}
-            <div className="hidden md:block w-px h-24 bg-white/10 mx-4 shrink-0" />
-            <div className="md:hidden w-full h-px bg-white/10 my-2" />
-
-            {/* Valuation callout */}
-            <div className="flex flex-col items-center justify-center shrink-0 text-center md:pl-8 md:pr-4">
-              <span className="text-6xl font-bold font-sans tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#2c7bff] to-[#9d4edd] pb-1">
-                $1B+
-              </span>
-              <span className="text-[11px] font-sans font-semibold tracking-[0.15em] text-white/90 mt-1 uppercase">
-                {t("opp_val_target")}
-              </span>
-            </div>
-          </div>
-
-          {/* Four trust badges row */}
-          <div className="flex flex-col lg:flex-row items-stretch justify-between border border-white/10 rounded-2xl bg-[#05060d]/60 backdrop-blur-md p-6 lg:p-8 mb-6 gap-8 lg:gap-0 shadow-[0_0_30px_rgba(122,60,255,0.03)]">
-            
-            {/* Badge 1: Early Entry */}
-            <div className="flex flex-1 gap-4 items-center lg:items-start lg:pr-6 group">
-              <Clock className="w-12 h-12 text-[#2c7bff] shrink-0 drop-shadow-[0_0_12px_rgba(44,123,255,0.4)] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.2} />
-              <div className="flex flex-col">
-                <h5 className="text-[13px] font-bold tracking-wider text-[#4ad6ff] uppercase mb-1">{t("opp_badge_early")}</h5>
-                <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-sans">
-                  {t("opp_badge_early_desc")}
-                </p>
-              </div>
-            </div>
-
-            <div className="hidden lg:block w-px bg-white/10 shrink-0" />
-
-            {/* Badge 2: Exponential Upside */}
-            <div className="flex flex-1 gap-4 items-center lg:items-start lg:px-6 group">
-              <TrendingUp className="w-12 h-12 text-[#2c7bff] shrink-0 drop-shadow-[0_0_12px_rgba(44,123,255,0.4)] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.2} />
-              <div className="flex flex-col">
-                <h5 className="text-[13px] font-bold tracking-wider text-[#4ad6ff] uppercase mb-1">{t("opp_badge_upside")}</h5>
-                <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-sans">
-                  {t("opp_badge_upside_desc")}
-                </p>
-              </div>
-            </div>
-
-            <div className="hidden lg:block w-px bg-white/10 shrink-0" />
-
-            {/* Badge 3: Large Addressable Market */}
-            <div className="flex flex-1 gap-4 items-center lg:items-start lg:px-6 group">
-              <Gem className="w-12 h-12 text-[#9d4edd] shrink-0 drop-shadow-[0_0_12px_rgba(157,78,221,0.4)] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.2} />
-              <div className="flex flex-col">
-                <h5 className="text-[13px] font-bold tracking-wider text-[#d63cff] uppercase mb-1">{t("opp_badge_market")}</h5>
-                <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-sans">
-                  {t("opp_badge_market_desc")}
-                </p>
-              </div>
-            </div>
-
-            <div className="hidden lg:block w-px bg-white/10 shrink-0" />
-
-            {/* Badge 4: Real Utility */}
-            <div className="flex flex-1 gap-4 items-center lg:items-start lg:pl-6 group">
-              <ShieldCheck className="w-12 h-12 text-[#9d4edd] shrink-0 drop-shadow-[0_0_12px_rgba(157,78,221,0.4)] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.2} />
-              <div className="flex flex-col">
-                <h5 className="text-[13px] font-bold tracking-wider text-[#d63cff] uppercase mb-1">{t("opp_badge_utility")}</h5>
-                <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-sans">
-                  {t("opp_badge_utility_desc")}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Invitation banner locked */}
-          <div className="flex flex-col items-center justify-center border border-white/10 rounded-2xl bg-[#05060d]/60 backdrop-blur-md p-6 lg:p-8 gap-1 shadow-[0_0_30px_rgba(122,60,255,0.03)]">
-            <div className="flex items-center gap-3 mb-1">
-              <Lock className="w-6 h-6 text-[#9d4edd] drop-shadow-[0_0_10px_rgba(157,78,221,0.4)]" strokeWidth={1.5} />
-              <h5 className="text-xl sm:text-2xl font-bold font-sans tracking-widest text-[#d63cff] drop-shadow-[0_0_8px_rgba(214,60,255,0.2)] uppercase leading-none mt-0.5">
-                {t("opp_invitation")}
-              </h5>
-            </div>
-            <p className="text-sm text-white/50 font-sans mt-1">
-              {t("opp_invitation_sub")}
-            </p>
-          </div>
-
-        </div>
-
-              </div>
+      </div>
     </div>
   );
 }

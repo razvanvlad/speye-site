@@ -4,6 +4,7 @@ import {getMessages, setRequestLocale} from 'next-intl/server';
 import {routing} from '../../i18n/routing';
 import FloatingLanguageButton from '../../components/common/FloatingLanguageButton';
 import Navbar from '../../components/common/Navbar';
+import ScrollNav from '../../components/common/ScrollNav';
 import Footer from '../../components/common/Footer';
 import "./globals.css";
 
@@ -34,6 +35,7 @@ export default async function RootLayout({
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body className="antialiased">
         <NextIntlClientProvider messages={messages}>
+          <ScrollNav />
           <Navbar />
           {children}
           <Footer />

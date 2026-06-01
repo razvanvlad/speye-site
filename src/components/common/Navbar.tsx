@@ -32,10 +32,9 @@ export default function Navbar() {
             </>
           ) : (
             <>
-            <a href="#progress" className="hover:text-white transition duration-200">{tNav('progress') || 'Progress'}</a>
-            <a href="#market" className="hover:text-white transition duration-200">{tNav('market') || 'Market'}</a>
-            <a href="#partnerships" className="hover:text-white transition duration-200">{tNav('partnerships') || 'Partnerships'}</a>
-            <a href="#upside" className="hover:text-white transition duration-200">{tNav('upside') || 'Upside'}</a>
+              <a href="#progress" className="hover:text-white transition duration-200">INVESTMENT PROGRESS</a>
+              <a href="#upside" className="hover:text-white transition duration-200">WHY INVEST</a>
+              <a href="#market" className="hover:text-white transition duration-200">OPPORTUNITY</a>
             </>
           )}
         </div>
