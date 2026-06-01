@@ -11,8 +11,11 @@ export default function ScrollNav() {
   const router = useRouter();
   const pathname = usePathname();
   const isInvestPage = pathname.includes('/invest');
+  const isLegalPage = ['/kyc-aml', '/privacy', '/terms', '/refund', '/moderation', '/creator-policy', '/guidelines'].some(p => pathname.includes(p));
 
   const tNav = useTranslations('Nav');
+
+  if (isLegalPage) return null;
 
   useEffect(() => {
     const handleScroll = () => {

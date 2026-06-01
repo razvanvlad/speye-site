@@ -10,8 +10,11 @@ import { ArrowRight } from 'lucide-react';
 export default function Navbar() {
   const pathname = usePathname();
   const isInvestPage = pathname.includes('/invest');
+  const isLegalPage = ['/kyc-aml', '/privacy', '/terms', '/refund', '/moderation', '/creator-policy', '/guidelines'].some(p => pathname.includes(p));
 
   const tNav = useTranslations('Nav');
+
+  if (isLegalPage) return null;
 
   return (
     <nav className="topnav relative flex flex-col md:flex-row items-center gap-4 md:gap-0 w-full max-w-[1440px] mx-auto">
