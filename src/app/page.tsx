@@ -13,7 +13,6 @@ export default function RootRedirect() {
         <meta httpEquiv="refresh" content="0; url=/en/" />
       </head>
       <body className="bg-void text-foreground">
-        <p className="p-4">Redirecting to English...</p>
       </body>
     </html>
   );

@@ -1,0 +1,67 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - link "SpEyePhone" [ref=e4] [cursor=pointer]:
+      - /url: /it/
+      - img "SpEyePhone" [ref=e5]
+    - generic [ref=e6]:
+      - link "Visione" [ref=e7] [cursor=pointer]:
+        - /url: "#vision"
+      - link "Prodotto" [ref=e8] [cursor=pointer]:
+        - /url: "#product"
+      - link "Opportunità" [ref=e9] [cursor=pointer]:
+        - /url: "#opp"
+      - link "Business" [ref=e10] [cursor=pointer]:
+        - /url: "#biz"
+      - link "Investitori" [ref=e11] [cursor=pointer]:
+        - /url: "#inv"
+    - link "Investi Ora" [ref=e13] [cursor=pointer]:
+      - /url: /it/invest/
+      - text: Investi Ora
+      - img [ref=e14]
+  - generic [ref=e16]:
+    - navigation [ref=e17]:
+      - link "SP SpEyePhone" [ref=e18] [cursor=pointer]:
+        - /url: /it/
+        - generic [ref=e19]: SP
+        - generic [ref=e20]: SpEyePhone
+      - link "Torna alla Home" [ref=e21] [cursor=pointer]:
+        - /url: /it/
+        - img [ref=e22]
+        - text: Torna alla Home
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - generic [ref=e27]: LEGALE
+        - generic [ref=e29]: Documento Politico
+      - heading "Norme della Comunità." [level=1] [ref=e30]:
+        - img [ref=e31]
+        - text: Norme della Comunità.
+      - paragraph [ref=e36]: "Ultimo aggiornamento: 4 maggio 2026. Questa politica guida le regole di interazione per garantire il rispetto e la sicurezza visiva."
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - heading "1. Rispetto e Visione Inclusiva" [level=2] [ref=e39]
+          - paragraph [ref=e40]: SpEyePhone sostiene il rispetto e l'inclusione. È vietato molestare, abusare o prendere di mira spettatori o creatori durante le dirette.
+        - generic [ref=e41]:
+          - heading "2. Scopo delle Trasmissioni" [level=2] [ref=e42]
+          - paragraph [ref=e43]: Le trasmissioni devono avere uno scopo chiaro e rispettare le linee guida senza manipolare slealmente il sistema delle offerte.
+        - generic [ref=e44]:
+          - heading "3. Contenuti Vietati e Abusi" [level=2] [ref=e45]
+          - paragraph [ref=e46]: Lo spam di offerte, le interruzioni intenzionali e l'invio di media non validi sono vietati. Manteniamo standard qualitativi elevati.
+  - contentinfo [ref=e47]:
+    - generic [ref=e48]:
+      - generic [ref=e49]:
+        - generic [ref=e50]: © 2026 SpEyePhone
+        - link "Termini di Servizio" [ref=e51] [cursor=pointer]:
+          - /url: /it/terms/
+        - link "Informativa sulla Privacy" [ref=e52] [cursor=pointer]:
+          - /url: /it/privacy/
+        - link "Moderazione dei Contenuti" [ref=e53] [cursor=pointer]:
+          - /url: /it/moderation/
+        - link "Linee Guida della Community" [ref=e54] [cursor=pointer]:
+          - /url: /it/guidelines/
+        - link "Politica per i Creatori" [ref=e55] [cursor=pointer]:
+          - /url: /it/creator-policy/
+        - link "KYC e AML" [ref=e56] [cursor=pointer]:
+          - /url: /it/kyc-aml/
+      - generic [ref=e57] [cursor=pointer]: ✉ contact@speyephone.com
+  - button "Open Next.js Dev Tools" [ref=e63] [cursor=pointer]:
+    - img [ref=e64]
