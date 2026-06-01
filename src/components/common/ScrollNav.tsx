@@ -15,8 +15,6 @@ export default function ScrollNav() {
 
   const tNav = useTranslations('Nav');
 
-  if (isLegalPage) return null;
-
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
@@ -40,6 +38,8 @@ export default function ScrollNav() {
 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  if (isLegalPage) return null;
 
   return (
     <div 
