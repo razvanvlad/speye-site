@@ -413,7 +413,7 @@ export default function InvestPage() {
 
       {activeTier && <PaymentModal tier={activeTier} onClose={() => setActiveTier(null)} />}
 
-      <div className="max-w-[1440px] mx-auto px-6 pt-16 relative z-10">
+      <div id="progress" className="max-w-[1440px] mx-auto px-6 pt-16 relative z-10" style={{ scrollMarginTop: '120px' }}>
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12">
@@ -435,7 +435,7 @@ export default function InvestPage() {
         </div>
 
         {/* Stats Grid & Progress */}
-        <div id="progress" className="flex flex-col lg:flex-row gap-6 mb-16">
+        <div className="flex flex-col lg:flex-row gap-6 mb-16">
           <div className="flex-1 flex flex-col gap-6 p-6 rounded-2xl border border-white/10 bg-[#0a0d1a]/80 backdrop-blur-md">
             
             <div className="text-[11px] tracking-[0.2em] uppercase text-white font-semibold font-mono text-center lg:text-left border-b border-white/5 pb-4">
@@ -692,7 +692,7 @@ export default function InvestPage() {
         </div>{/* end footer assurances */}
 
 {/* ── $1B OPPORTUNITY SECTION ── */}
-        <div id="upside" className="mt-20 relative z-10 font-sans">
+        <div id="upside" className="mt-20 relative z-10 font-sans" style={{ scrollMarginTop: '120px' }}>
           
           {/* Header */}
           <div className="flex flex-col items-center text-center mb-16">
@@ -961,7 +961,7 @@ export default function InvestPage() {
         </div>
 
         {/* Market Opportunity Section */}
-        <div id="market" className="mt-28 relative z-10">
+        <div id="market" className="mt-28 relative z-10" style={{ scrollMarginTop: '120px' }}>
           {/* Symmetrical unboxed Earth planet background on the right side */}
           <div 
             className="absolute right-[-10%] top-[-10%] w-[60%] h-[120%] z-0 bg-contain bg-right bg-no-repeat opacity-35 mix-blend-screen pointer-events-none" 
