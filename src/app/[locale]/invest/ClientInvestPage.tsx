@@ -630,7 +630,7 @@ export default function InvestPage() {
         </div>
 
         {/* Footer Assurances */}
-        <div className="flex flex-col gap-3 pt-6 pb-4">
+        <div className="flex flex-col gap-3 pb-4">
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-y-6 gap-x-8 rounded-2xl border border-blue-500/20 bg-blue-500/[0.04] p-6 w-full overflow-hidden divide-y xl:divide-y-0 xl:divide-x divide-blue-500/10">
             
             {/* SECURE & TRUSTED */}
