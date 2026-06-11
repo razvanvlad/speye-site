@@ -123,7 +123,8 @@
     "guidelines": "Regulile Comunității",
     "creator": "Politica pentru Creatori",
     "kyc": "KYC & AML",
-    "refund": "Politică de Rambursare"
+    "refund": "Politică de Rambursare",
+    "tos": "Termeni și Condiții"
   },
   "Invest": {
     "badge_invitation": "DOAR PRIN INVITAȚIE",
@@ -453,6 +454,36 @@
       "p13": "Toată activitatea de monetizare este supusă Termenilor și Condițiilor noastre, Regulilor Comunității și Politicii de Moderare a Conținutului.",
       "t14": "14. Modificări ale politicii de monetizare",
       "p14": "Putem actualiza taxele, structurile de plată sau regulile în orice moment. Utilizatorii vor fi notificați cu privire la modificările semnificative."
+    },
+    "tos": {
+      "title": "Termeni și Condiții.",
+      "updated": "11 Iunie 2026.",
+      "t1": "1. Acceptarea Termenilor",
+      "p1": "Prin accesarea sau utilizarea SpEyePhone, ești de acord să respecți acești Termeni. Dacă nu ești de acord, nu utiliza platforma.",
+      "t2": "2. Descrierea Serviciului",
+      "p2": "SpEyePhone este o piață de streaming live în timp real, unde utilizatorii transmit video live (Creatori), utilizatorii plătesc pentru a viziona sau interacționa (Vizionatori), iar aceștia pot ghida sau solicita acțiuni în timpul transmisiunilor.",
+      "t3": "3. Conturi de Utilizator",
+      "p3": "Trebuie să ai cel puțin 18 ani, să furnizezi informații corecte și să îți păstrezi contul în siguranță. Ești responsabil pentru toate activitățile desfășurate în contul tău.",
+      "t4": "4. Plăți și Câștiguri",
+      "p4": "Plăți Vizionatori: plătite per sesiune, minut sau donație — nerambursabile, dacă legea nu prevede altfel. Câștiguri Creatori: obținute din sesiuni live, plătite prin sistemul de plată al platformei, supuse comisioanelor și timpilor de procesare.",
+      "t5": "5. Comisioane Platformă",
+      "p5": "SpEyePhone poate percepe comisioane de tranzacție, comisioane de platformă și taxe de retragere. Toate comisioanele sunt afișate clar în aplicație.",
+      "t6": "6. Conduita Utilizatorilor",
+      "p6": "Ești de acord să nu publici conținut ilegal, să nu hărțuiești sau abuzezi alți utilizatori, să nu distribui material explicit sau interzis, să nu înregistrezi sau redistribui conținut fără permisiune și să nu folosești boți sau să exploatezi sistemul.",
+      "t7": "7. Proprietatea Conținutului",
+      "p7": "Păstrezi dreptul de proprietate asupra conținutului tău. Prin utilizarea platformei, ne acorzi o licență pentru a-l afișa și distribui în cadrul aplicației.",
+      "t8": "8. Reguli de Interacțiune Live",
+      "p8": "Creatorii trebuie să urmeze instrucțiunile vizionatorilor (în limite legale și rezonabile) și să ofere valoare reală în sesiunile plătite. Putem introduce un sistem de evaluare (1–5 stele) bazat pe performanță și conformitate.",
+      "t9": "9. Reziliere",
+      "p9": "Putem suspenda sau rezilia conturi pentru încălcarea Termenilor, fraudă sau abuz, ori din motive de conformitate legală.",
+      "t10": "10. Limitarea Răspunderii",
+      "p10": "SpEyePhone este furnizat 'ca atare'. Nu suntem responsabili pentru conținutul generat de utilizatori, pierderi financiare sau utilizarea abuzivă a platformei.",
+      "t11": "11. Soluționarea Disputelor",
+      "p11": "Disputele vor fi soluționate conform legilor internaționale aplicabile. Jurisdicția poate fi determinată în funcție de înregistrarea companiei.",
+      "t12": "12. Modificări ale Termenilor",
+      "p12": "Putem actualiza acești Termeni oricând. Utilizarea continuă a platformei constituie acceptarea Termenilor actualizați.",
+      "t13": "13. Contact",
+      "p13": "Pentru întrebări sau nelămuriri, ne poți contacta la contact@speyephone.com sau vizita www.speyephone.com."
     }
   }
 }

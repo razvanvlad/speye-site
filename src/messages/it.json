@@ -123,7 +123,8 @@
     "guidelines": "Linee Guida della Community",
     "creator": "Politica per i Creatori",
     "kyc": "KYC e AML",
-    "refund": "Politica di Rimborso"
+    "refund": "Politica di Rimborso",
+    "tos": "Termini e Condizioni"
   },
   "Invest": {
     "badge_invitation": "SOLO SU INVITO",
@@ -453,6 +454,36 @@
       "p13": "Tutta l'attività di monetizzazione è soggetta ai nostri Termini e Condizioni, Norme della Comunità e Politica di Moderazione dei Contenuti.",
       "t14": "14. Modifiche alla politica di monetizzazione",
       "p14": "Possiamo aggiornare commissioni, strutture di pagamento o regole in qualsiasi momento. Gli utenti saranno informati delle modifiche significative."
+    },
+    "tos": {
+      "title": "Termini e Condizioni.",
+      "updated": "11 giugno 2026.",
+      "t1": "1. Accettazione dei Termini",
+      "p1": "Accedendo o utilizzando SpEyePhone, accetti di essere vincolato da questi Termini. Se non sei d'accordo, non utilizzare la piattaforma.",
+      "t2": "2. Descrizione del Servizio",
+      "p2": "SpEyePhone è un marketplace di streaming in diretta in tempo reale dove gli utenti trasmettono video in diretta (Creatori), altri pagano per guardare o interagire (Spettatori) e possono guidare o richiedere azioni durante le trasmissioni.",
+      "t3": "3. Account Utente",
+      "p3": "Devi avere almeno 18 anni, fornire informazioni accurate e mantenere il tuo account sicuro. Sei responsabile di tutte le attività svolte tramite il tuo account.",
+      "t4": "4. Pagamenti e Guadagni",
+      "p4": "Pagamenti degli Spettatori: pagati per sessione, minuto o mancia — non rimborsabili salvo quanto richiesto dalla legge. Guadagni dei Creatori: ottenuti dalle sessioni in diretta, pagati tramite il sistema di pagamento della piattaforma, soggetti a commissioni e tempi di elaborazione.",
+      "t5": "5. Commissioni della Piattaforma",
+      "p5": "SpEyePhone può addebitare commissioni di transazione, commissioni di piattaforma e spese di prelievo. Tutte le commissioni sono chiaramente visualizzate nell'app.",
+      "t6": "6. Comportamento degli Utenti",
+      "p6": "Accetti di non pubblicare contenuti illegali, molestare o abusare di altri, condividere materiale esplicito o vietato, registrare o ridistribuire contenuti senza autorizzazione, né utilizzare bot o sfruttare il sistema.",
+      "t7": "7. Proprietà dei Contenuti",
+      "p7": "Mantieni la proprietà dei tuoi contenuti. Utilizzando la piattaforma, ci concedi una licenza per visualizzarli e distribuirli all'interno dell'app.",
+      "t8": "8. Regole di Interazione Live",
+      "p8": "I Creatori devono seguire le istruzioni degli spettatori (entro limiti ragionevoli e legali) e fornire valore reale durante le sessioni a pagamento. Potremmo introdurre un sistema di valutazione (da 1 a 5 stelle) basato su prestazioni e conformità.",
+      "t9": "9. Risoluzione del Contratto",
+      "p9": "Possiamo sospendere o terminare account per violazione dei Termini, frode o abuso, o per motivi di conformità legale.",
+      "t10": "10. Limitazione di Responsabilità",
+      "p10": "SpEyePhone è fornito 'così com'è'. Non siamo responsabili per i contenuti generati dagli utenti, perdite finanziarie o uso improprio della piattaforma.",
+      "t11": "11. Risoluzione delle Controversie",
+      "p11": "Le controversie saranno risolte ai sensi delle leggi internazionali applicabili. La giurisdizione competente può essere determinata in base alla sede legale della società.",
+      "t12": "12. Modifiche ai Termini",
+      "p12": "Possiamo aggiornare questi Termini in qualsiasi momento. L'utilizzo continuato della piattaforma costituisce accettazione dei Termini aggiornati.",
+      "t13": "13. Contatto",
+      "p13": "Per domande o dubbi, contattaci all'indirizzo contact@speyephone.com o visita www.speyephone.com."
     }
   }
 }

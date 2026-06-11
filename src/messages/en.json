@@ -123,7 +123,8 @@
     "guidelines": "Community Guidelines",
     "creator": "Creator Policy",
     "kyc": "KYC & AML",
-    "refund": "Refund Policy"
+    "refund": "Refund Policy",
+    "tos": "Terms & Conditions"
   },
   "Invest": {
     "badge_invitation": "BY INVITATION ONLY",
@@ -453,6 +454,36 @@
       "p13": "All monetization activity is subject to our Terms & Conditions, Community Guidelines, and Content Moderation Policy.",
       "t14": "14. Changes to Monetization Policy",
       "p14": "We may update fees, payout structures, or rules at any time. Users will be notified of significant changes."
+    },
+    "tos": {
+      "title": "Terms & Conditions.",
+      "updated": "June 11, 2026.",
+      "t1": "1. Acceptance of Terms",
+      "p1": "By accessing or using SpEyePhone, you agree to be bound by these Terms. If you do not agree, do not use the platform.",
+      "t2": "2. Description of Service",
+      "p2": "SpEyePhone is a real-time live streaming marketplace where users broadcast live video (Creators), users pay to watch or interact (Viewers), and viewers may guide or request actions during streams.",
+      "t3": "3. User Accounts",
+      "p3": "You must be at least 18 years old, provide accurate information, and keep your account secure. You are responsible for all activity under your account.",
+      "t4": "4. Payments & Earnings",
+      "p4": "Viewer Payments: paid per session, minute, or tip — non-refundable unless required by law. Creator Earnings: earned from live sessions, paid via platform payout system, subject to fees and processing times.",
+      "t5": "5. Platform Fees",
+      "p5": "SpEyePhone may charge transaction fees, platform commissions, and withdrawal fees. All fees are clearly displayed in the app.",
+      "t6": "6. User Conduct",
+      "p6": "You agree not to post illegal content, harass or abuse others, share explicit or prohibited material, record or redistribute content without permission, or use bots or exploit the system.",
+      "t7": "7. Content Ownership",
+      "p7": "You retain ownership of your content. By using the platform, you grant us a license to display and distribute it within the app.",
+      "t8": "8. Live Interaction Rules",
+      "p8": "Creators must follow viewer instructions within reason and legality, and provide real value during paid sessions. We may introduce a rating system (1–5 stars) based on performance and compliance.",
+      "t9": "9. Termination",
+      "p9": "We may suspend or terminate accounts for violating Terms, fraud or abuse, or legal compliance reasons.",
+      "t10": "10. Limitation of Liability",
+      "p10": "SpEyePhone is provided 'as is'. We are not liable for user-generated content, financial losses, or misuse of the platform.",
+      "t11": "11. Dispute Resolution",
+      "p11": "Disputes will be resolved under applicable international laws. Jurisdiction may be determined based on company registration.",
+      "t12": "12. Changes to Terms",
+      "p12": "We may update these Terms at any time. Continued use of the platform constitutes acceptance of the updated Terms.",
+      "t13": "13. Contact",
+      "p13": "For questions or concerns, reach us at contact@speyephone.com or visit www.speyephone.com."
     }
   }
 }

@@ -123,7 +123,8 @@
     "guidelines": "Règles de la Communauté",
     "creator": "Politique des Créateurs",
     "kyc": "KYC & AML",
-    "refund": "Politique de Remboursement"
+    "refund": "Politique de Remboursement",
+    "tos": "Conditions Générales"
   },
   "Invest": {
     "badge_invitation": "SUR INVITATION UNIQUEMENT",
@@ -453,6 +454,36 @@
       "p13": "Toute activité de monétisation est soumise à nos Conditions Générales, Règles de la Communauté et Politique de Modération du Contenu.",
       "t14": "14. Modifications de la politique de monétisation",
       "p14": "Nous pouvons mettre à jour les frais, les structures de paiement ou les règles à tout moment. Les utilisateurs seront informés des changements significatifs."
+    },
+    "tos": {
+      "title": "Conditions Générales d'Utilisation.",
+      "updated": "11 juin 2026.",
+      "t1": "1. Acceptation des Conditions",
+      "p1": "En accédant ou en utilisant SpEyePhone, vous acceptez d'être lié par ces Conditions. Si vous n'êtes pas d'accord, n'utilisez pas la plateforme.",
+      "t2": "2. Description du Service",
+      "p2": "SpEyePhone est un marché de streaming en direct en temps réel où des utilisateurs diffusent de la vidéo en direct (Créateurs), d'autres paient pour regarder ou interagir (Spectateurs), et ces derniers peuvent guider ou demander des actions pendant les diffusions.",
+      "t3": "3. Comptes Utilisateurs",
+      "p3": "Vous devez avoir au moins 18 ans, fournir des informations exactes et sécuriser votre compte. Vous êtes responsable de toutes les activités sur votre compte.",
+      "t4": "4. Paiements et Revenus",
+      "p4": "Paiements des Spectateurs : payés par session, minute ou pourboire — non remboursables sauf si la loi l'exige. Revenus des Créateurs : obtenus lors de sessions en direct, versés via le système de paiement de la plateforme, soumis aux frais et aux délais de traitement.",
+      "t5": "5. Frais de Plateforme",
+      "p5": "SpEyePhone peut facturer des frais de transaction, des commissions de plateforme et des frais de retrait. Tous les frais sont clairement affichés dans l'application.",
+      "t6": "6. Conduite des Utilisateurs",
+      "p6": "Vous vous engagez à ne pas publier de contenu illégal, harceler ou abuser d'autrui, partager du matériel explicite ou interdit, enregistrer ou redistribuer du contenu sans autorisation, ni utiliser des bots ou exploiter le système.",
+      "t7": "7. Propriété du Contenu",
+      "p7": "Vous conservez la propriété de votre contenu. En utilisant la plateforme, vous nous accordez une licence pour l'afficher et le distribuer au sein de l'application.",
+      "t8": "8. Règles d'Interaction en Direct",
+      "p8": "Les Créateurs doivent suivre les instructions des spectateurs (dans les limites du raisonnable et de la légalité) et fournir une valeur réelle lors des sessions payantes. Nous pouvons introduire un système de notation (1 à 5 étoiles) basé sur les performances et la conformité.",
+      "t9": "9. Résiliation",
+      "p9": "Nous pouvons suspendre ou résilier des comptes pour violation des Conditions, fraude ou abus, ou pour des raisons de conformité légale.",
+      "t10": "10. Limitation de Responsabilité",
+      "p10": "SpEyePhone est fourni 'en l'état'. Nous ne sommes pas responsables du contenu généré par les utilisateurs, des pertes financières ou de l'utilisation abusive de la plateforme.",
+      "t11": "11. Résolution des Litiges",
+      "p11": "Les litiges seront résolus conformément aux lois internationales applicables. La juridiction compétente peut être déterminée en fonction de l'enregistrement de la société.",
+      "t12": "12. Modifications des Conditions",
+      "p12": "Nous pouvons mettre à jour ces Conditions à tout moment. L'utilisation continue de la plateforme vaut acceptation des Conditions mises à jour.",
+      "t13": "13. Contact",
+      "p13": "Pour toute question ou préoccupation, contactez-nous à contact@speyephone.com ou visitez www.speyephone.com."
     }
   }
 }

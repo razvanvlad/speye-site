@@ -17,6 +17,7 @@ export default function Footer() {
           <Link href="/creator-policy" className="hover:text-neon-magenta transition duration-150">{tFoot('creator')}</Link>
           <Link href="/kyc-aml" className="hover:text-neon-cyan transition duration-150">{tFoot('kyc')}</Link>
           <Link href="/refund" className="hover:text-neon-magenta transition duration-150">{tFoot('refund')}</Link>
+          <Link href="/tos" className="hover:text-neon-cyan transition duration-150">{tFoot('tos')}</Link>
         </div>
         <span className="text-white hover:text-white transition cursor-pointer">✉ contact@speyephone.com</span>
       </div>
