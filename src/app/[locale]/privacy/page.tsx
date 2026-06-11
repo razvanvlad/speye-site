@@ -2,6 +2,11 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Lock } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing } from "../../../i18n/routing";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export default async function PrivacyPage({
   params

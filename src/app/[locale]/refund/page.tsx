@@ -1,7 +1,12 @@
-import React from "react";
+﻿import React from "react";
 import Link from "next/link";
-import { ArrowLeft, RefreshCw } from "lucide-react";
+import { ArrowLeft, CreditCard } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing } from "../../../i18n/routing";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export default async function RefundPage({
   params
@@ -11,6 +16,8 @@ export default async function RefundPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Legal");
+
+  const sections = [1,2,3,4,5,6] as const;
 
   return (
     <div className="bg-void min-h-screen text-foreground select-none">
@@ -35,27 +42,19 @@ export default async function RefundPage({
           </div>
 
           <h1 className="font-extrabold text-white leading-none text-4xl sm:text-5xl tracking-tight flex items-center gap-3 mb-6">
-            <RefreshCw className="w-8 h-8 text-neon-cyan" /> {t("refund.title")}
+            <CreditCard className="w-8 h-8 text-neon-cyan" /> {t("refund.title")}
           </h1>
           <p className="sub text-white/60 mb-12 text-sm max-w-md">
             {t("last_updated")}: {t("refund.updated")}
           </p>
 
           <div className="bg-ink/40 border border-white/5 p-8 sm:p-12 rounded-2xl flex flex-col gap-8 text-white/80 leading-relaxed text-sm">
-            <section className="flex flex-col gap-2">
-              <h2 className="text-xl font-bold text-white tracking-tight">{t("refund.t1")}</h2>
-              <p>{t("refund.p1")}</p>
-            </section>
-
-            <section className="flex flex-col gap-2">
-              <h2 className="text-xl font-bold text-white tracking-tight">{t("refund.t2")}</h2>
-              <p>{t("refund.p2")}</p>
-            </section>
-
-            <section className="flex flex-col gap-2">
-              <h2 className="text-xl font-bold text-white tracking-tight">{t("refund.t3")}</h2>
-              <p>{t("refund.p3")}</p>
-            </section>
+            {sections.map(n => (
+              <section key={n} className="flex flex-col gap-2">
+                <h2 className="text-xl font-bold text-white tracking-tight">{t(`refund.t${n}` as any)}</h2>
+                <p>{t(`refund.p${n}` as any)}</p>
+              </section>
+            ))}
           </div>
         </div>
       </div>
