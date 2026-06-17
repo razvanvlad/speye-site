@@ -1,0 +1,154 @@
+🔐 PRIVACY POLICY
+
+SpEyePhone – Privacy Policy
+
+Last Updated: 16/06/2026
+
+⸻
+
+1. Introduction
+
+Welcome to SpEyePhone (“we”, “our”, “us”).
+
+Your privacy is extremely important to us. This Privacy Policy explains how we collect, use, store, and protect your information when you use our platform, mobile application, and website www.speyephone.com.
+
+By using SpEyePhone, you agree to the collection and use of information in accordance with this policy.
+
+⸻
+
+2. Information We Collect
+
+2.1 Personal Information
+
+We may collect:
+
+* Name / Username
+* Email address
+* Phone number (optional)
+* Payment information (processed via third-party providers)
+* Profile information (photo, bio, preferences)
+
+⸻
+
+2.2 Usage Data
+
+We automatically collect:
+
+* IP address
+* Device type & OS
+* App usage behavior
+* Location data (only if permission is granted)
+* Streaming activity (sessions, duration, interactions)
+
+⸻
+
+2.3 Content Data
+
+* Live video streams
+* Messages / chat interactions
+* Recorded content (only if enabled by users)
+
+⸻
+
+3. How We Use Your Data
+
+We use your data to:
+
+* Provide and operate the platform
+* Enable live streaming services
+* Process payments and payouts
+* Improve user experience
+* Prevent fraud and abuse
+* Communicate updates and offers
+* Ensure platform security
+
+⸻
+
+4. Payments & Financial Data
+
+Payments are securely processed via third-party providers (e.g., Stripe, Apple Pay, Google Pay, crypto providers).
+
+We do NOT store full card details on our servers.
+
+⸻
+
+5. Live Streaming & Privacy
+
+SpEyePhone allows real-time live video streaming between users.
+
+By using the platform:
+
+* You understand that your content may be viewed by others
+* You control when you go live
+* You set pricing for access to your stream
+
+We are not responsible for user-generated content, but we enforce strict moderation policies.
+
+⸻
+
+6. Data Sharing
+
+We may share data with:
+
+* Payment processors
+* Cloud infrastructure providers
+* Legal authorities (if required by law)
+
+We never sell your personal data.
+
+⸻
+
+7. Data Storage & Security
+
+We use industry-standard security measures:
+
+* Encrypted data transmission (SSL)
+* Secure cloud infrastructure
+* Access control and monitoring
+
+⸻
+
+8. Your Rights (GDPR Compliance)
+
+If you are in the EU, you have the right to:
+
+* Access your data
+* Request correction
+* Request deletion
+* Withdraw consent
+* Request data portability
+
+Contact: contact@speyephone.com
+
+⸻
+
+9. Data Retention
+
+We retain data only as long as necessary to:
+
+* Provide services
+* Comply with legal obligations
+* Resolve disputes
+
+⸻
+
+10. Age Restriction
+
+SpEyePhone is strictly 18+.
+
+We do not knowingly collect data from minors.
+
+⸻
+
+11. Changes to This Policy
+
+We may update this Privacy Policy periodically.
+
+Users will be notified of significant changes.
+
+⸻
+
+12. Contact
+
+📧 contact@speyephone.com
+🌐 www.speyephone.com
