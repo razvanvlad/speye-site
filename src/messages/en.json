@@ -254,7 +254,17 @@
     "opp_badge_utility_desc": "Built on utility, not hype. Revenue-generating from day one.",
     "opp_invitation": "BY INVITATION ONLY",
     "opp_invitation_sub": "Limited to 10 Founding Partners Worldwide.",
-    "market_center_desc": "REAL-TIME\nINTERACTIVE\nEXPERIENCES"
+    "market_center_desc": "REAL-TIME\nINTERACTIVE\nEXPERIENCES",
+    "opp_simplified_title": "Simplified Investor Explanation",
+    "opp_simplified_p1_1": "The niche SpEyePhone is uniquely positioned to dominate:",
+    "opp_simplified_p1_2": "real-time controlled live experiences.",
+    "opp_simplified_p2_1": "We are not trying to capture the entire streaming market.",
+    "opp_simplified_p2_2": "We are focusing on a very specific high-value segment:",
+    "opp_simplified_p2_3": "real-time interactive human experiences.",
+    "opp_simplified_quote_1": "“Uber didn’t own all transportation.",
+    "opp_simplified_quote_2": "Airbnb didn’t own all hospitality.",
+    "opp_simplified_quote_3": "They dominated a new category inside a massive market.",
+    "opp_simplified_quote_4": "That’s exactly what SpEyePhone is doing.”"
   },
   "ThankYou": {
     "badge_confirmed": "PAYMENT CONFIRMED",

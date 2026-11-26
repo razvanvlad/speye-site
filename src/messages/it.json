@@ -254,7 +254,17 @@
     "opp_badge_utility_desc": "Costruito sull'utilità, non sulla speculazione. Genera entrate fin dal primo giorno.",
     "opp_invitation": "SOLO SU INVITO",
     "opp_invitation_sub": "Limitato a 10 Soci Fondatori in Tutto il Mondo.",
-    "market_center_desc": "ESPERIENZE\nINTERATTIVE\nIN TEMPO REALE"
+    "market_center_desc": "ESPERIENZE\nINTERATTIVE\nIN TEMPO REALE",
+    "opp_simplified_title": "Spiegazione Semplificata per gli Investitori",
+    "opp_simplified_p1_1": "La nicchia che SpEyePhone è unicamente posizionata per dominare:",
+    "opp_simplified_p1_2": "esperienze dal vivo controllate in tempo reale.",
+    "opp_simplified_p2_1": "Non stiamo cercando di catturare l'intero mercato dello streaming.",
+    "opp_simplified_p2_2": "Ci stiamo concentrando su un segmento di alto valore molto specifico:",
+    "opp_simplified_p2_3": "esperienze umane interattive in tempo reale.",
+    "opp_simplified_quote_1": "“Uber non possedeva tutti i trasporti.",
+    "opp_simplified_quote_2": "Airbnb non possedeva tutta l'ospitalità.",
+    "opp_simplified_quote_3": "Hanno dominato una nuova categoria all'interno di un mercato enorme.",
+    "opp_simplified_quote_4": "Questo è esattamente ciò che sta facendo SpEyePhone.”"
   },
   "ThankYou": {
     "badge_confirmed": "PAGAMENTO CONFERMATO",

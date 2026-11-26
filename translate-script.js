@@ -868,6 +868,130 @@ const ar = {
   }
 };
 
+const ja = {
+  "Nav": {
+    "vision": "ビジョン",
+    "product": "製品",
+    "opportunity": "機会",
+    "business": "ビジネス",
+    "investors": "投資家",
+    "early_invest": "早期投資"
+  },
+  "Hero": {
+    "eyebrow_num": "01",
+    "eyebrow_text": "ビジョン",
+    "title": "私たちはアプリを構築しているのではありません。",
+    "subtitle": "新しい市場を構築しています。",
+    "desc": "リアルタイム。制御可能。収益化。",
+    "watch_vision": "ビジョンを見る",
+    "pill1_title": "ライブ体験",
+    "pill1_desc": "世界中どこでも",
+    "pill2_title": "視聴者がコントロール",
+    "pill2_desc": "リアルタイムで",
+    "pill3_title": "収益化されたアクセス",
+    "pill3_desc": "すべての人のために"
+  },
+  "Opportunity": {
+    "eyebrow_num": "02",
+    "eyebrow_text": "機会",
+    "title": "世界は変化しています。",
+    "sub1": "人々はリアルでフィルターのない、リアルタイムの体験を求めています。",
+    "sub2": "SpEyePhoneは、ライブストリーミング、クリエイターエコノミー、オンデマンドアクセスの交差点に位置しています。",
+    "tile1": "ニュース速報",
+    "tile2": "独占アクセス",
+    "tile3": "ユニークな場所",
+    "tile4": "リアルな人々",
+    "tile5": "フィルターのない現実"
+  },
+  "HowItWorks": {
+    "eyebrow_num": "03",
+    "eyebrow_text": "仕組み",
+    "title1": "シンプル。強力。",
+    "title_accent": "ライブ。",
+    "step1": "<b>1.</b> クリエイターはどこでもライブ配信を開始",
+    "step2": "<b>2.</b> 視聴者はすぐに参加して支払う",
+    "step3": "<b>3.</b> 視聴者がカメラをコントロール",
+    "step4": "<b>4.</b> クリエイターが実行して稼ぐ"
+  },
+  "Business": {
+    "eyebrow_num": "04",
+    "eyebrow_text": "ビジネスモデル",
+    "title": "複数の収益源。",
+    "stream1": "<b>分課金</b>セッション",
+    "stream2": "<b>チップと</b>リクエスト",
+    "stream3": "<b>プレミアム</b>アクセス",
+    "stream4": "<b>メディア入札</b>システム",
+    "stream5": "<b>プラットフォーム</b>手数料"
+  },
+  "Difference": {
+    "eyebrow_num": "05",
+    "eyebrow_text": "違い",
+    "title1": "ソーシャルメディアではありません。",
+    "title2": "ストリーミングではありません。",
+    "title3": "",
+    "title_accent": "ギグエコノミーではありません",
+    "diff1": "リアルタイムコントロール",
+    "diff2": "収益化されたライブアクセス",
+    "diff3": "グローバルマーケットプレイス",
+    "diff4": "スケーラブルな技術",
+    "diff5": "安全な支払い",
+    "diff6": "AIを活用したモデレーション"
+  },
+  "Scale": {
+    "eyebrow_num": "06",
+    "eyebrow_text": "規模",
+    "title1": "無限の供給。",
+    "title2": "無限の需要。",
+    "list1": "すべてのユーザーがクリエイターになれる",
+    "list2": "すべての場所がコンテンツになる",
+    "list3": "すべての瞬間が価値を持つ",
+    "stat1_lbl": "世界の市場ポテンシャル",
+    "stat1_val": "2500億ドル以上",
+    "stat2_lbl": "ライブ配信市場のCAGR",
+    "stat2_val": "21.7%",
+    "stat3_lbl": "クリエイターエコノミーの成長",
+    "stat3_val": "爆発的"
+  },
+  "Future": {
+    "eyebrow_num": "07",
+    "eyebrow_text": "未来",
+    "title1": "インフラストラクチャ",
+    "title_accent": "ライブリアリティ",
+    "desc": "リアルタイムのニュースから独占的な体験まで、SpEyePhoneはライブな人間関係のためのグローバルレイヤーになります。"
+  },
+  "Investor": {
+    "eyebrow_num": "08",
+    "eyebrow_text": "投資家の機会",
+    "title": "非公開のディスカッションを開始しています。",
+    "list1": "初期段階の投資家",
+    "list2": "戦略的パートナー",
+    "list3": "技術および決済パートナー",
+    "list4": "グローバル展開の貢献者",
+    "card1_ttl": "高成長市場",
+    "card1_body": "リアルタイムコンテンツとインタラクティブな体験に対する巨大な世界的な需要。",
+    "card2_ttl": "スケーラブルで防衛可能",
+    "card2_body": "独自の技術とネットワーク効果により、強力な競争上の優位性を生み出します。",
+    "card3_ttl": "長期的なビジョン",
+    "card3_body": "世界的な影響とリターンを伴う、カテゴリを定義するプラットフォームの構築。"
+  },
+  "CTA": {
+    "eyebrow_num": "09",
+    "eyebrow_text": "未来を構築しましょう",
+    "headline1": "未来は見るものではありません。",
+    "headline_accent": "それは",
+    "headline_accent2": "ライブで体験されるものです",
+    "sub": "SpEyePhone — 新しい市場カテゴリー。"
+  },
+  "Footer": {
+    "terms": "利用規約",
+    "privacy": "プライバシーポリシー",
+    "moderation": "コンテンツモデレーション",
+    "guidelines": "コミュニティガイドライン",
+    "creator": "クリエイターポリシー",
+    "kyc": "KYCおよびAML"
+  }
+};
+
 fs.writeFileSync('src/messages/en.json', JSON.stringify(en, null, 2));
 fs.writeFileSync('src/messages/fr.json', JSON.stringify(fr, null, 2));
 fs.writeFileSync('src/messages/ro.json', JSON.stringify(ro, null, 2));
@@ -875,3 +999,4 @@ fs.writeFileSync('src/messages/it.json', JSON.stringify(it, null, 2));
 fs.writeFileSync('src/messages/es.json', JSON.stringify(es, null, 2));
 fs.writeFileSync('src/messages/zh.json', JSON.stringify(zh, null, 2));
 fs.writeFileSync('src/messages/ar.json', JSON.stringify(ar, null, 2));
+fs.writeFileSync('src/messages/ja.json', JSON.stringify(ja, null, 2));

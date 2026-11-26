@@ -254,7 +254,17 @@
     "opp_badge_utility_desc": "Built on utility, not hype. Revenue-generating from day one.",
     "opp_invitation": "BY INVITATION ONLY",
     "opp_invitation_sub": "Limited to 10 Founding Partners Worldwide.",
-    "market_center_desc": "REAL-TIME\nINTERACTIVE\nEXPERIENCES"
+    "market_center_desc": "REAL-TIME\nINTERACTIVE\nEXPERIENCES",
+    "opp_simplified_title": "简化投资者说明",
+    "opp_simplified_p1_1": "SpEyePhone拥有独特优势来主导的利基市场：",
+    "opp_simplified_p1_2": "实时控制的现场体验。",
+    "opp_simplified_p2_1": "我们并没有试图占领整个流媒体市场。",
+    "opp_simplified_p2_2": "我们正专注于一个非常具体的高价值细分市场：",
+    "opp_simplified_p2_3": "实时互动的人类体验。",
+    "opp_simplified_quote_1": "“优步并没有拥有所有的交通工具。",
+    "opp_simplified_quote_2": "爱彼迎并没有拥有所有的酒店。",
+    "opp_simplified_quote_3": "他们在一个庞大的市场中主导了一个新的类别。",
+    "opp_simplified_quote_4": "这正是SpEyePhone正在做的事情。”"
   },
   "ThankYou": {
     "badge_confirmed": "PAYMENT CONFIRMED",

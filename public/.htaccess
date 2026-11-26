@@ -1,26 +1,22 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /
 
-  # 1. Force HTTPS
-  RewriteCond %{HTTPS} off
-  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # 1. Disable DirectorySlash to prevent Apache from forcing trailing slashes on directories
+  DirectorySlash Off
 
-  # 2. Remove .html from visible URL (Redirect index.html to /)
-  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/
-  RewriteRule ^index\.html$ / [R=301,L]
+  # 2. Ensure MultiViews is disabled to avoid conflicts
+  Options -MultiViews
 
-  # 3. Internal rewrite to .html files (Pretty URLs)
-  # If the request is not a directory
-  RewriteCond %{REQUEST_FILENAME} !-d
-  # and the request is not a file
-  RewriteCond %{REQUEST_FILENAME} !-f
-  # and the .html file exists
-  RewriteCond %{REQUEST_FILENAME}\.html -f
-  # then rewrite to the .html file
-  RewriteRule ^(.*)$ $1.html [NC,L]
+  # 3. Redirect all requests with a trailing slash to their non-trailing slash equivalent
+  # We use REQUEST_URI to reliably detect the trailing slash.
+  # The RewriteRule matches the path without the leading slash (in .htaccess context).
+  # We ensure we don't redirect the root (which is just "/") by requiring at least one character before the slash.
+  RewriteCond %{REQUEST_URI} ^/(.+)/$
+  RewriteRule ^(.+)/$ /$1 [L,R=301]
 
+  # 4. Rewrite requests to .html files if they exist
+  # This allows /ja to serve /ja.html, and /ja/invest to serve /ja/invest.html
+  # We use a pattern that matches anything without a dot (to avoid rewriting .js, .css, etc.)
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([^.]+)$ $1.html [L]
 </IfModule>
-
-# 4. Handle 404 Errors
-ErrorDocument 404 /404.html

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
-import { FlagEN, FlagFR, FlagRO, FlagIT, FlagES, FlagZH, FlagAR } from './Flags';
+import { FlagEN, FlagFR, FlagRO, FlagIT, FlagES, FlagZH, FlagAR, FlagJA } from './Flags';
 import './FloatingLanguageButton.css';
 import { Check } from 'lucide-react';
 
@@ -25,7 +25,8 @@ const FloatingLanguageButton = () => {
     { code: 'it', name: 'Italiano', FlagComponent: FlagIT },
     { code: 'es', name: 'Español', FlagComponent: FlagES },
     { code: 'zh', name: '中文', FlagComponent: FlagZH },
-    { code: 'ar', name: 'العربية', FlagComponent: FlagAR }
+    { code: 'ar', name: 'العربية', FlagComponent: FlagAR },
+    { code: 'ja', name: '日本語', FlagComponent: FlagJA }
   ];
 
   const currentLanguage = languages.find(lang => lang.code === currentLocale) || languages[0];

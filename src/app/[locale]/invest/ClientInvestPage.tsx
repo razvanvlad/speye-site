@@ -480,23 +480,23 @@ export default function InvestPage() {
               <div className="relative w-20 h-20 shrink-0">
                 <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
                   <circle cx="50" cy="50" r="40" fill="transparent" stroke="rgba(255,255,255,0.1)" strokeWidth="8" />
-                  <circle cx="50" cy="50" r="40" fill="transparent" stroke="#2c7bff" strokeWidth="8" strokeDasharray="251.2" strokeDashoffset={251.2 * (1 - 0.32)} strokeLinecap="round" />
+                  <circle cx="50" cy="50" r="40" fill="transparent" stroke="#2c7bff" strokeWidth="8" strokeDasharray="251.2" strokeDashoffset={251.2 * (1 - 0.322)} strokeLinecap="round" />
                 </svg>
-                <div className="absolute inset-0 flex items-center justify-center font-display font-bold text-xl">32%</div>
+                <div className="absolute inset-0 flex items-center justify-center font-display font-bold text-xl">32.2%</div>
               </div>
               <div className="flex flex-col gap-2">
                 <div>
-                  <div className="text-sm font-semibold">€160,000</div>
+                  <div className="text-sm font-semibold">€161,000</div>
                   <div className="text-xs text-white/50">{t("progress_allocated")}</div>
                 </div>
                 <div>
-                  <div className="text-sm font-semibold">€340,000</div>
+                  <div className="text-sm font-semibold">€339,000</div>
                   <div className="text-xs text-white/50">{t("progress_remaining")}</div>
                 </div>
               </div>
             </div>
             <div className="mt-4 w-full h-1 bg-white/10 rounded-full overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-blue-500 to-purple-500 w-[32%]" />
+              <div className="h-full bg-gradient-to-r from-blue-500 to-purple-500 w-[32.2%]" />
             </div>
             <div className="mt-2 text-[11px] text-center text-white/40 uppercase tracking-widest">{t("progress_limited")}</div>
           </div>
@@ -828,30 +828,30 @@ export default function InvestPage() {
           <div className="flex flex-col items-center text-center border border-white/10 rounded-2xl bg-[#05060d]/60 backdrop-blur-md p-6 md:px-12 md:py-10 mb-6 shadow-[0_0_30px_rgba(122,60,255,0.03)] w-full">
             <h4 className="text-[11px] font-mono uppercase tracking-[0.2em] text-white/50 mb-6 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2c7bff] inline-block" />
-              Simplified Investor Explanation
+              {t("opp_simplified_title")}
               <span className="w-1.5 h-1.5 rounded-full bg-[#2c7bff] inline-block" />
             </h4>
             
             <p className="text-white text-lg md:text-xl leading-relaxed font-sans max-w-2xl mx-auto mb-8">
-              The niche SpEyePhone is uniquely positioned to dominate:<br/>
-              <strong className="text-[#d63cff] drop-shadow-[0_0_8px_rgba(214,60,255,0.4)]">real-time controlled live experiences.</strong>
+              {t("opp_simplified_p1_1")}<br/>
+              <strong className="text-[#d63cff] drop-shadow-[0_0_8px_rgba(214,60,255,0.4)]">{t("opp_simplified_p1_2")}</strong>
             </p>
             
             <div className="w-24 h-px bg-white/10 mx-auto mb-8" />
             
             <p className="text-white/80 text-base md:text-lg leading-relaxed font-sans max-w-2xl mx-auto mb-8">
-              We are not trying to capture the entire streaming market.<br/>
-              We are focusing on a very specific high-value segment:<br/>
-              <strong className="text-[#4ad6ff]">real-time interactive human experiences.</strong>
+              {t("opp_simplified_p2_1")}<br/>
+              {t("opp_simplified_p2_2")}<br/>
+              <strong className="text-[#4ad6ff]">{t("opp_simplified_p2_3")}</strong>
             </p>
             
             <div className="w-24 h-px bg-[#2c7bff]/30 mx-auto mb-8" />
             
             <p className="text-white/60 text-base md:text-lg leading-relaxed italic font-sans max-w-2xl mx-auto">
-              “Uber didn’t own all transportation.<br/>
-              Airbnb didn’t own all hospitality.<br/>
-              They dominated a new category inside a massive market.<br/>
-              <strong className="text-white not-italic">That’s exactly what SpEyePhone is doing.</strong>”
+              {t("opp_simplified_quote_1")}<br/>
+              {t("opp_simplified_quote_2")}<br/>
+              {t("opp_simplified_quote_3")}<br/>
+              <strong className="text-white not-italic">{t("opp_simplified_quote_4")}</strong>
             </p>
           </div>
 

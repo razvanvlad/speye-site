@@ -80,3 +80,13 @@ export const FlagAR = (props: React.SVGProps<SVGSVGElement>) => (
     </g>
   </svg>
 );
+
+export const FlagJA = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 64 64" width="24" height="24" {...props}>
+    <clipPath id="circle-ja"><circle cx="32" cy="32" r="32" /></clipPath>
+    <g clipPath="url(#circle-ja)">
+      <rect x="0" y="0" width="64" height="64" fill="#FFF" />
+      <circle cx="32" cy="32" r="16" fill="#BC002D" />
+    </g>
+  </svg>
+);

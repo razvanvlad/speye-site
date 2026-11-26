@@ -254,7 +254,17 @@
     "opp_badge_utility_desc": "Built on utility, not hype. Revenue-generating from day one.",
     "opp_invitation": "BY INVITATION ONLY",
     "opp_invitation_sub": "Limited to 10 Founding Partners Worldwide.",
-    "market_center_desc": "REAL-TIME\nINTERACTIVE\nEXPERIENCES"
+    "market_center_desc": "REAL-TIME\nINTERACTIVE\nEXPERIENCES",
+    "opp_simplified_title": "شرح مبسط للمستثمر",
+    "opp_simplified_p1_1": "القطاع الذي يتمركز SpEyePhone بشكل فريد للسيطرة عليه:",
+    "opp_simplified_p1_2": "تجارب حية يتم التحكم فيها في الوقت الفعلي.",
+    "opp_simplified_p2_1": "نحن لا نحاول الاستيلاء على سوق البث بأكمله.",
+    "opp_simplified_p2_2": "نحن نركز على شريحة محددة للغاية وعالية القيمة:",
+    "opp_simplified_p2_3": "تجارب بشرية تفاعلية في الوقت الفعلي.",
+    "opp_simplified_quote_1": "“لم تمتلك أوبر جميع وسائل النقل.",
+    "opp_simplified_quote_2": "لم تمتلك Airbnb جميع وسائل الضيافة.",
+    "opp_simplified_quote_3": "لقد سيطروا على فئة جديدة داخل سوق ضخم.",
+    "opp_simplified_quote_4": "هذا بالضبط ما يفعله SpEyePhone.”"
   },
   "ThankYou": {
     "badge_confirmed": "PAYMENT CONFIRMED",
