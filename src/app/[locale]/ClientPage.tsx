@@ -86,8 +86,9 @@ export default function Home() {
       <main>
         {/* 01 — Vision / hero */}
         <section id="vision" className="ceck-hero">
-          <SpiralHeroCanvas images={HERO_IMAGES} />
-          <div className="ceck-hero-veil" />
+          <div className="ceck-hero-stage">
+            <SpiralHeroCanvas images={HERO_IMAGES} />
+          </div>
           <div className="relative z-10 flex max-w-4xl flex-col items-center">
             <p className="ceck-eyebrow mb-6">{tHero("eyebrow_text")}</p>
             <h1 className="ceck-display-xxl text-balance">

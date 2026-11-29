@@ -88,10 +88,12 @@
   padding: calc(var(--ceck-header-h) + 2rem) var(--ceck-gutter) 4rem;
   text-align: center;
 }
-.ceck-hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.ceck-hero-veil {
-  position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 46% 40% at 50% 50%, var(--ceck-paper) 0%, color-mix(in srgb, var(--ceck-paper) 85%, transparent) 45%, transparent 100%);
+.ceck-hero-stage { position: absolute; inset: 0; pointer-events: none; }
+.ceck-hero-canvas {
+  display: block; width: 100%; height: 100%; pointer-events: none;
+  /* clear centre for the headline, cards fully visible towards the edges */
+  -webkit-mask: radial-gradient(45% 45%, #0000 0% 50.5%, #000 90%);
+  mask: radial-gradient(45% 45%, #0000 0% 50.5%, #000 90%);
 }
 .ceck-pill {
   display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left;
