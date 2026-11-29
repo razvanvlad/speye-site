@@ -1,557 +1,288 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import { Link } from "../../i18n/routing";
-import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { 
-  Eye, EyeOff, Film, Zap, Lock, RefreshCw, BarChart2, Globe, Shield, 
-  ArrowRight, ShieldCheck, TrendingUp, Sparkles, CheckCircle,
-  Radio, CreditCard, Gamepad2, Timer, Heart, Crown, DollarSign, PercentCircle,
-  MoveUpRight, Users, Layers, Mail
+import React from "react";
+import { useTranslations } from "next-intl";
+import {
+  ArrowRight, Radio, Gamepad2, CreditCard, TrendingUp, Timer, Heart, Crown, Zap,
+  PercentCircle, Globe, Layers, ShieldCheck, Sparkles, MoveUpRight, Check,
 } from "lucide-react";
+import { Link } from "../../i18n/routing";
+import CeckHeader from "../../components/ceck/CeckHeader";
+import CeckFooter from "../../components/ceck/CeckFooter";
+import SpiralHeroCanvas from "../../components/ceck/SpiralHeroCanvas";
+import "../../components/ceck/ceck.css";
 
-import {useTranslations} from 'next-intl';
+const HERO_IMAGES = [
+  "/02/breaking-news.webp",
+  "/02/exclusive-access.webp",
+  "/02/unique-places.webp",
+  "/02/real-people.webp",
+  "/02/unfiltered-reality.webp",
+  "/03/03-full-size.webp",
+  "/04/04-full-image.webp",
+  "/05/05-full.webp",
+  "/06/06-full-image.webp",
+  "/07/07-full-image.webp",
+  "/08/08-image.webp",
+];
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
+const OPP_TILES = [
+  { key: "tile1", img: "/02/breaking-news.webp" },
+  { key: "tile2", img: "/02/exclusive-access.webp" },
+  { key: "tile3", img: "/02/unique-places.webp" },
+  { key: "tile4", img: "/02/real-people.webp" },
+  { key: "tile5", img: "/02/unfiltered-reality.webp" },
+] as const;
+
+const HOW_STEPS = [
+  { key: "step1", Icon: Radio },
+  { key: "step2", Icon: CreditCard },
+  { key: "step3", Icon: Gamepad2 },
+  { key: "step4", Icon: TrendingUp },
+] as const;
+
+const STREAMS = [
+  { key: "stream1", Icon: Timer },
+  { key: "stream2", Icon: Heart },
+  { key: "stream3", Icon: Crown },
+  { key: "stream4", Icon: Zap },
+  { key: "stream5", Icon: PercentCircle },
+] as const;
+
+const DIFFS = [
+  { key: "diff1", Icon: Gamepad2 },
+  { key: "diff2", Icon: CreditCard },
+  { key: "diff3", Icon: Globe },
+  { key: "diff4", Icon: Layers },
+  { key: "diff5", Icon: ShieldCheck },
+  { key: "diff6", Icon: Sparkles },
+] as const;
+
+function Eyebrow({ num, text }: { num: string; text: string }) {
+  return (
+    <p className="ceck-eyebrow mb-4">
+      <span className="tabular-nums">{num}</span> <span aria-hidden="true">·</span> {text}
+    </p>
+  );
 }
 
 export default function Home() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const starfieldRef = useRef<HTMLCanvasElement>(null);
-  
-  const tNav = useTranslations('Nav');
-  const tHero = useTranslations('Hero');
-  const tOpp = useTranslations('Opportunity');
-  const tHow = useTranslations('HowItWorks');
-  const tBiz = useTranslations('Business');
-  const tDiff = useTranslations('Difference');
-  const tScale = useTranslations('Scale');
-  const tFut = useTranslations('Future');
-  const tInv = useTranslations('Investor');
-  const tCta = useTranslations('CTA');
-  const tFoot = useTranslations('Footer');
+  const tNav = useTranslations("Nav");
+  const tHero = useTranslations("Hero");
+  const tOpp = useTranslations("Opportunity");
+  const tHow = useTranslations("HowItWorks");
+  const tBiz = useTranslations("Business");
+  const tDiff = useTranslations("Difference");
+  const tScale = useTranslations("Scale");
+  const tFut = useTranslations("Future");
+  const tInv = useTranslations("Investor");
 
-  // Slow-drifting starfield particles in background of hero section
-  useEffect(() => {
-    const canvas = starfieldRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    let animationFrameId: number;
-    let width = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth);
-    let height = (canvas.height = canvas.parentElement?.clientHeight || 800);
-    const particles: { x: number; y: number; r: number; s: number }[] = [];
-    for (let i = 0; i < 110; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 1.5 + 0.5,
-        s: Math.random() * 0.2 + 0.05,
-      });
-    }
-    const handleResize = () => {
-      if (canvas.parentElement) {
-        width = canvas.width = canvas.parentElement.clientWidth;
-        height = canvas.height = canvas.parentElement.clientHeight;
-      }
-    };
-    window.addEventListener("resize", handleResize);
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
-      particles.forEach((p) => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-        p.y -= p.s;
-        if (p.y < 0) {
-          p.y = height;
-          p.x = Math.random() * width;
-        }
-      });
-      animationFrameId = requestAnimationFrame(render);
-    };
-    render();
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  useGSAP(
-    () => {
-      const sections = gsap.utils.toArray(".band");
-      sections.forEach((section: any) => {
-        const eyebrow = section.querySelector(".eyebrow");
-        const title = section.querySelector(".section-title, h1");
-        const sub = section.querySelector(".section-sub, .sub");
-        const cards = section.querySelectorAll(".feature-pill, .opp-tile, .how-step, .biz-icon, .biz-chart, .diff-cell, .scale-stat, .scale-list li, .inv-card");
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top 80%",
-            toggleActions: "play none none none",
-          },
-        });
-        if (eyebrow) {
-          tl.fromTo(eyebrow, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" });
-        }
-        if (title) {
-          tl.fromTo(title, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, "-=0.5");
-        }
-        if (sub) {
-          tl.fromTo(sub, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, "-=0.5");
-        }
-        if (cards && cards.length > 0) {
-          tl.fromTo(
-            cards,
-            { opacity: 0, y: 40 },
-            { opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: "back.out(1.7)" },
-            "-=0.4"
-          );
-        }
-      });
-    },
-    { scope: containerRef }
-  );
+  const bold = { b: (chunks: React.ReactNode) => <b>{chunks}</b> };
 
   return (
-    <div ref={containerRef} className="bg-void min-h-screen text-foreground max-w-[1440px] mx-auto relative">
+    <div className="ceck">
+      <CeckHeader />
 
-      <section id="vision" className="band s-hero overflow-hidden">
-        <canvas ref={starfieldRef} className="absolute inset-0 pointer-events-none opacity-45" />
-        <div className="band-inner w-full relative z-10">
-          <div className="hero-grid">
-            <div className="hero-copy">
-              <div className="eyebrow">
-                <span className="num">{tHero('eyebrow_num')}</span>
-                <span className="bar"></span>
-                <span>{tHero('eyebrow_text')}</span>
-              </div>
-              <h1 className="font-extrabold text-white">
-                {tHero('title')}
-                <span className="accent block">{tHero('subtitle')}</span>
-              </h1>
-              <p className="sub text-lg text-white/70 max-w-sm mt-4">
-                {tHero('desc')}
-              </p>
-              <div className="hero-ctas mt-8 flex flex-col sm:flex-row items-center gap-4">
-                <Link href="/invest" className="btn btn-primary flex items-center justify-center w-full sm:w-fit">
-                  {tNav('early_invest')} <ArrowRight className="arrow w-4 h-4 ml-1" />
-                </Link>
-                <button className="btn btn-ghost flex items-center justify-center w-full sm:w-fit">
-                  <Film className="w-4 h-4 mr-1.5" /> {tHero('watch_vision')}
-                </button>
-              </div>
+      <main>
+        {/* 01 — Vision / hero */}
+        <section id="vision" className="ceck-hero">
+          <SpiralHeroCanvas images={HERO_IMAGES} />
+          <div className="ceck-hero-veil" />
+          <div className="relative z-10 flex max-w-4xl flex-col items-center">
+            <p className="ceck-eyebrow mb-6">{tHero("eyebrow_text")}</p>
+            <h1 className="ceck-display-xxl text-balance">
+              {tHero("title")}
+              <br />
+              <span className="ceck-faint">{tHero("subtitle")}</span>
+            </h1>
+            <p className="ceck-body mt-6 text-lg">{tHero("desc")}</p>
+            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
+              <Link href="/invest" className="ceck-btn ceck-btn-primary ceck-btn-lg">
+                {tNav("early_invest")} <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a href="#product" className="ceck-btn ceck-btn-secondary ceck-btn-lg">
+                {tHero("watch_vision")}
+              </a>
             </div>
-
-            <div className="hero-art relative flex items-end justify-center overflow-visible order-last md:order-none mt-12 md:mt-0">
-              <Image 
-                src="/01/hero-image-speyephone.png" 
-                alt="SpEyePhone Experience" 
-                width={800}
-                height={600}
-                className="relative z-10 w-full h-auto object-contain pointer-events-none -mb-20 md:mb-0"
-                priority
-              />
-            </div>
-
-            <div className="hero-features flex flex-col sm:flex-row gap-4 mt-12 md:mt-0">
-              <div className="feature-pill">
-                <div className="icon"><Globe className="w-8 h-8" /></div>
-                <div>
-                  <div className="label">{tHero('pill1_title')}</div>
-                  <div className="desc">{tHero('pill1_desc')}</div>
+            <div className="mt-12 flex flex-wrap justify-center gap-3">
+              {[1, 2, 3].map((n) => (
+                <div key={n} className="ceck-pill">
+                  <span className="text-sm font-bold">{tHero(`pill${n}_title`)}</span>
+                  <span className="text-sm ceck-muted">{tHero(`pill${n}_desc`)}</span>
                 </div>
-              </div>
-              <div className="feature-pill">
-                <div className="icon"><Eye className="w-8 h-8" /></div>
-                <div>
-                  <div className="label">{tHero('pill2_title')}</div>
-                  <div className="desc">{tHero('pill2_desc')}</div>
-                </div>
-              </div>
-              <div className="feature-pill">
-                <div className="icon"><Shield className="w-8 h-8" /></div>
-                <div>
-                  <div className="label">{tHero('pill3_title')}</div>
-                  <div className="desc">{tHero('pill3_desc')}</div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="opp" className="band s-opp">
-        <div className="band-inner">
-          <div className="opp-grid">
-            <div>
-              <div className="eyebrow">
-                <span className="num">{tOpp('eyebrow_num')}</span>
-                <span className="bar"></span>
-                <span>{tOpp('eyebrow_text')}</span>
-              </div>
-              <h2 className="section-title">{tOpp('title')}</h2>
-              <p className="section-sub">{tOpp('sub1')}</p>
-              <p className="section-sub opacity-80 text-sm">
-                {tOpp('sub2')}
-              </p>
-            </div>
-            <div className="opp-strip">
-              <div className="opp-tile relative overflow-hidden group">
-                <div className="ph t1"></div>
-                <div className="cap backdrop-blur-md">{tOpp('tile1')}</div>
-              </div>
-              <div className="opp-tile relative overflow-hidden group">
-                <div className="ph t2"></div>
-                <div className="cap backdrop-blur-md">{tOpp('tile2')}</div>
-              </div>
-              <div className="opp-tile relative overflow-hidden group">
-                <div className="ph t3"></div>
-                <div className="cap backdrop-blur-md">{tOpp('tile3')}</div>
-              </div>
-              <div className="opp-tile relative overflow-hidden group">
-                <div className="ph t4"></div>
-                <div className="cap backdrop-blur-md">{tOpp('tile4')}</div>
-              </div>
-              <div className="opp-tile relative overflow-hidden group">
-                <div className="ph t5"></div>
-                <div className="cap backdrop-blur-md">{tOpp('tile5')}</div>
-              </div>
+        {/* 02 — Opportunity */}
+        <section id="opp" className="ceck-section">
+          <div className="ceck-container">
+            <Eyebrow num={tOpp("eyebrow_num")} text={tOpp("eyebrow_text")} />
+            <h2 className="ceck-display-l mb-4 max-w-3xl">{tOpp("title")}</h2>
+            <p className="ceck-body mb-10 max-w-2xl text-lg">{tOpp("sub1")}</p>
+            <div className="grid gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {OPP_TILES.map((tile) => (
+                <article key={tile.key}>
+                  <div className="ceck-media">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={tile.img} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <h3 className="ceck-heading-l mt-5">{tOpp(tile.key)}</h3>
+                </article>
+              ))}
+              <article className="ceck-card flex aspect-[4/3] flex-col justify-end p-8">
+                <MoveUpRight className="mb-auto h-6 w-6 ceck-faint" />
+                <p className="ceck-heading-l">{tOpp("sub2")}</p>
+              </article>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="product" className="band s-how">
-        <div className="band-inner">
-          <div className="how-grid">
+        {/* 03 — How it works */}
+        <section id="product" className="ceck-section">
+          <div className="ceck-container grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
-              <div className="eyebrow">
-                <span className="num">{tHow('eyebrow_num')}</span>
-                <span className="bar"></span>
-                <span>{tHow('eyebrow_text')}</span>
-              </div>
-              <h2 className="section-title">
-                {tHow('title1')} <span className="accent">{tHow('title_accent')}</span>
+              <Eyebrow num={tHow("eyebrow_num")} text={tHow("eyebrow_text")} />
+              <h2 className="ceck-display-l mb-10">
+                {tHow("title1")} <span className="ceck-faint">{tHow("title_accent")}</span>
               </h2>
-              <div className="how-steps flex flex-wrap md:flex-nowrap gap-6 md:gap-4">
-                <div className="how-step">
-                  <div className="circle">
-                    <Radio className="w-8 h-8" />
-                  </div>
-                  <span className="how-arrow hidden md:block">→</span>
-                  <div className="lbl">
-                    {tHow.rich('step1', { b: (chunks) => <b>{chunks}</b> })}
-                  </div>
-                </div>
-                <div className="how-step">
-                  <div className="circle">
-                    <CreditCard className="w-8 h-8" />
-                  </div>
-                  <span className="how-arrow hidden md:block">→</span>
-                  <div className="lbl">
-                    {tHow.rich('step2', { b: (chunks) => <b>{chunks}</b> })}
-                  </div>
-                </div>
-                <div className="how-step">
-                  <div className="circle">
-                    <Gamepad2 className="w-8 h-8" />
-                  </div>
-                  <span className="how-arrow hidden md:block">→</span>
-                  <div className="lbl">
-                    {tHow.rich('step3', { b: (chunks) => <b>{chunks}</b> })}
-                  </div>
-                </div>
-                <div className="how-step">
-                  <div className="circle">
-                    <TrendingUp className="w-8 h-8" />
-                  </div>
-                  <div className="lbl">
-                    {tHow.rich('step4', { b: (chunks) => <b>{chunks}</b> })}
-                  </div>
-                </div>
-              </div>
+              <ol>
+                {HOW_STEPS.map(({ key, Icon }) => (
+                  <li key={key} className="ceck-stat flex items-center gap-5 pb-5">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full" style={{ background: "var(--ceck-elevation)" }}>
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="ceck-heading ceck-muted">{tHow.rich(key, bold)}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-
-            <div className="how-phone">
-              <Image 
-                src="/03/03-full-size.webp" 
-                alt="How it Works" 
-                width={600} 
-                height={320} 
-                className="w-full h-auto"
-              />
+            <div className="ceck-media !aspect-square">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/03/03-full-size.webp" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="biz" className="band s-biz">
-        <div className="band-inner">
-          <div className="biz-grid">
+        {/* 04 — Business model */}
+        <section id="biz" className="ceck-section overflow-clip">
+          <div className="ceck-container">
+            <Eyebrow num={tBiz("eyebrow_num")} text={tBiz("eyebrow_text")} />
+            <h2 className="ceck-display-l mb-10 max-w-3xl">{tBiz("title")}</h2>
+          </div>
+          <div className="flex flex-col gap-4">
+            {[false, true].map((reverse) => (
+              <div key={String(reverse)} className="ceck-marquee">
+                <div className={`ceck-marquee-track ${reverse ? "is-reverse" : ""}`} aria-hidden={reverse}>
+                  {[...STREAMS, ...STREAMS, ...STREAMS, ...STREAMS].map(({ key, Icon }, i) => (
+                    <span key={`${key}-${i}`} className="flex items-center gap-4 whitespace-nowrap">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-2xl" style={{ background: "var(--ceck-card)" }}>
+                        <Icon className="h-6 w-6" />
+                      </span>
+                      <span className="ceck-display-l !font-normal ceck-muted">{tBiz.rich(key, bold)}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 05 — The difference */}
+        <section className="ceck-section">
+          <div className="ceck-container">
+            <Eyebrow num={tDiff("eyebrow_num")} text={tDiff("eyebrow_text")} />
+            <h2 className="ceck-display-l mb-10 max-w-3xl">
+              {tDiff("title1")} {tDiff("title2")} {tDiff("title3")}{" "}
+              <span className="ceck-faint">{tDiff("title_accent")}.</span>
+            </h2>
+            <div className="ceck-scroller">
+              <div className="ceck-media !aspect-[3/4] w-72 md:w-80">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/05/05-full.webp" alt="" loading="lazy" decoding="async" />
+              </div>
+              {DIFFS.map(({ key, Icon }) => (
+                <article key={key} className="ceck-card flex aspect-[3/4] w-60 flex-col justify-between p-6 md:w-64">
+                  <Icon className="h-7 w-7" />
+                  <h3 className="ceck-heading-l">{tDiff(key)}</h3>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 06 — Scale */}
+        <section className="ceck-section">
+          <div className="ceck-container grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
             <div>
-              <div className="eyebrow">
-                <span className="num">{tBiz('eyebrow_num')}</span>
-                <span className="bar"></span>
-                <span>{tBiz('eyebrow_text')}</span>
-              </div>
-              <h2 className="section-title">{tBiz('title')}</h2>
-              <div className="biz-icons">
-                <div className="biz-icon">
-                  <div className="ic"><Timer className="w-8 h-8" /></div>
-                  <span className="how-arrow">→</span>
-                  <div className="lbl">{tBiz.rich('stream1', { b: (chunks) => <b>{chunks}</b> })}</div>
-                </div>
-                <div className="biz-icon">
-                  <div className="ic"><Heart className="w-8 h-8" /></div>
-                  <span className="how-arrow">→</span>
-                  <div className="lbl">{tBiz.rich('stream2', { b: (chunks) => <b>{chunks}</b> })}</div>
-                </div>
-                <div className="biz-icon">
-                  <div className="ic"><Crown className="w-8 h-8" /></div>
-                  <span className="how-arrow">→</span>
-                  <div className="lbl">{tBiz.rich('stream3', { b: (chunks) => <b>{chunks}</b> })}</div>
-                </div>
-                <div className="biz-icon">
-                  <div className="ic"><Zap className="w-8 h-8" /></div>
-                  <span className="how-arrow">→</span>
-                  <div className="lbl">{tBiz.rich('stream4', { b: (chunks) => <b>{chunks}</b> })}</div>
-                </div>
-                <div className="biz-icon">
-                  <div className="ic"><PercentCircle className="w-8 h-8" /></div>
-                  <div className="lbl">{tBiz.rich('stream5', { b: (chunks) => <b>{chunks}</b> })}</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="biz-chart">
-              <Image 
-                src="/04/04-full-image.webp" 
-                alt="Earnings Overview" 
-                width={600} 
-                height={320} 
-                className="w-full h-auto"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="band s-diff">
-        <div className="band-inner">
-          <div className="diff-grid">
-            <div className="diff-left">
-              <div className="eyebrow">
-                <span className="num">{tDiff('eyebrow_num')}</span>
-                <span className="bar"></span>
-                <span>{tDiff('eyebrow_text')}</span>
-              </div>
-              <h2 className="section-title">
-                {tDiff('title1')}<br />{tDiff('title2')}<br />{tDiff('title3')} <span className="accent">{tDiff('title_accent')}</span>.
+              <Eyebrow num={tScale("eyebrow_num")} text={tScale("eyebrow_text")} />
+              <h2 className="ceck-display-l mb-8">
+                {tScale("title1")} <span className="ceck-faint">{tScale("title2")}</span>
               </h2>
-            </div>
-
-            <div className="diff-eye">
-              <Image 
-                src="/speye-logo-eye.webp" 
-                alt="The Difference" 
-                width={300} 
-                height={300} 
-                className="w-full h-auto filter drop-shadow-[0_0_30px_rgba(122,60,255,0.65)] animate-pulse"
-              />
-            </div>
-
-            <div className="diff-features">
-              <div className="diff-cell">
-                <div className="ic"><RefreshCw className="w-8 h-8" /></div>
-                <div className="ttl">{tDiff('diff1')}</div>
-              </div>
-              <div className="diff-cell">
-                <div className="ic"><DollarSign className="w-8 h-8" /></div>
-                <div className="ttl">{tDiff('diff2')}</div>
-              </div>
-              <div className="diff-cell">
-                <div className="ic"><Globe className="w-8 h-8" /></div>
-                <div className="ttl">{tDiff('diff3')}</div>
-              </div>
-              <div className="diff-cell">
-                <div className="ic"><Layers className="w-8 h-8" /></div>
-                <div className="ttl">{tDiff('diff4')}</div>
-              </div>
-              <div className="diff-cell">
-                <div className="ic"><ShieldCheck className="w-8 h-8" /></div>
-                <div className="ttl">{tDiff('diff5')}</div>
-              </div>
-              <div className="diff-cell">
-                <div className="ic"><EyeOff className="w-8 h-8" /></div>
-                <div className="ttl">{tDiff('diff6')}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="band s-scale">
-        <div className="band-inner">
-          <div className="scale-grid">
-            <div>
-              <div className="eyebrow">
-                <span className="num">{tScale('eyebrow_num')}</span>
-                <span className="bar"></span>
-                <span>{tScale('eyebrow_text')}</span>
-              </div>
-              <h2 className="section-title">
-                {tScale('title1')}<br />{tScale('title2')}
-              </h2>
-              <ul className="scale-list">
-                <li className="flex gap-2">
-                  <span className="check font-bold text-neon-cyan">✓</span>
-                  {tScale('list1')}
-                </li>
-                <li className="flex gap-2">
-                  <span className="check font-bold text-neon-cyan">✓</span>
-                  {tScale('list2')}
-                </li>
-                <li className="flex gap-2">
-                  <span className="check font-bold text-neon-cyan">✓</span>
-                  {tScale('list3')}
-                </li>
+              <ul className="mb-12 flex flex-wrap gap-2">
+                {[1, 2, 3].map((n) => (
+                  <li key={n} className="ceck-chip"><Check className="h-4 w-4" /> {tScale(`list${n}`)}</li>
+                ))}
               </ul>
+              <dl className="grid gap-8 sm:grid-cols-3">
+                {[1, 2, 3].map((n) => (
+                  <div key={n} className="ceck-stat">
+                    <dd className="ceck-display-l !font-bold">{tScale(`stat${n}_val`)}</dd>
+                    <dt className="ceck-body mt-2 text-sm">{tScale(`stat${n}_lbl`)}</dt>
+                  </div>
+                ))}
+              </dl>
             </div>
-
-            <div className="scale-map">
-              <Image 
-                src="/06/06-full-image.webp" 
-                alt="Global Market Connectivity" 
-                width={800} 
-                height={400} 
-                className="w-full h-auto"
-              />
-            </div>
-
-            <div className="scale-stats">
-              <div className="scale-stat">
-                <div className="lbl">{tScale('stat1_lbl')}</div>
-                <div className="val accent">{tScale('stat1_val')}</div>
-              </div>
-              <div className="scale-stat">
-                <div className="lbl">{tScale('stat2_lbl')}</div>
-                <div className="val">{tScale('stat2_val')}</div>
-              </div>
-              <div className="scale-stat">
-                <div className="lbl">{tScale('stat3_lbl')}</div>
-                <div className="val">{tScale('stat3_val')}</div>
-              </div>
+            <div className="ceck-media !aspect-[4/5]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/06/06-full-image.webp" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="band s-future">
-        <div className="band-inner">
-          <div className="future-grid flex flex-col items-center text-center md:text-left md:grid md:grid-cols-[1fr_2fr]">
-            <div className="future-title-wrapper">
-              <div className="eyebrow flex justify-center md:justify-start">
-                <span className="num">{tFut('eyebrow_num')}</span>
-                <span className="bar"></span>
-                <span>{tFut('eyebrow_text')}</span>
-              </div>
-              <h2 className="section-title">
-                {tFut('title1')} <span className="accent">{tFut('title_accent')}</span>
-              </h2>
-            </div>
-            
-            <div className="future-image-wide my-8 md:my-0">
-              <Image 
-                src="/07/07-full-image.webp" 
-                alt="Infrastructure of Live Reality" 
-                width={1200} 
-                height={500} 
-                className="w-full h-auto rounded-2xl border border-white/10"
-              />
-            </div>
-
-            <div className="future-desc-wrapper max-w-[480px] md:max-w-none">
-              <p className="section-desc mt-0 md:mt-6 text-white/70">
-                {tFut('desc')}
-              </p>
+        {/* 07 — Future */}
+        <section className="ceck-section">
+          <div className="ceck-container text-center">
+            <Eyebrow num={tFut("eyebrow_num")} text={tFut("eyebrow_text")} />
+            <h2 className="ceck-display-xxl mx-auto max-w-4xl text-balance">
+              {tFut("title1")} <span className="ceck-faint">{tFut("title_accent")}</span>
+            </h2>
+            <p className="ceck-body mx-auto mt-6 max-w-2xl text-lg">{tFut("desc")}</p>
+            <div className="ceck-media mt-12 !aspect-[21/9]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/07/07-full-image.webp" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="inv" className="band s-inv">
-        <div className="band-inner">
-          <div className="inv-grid">
-            <div>
-              <div className="eyebrow">
-                <span className="num">{tInv('eyebrow_num')}</span>
-                <span className="bar"></span>
-                <span>{tInv('eyebrow_text')}</span>
-              </div>
-              <h2 className="section-title">{tInv('title')}</h2>
-              <ul className="inv-list flex flex-col gap-2 mt-4">
-                <li>{tInv('list1')}</li>
-                <li>{tInv('list2')}</li>
-                <li>{tInv('list3')}</li>
-                <li>{tInv('list4')}</li>
-              </ul>
+        {/* 08 — Investors */}
+        <section id="inv" className="ceck-section">
+          <div className="ceck-container">
+            <Eyebrow num={tInv("eyebrow_num")} text={tInv("eyebrow_text")} />
+            <h2 className="ceck-display-l mb-6 max-w-3xl">{tInv("title")}</h2>
+            <ul className="mb-10 flex flex-wrap gap-2">
+              {[1, 2, 3, 4].map((n) => (
+                <li key={n} className="ceck-chip">{tInv(`list${n}`)}</li>
+              ))}
+            </ul>
+            <div className="grid gap-4 md:grid-cols-3">
+              {[1, 2, 3].map((n) => (
+                <article key={n} className="ceck-card p-8">
+                  <h3 className="ceck-heading-l mb-3">{tInv(`card${n}_ttl`)}</h3>
+                  <p className="ceck-body">{tInv(`card${n}_body`)}</p>
+                </article>
+              ))}
             </div>
-
-            <div className="inv-cards">
-              <div className="inv-card">
-                <div className="icon-box"><MoveUpRight className="w-8 h-8" /></div>
-                <div className="ttl">{tInv('card1_ttl')}</div>
-                <div className="body">{tInv('card1_body')}</div>
-              </div>
-              <div className="inv-card">
-                <div className="icon-box"><Lock className="w-8 h-8" /></div>
-                <div className="ttl">{tInv('card2_ttl')}</div>
-                <div className="body">{tInv('card2_body')}</div>
-              </div>
-              <div className="inv-card">
-                <div className="icon-box"><Sparkles className="w-8 h-8" /></div>
-                <div className="ttl">{tInv('card3_ttl')}</div>
-                <div className="body">{tInv('card3_body')}</div>
-              </div>
+            <div className="ceck-media mt-4 !aspect-[21/9]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/08/08-image.webp" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      <section id="cta" className="band s-cta">
-        <div className="band-inner">
-          <div className="cta-grid">
-            <div className="cta-text">
-              <div className="eyebrow">
-                <span className="num">{tCta('eyebrow_num')}</span>
-                <span className="bar"></span>
-                <span>{tCta('eyebrow_text')}</span>
-              </div>
-              <p className="headline">{tCta('headline1')}<br />{tCta('headline_accent')} <span className="accent">{tCta('headline_accent2')}</span>.</p>
-              <p className="sub">{tCta('sub')}</p>
-            </div>
-            <div className="cta-col">
-              <Link href="/invest" className="btn btn-primary w-fit">{tNav('early_invest')} <ArrowRight className="arrow w-4 h-4" /></Link>
-            </div>
-            <div className="cta-contact">
-              <a href="mailto:contact@speyephone.com" className="contact-link"><Mail className="w-5 h-5" /> contact@speyephone.com</a>
-              <a href="https://speyephone.com" target="_blank" className="contact-link"><Globe className="w-5 h-5" /> speyephone.com</a>
-            </div>
-            <div className="cta-logo flex justify-center md:justify-end">
-              <Image src="/speye-phone-logo-white.webp" alt="SpEyePhone" width={160} height={36} className="h-8 w-auto opacity-80" />
-            </div>
-          </div>
-        </div>
-      </section>
-
+      <CeckFooter />
     </div>
-
   );
 }

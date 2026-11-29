@@ -30,7 +30,7 @@
     "eyebrow_text": "The Opportunity",
     "title": "The world is shifting.",
     "sub1": "People want real, unfiltered, real-time experiences.",
-    "sub2": "SpEyePhone sits at the intersection of live streaming, the creator economy, and on-demand access.",
+    "sub2": "ceck.app sits at the intersection of live streaming, the creator economy, and on-demand access.",
     "tile1": "Breaking News",
     "tile2": "Exclusive Access",
     "tile3": "Unique Places",
@@ -91,7 +91,7 @@
     "eyebrow_text": "The Future",
     "title1": "The Infrastructure of",
     "title_accent": "Live Reality",
-    "desc": "From real-time news to exclusive experiences, SpEyePhone becomes the global layer for live human connection."
+    "desc": "From real-time news to exclusive experiences, ceck.app becomes the global layer for live human connection."
   },
   "Investor": {
     "eyebrow_num": "08",
@@ -114,7 +114,7 @@
     "headline1": "The future won't be watched.",
     "headline_accent": "It will be",
     "headline_accent2": "experienced live",
-    "sub": "SpEyePhone — A new market category."
+    "sub": "ceck.app — A new market category."
   },
   "Footer": {
     "terms": "Terms for Investors",
@@ -124,14 +124,16 @@
     "creator": "Creator Policy",
     "kyc": "KYC & AML",
     "refund": "Refund Policy",
-    "tos": "Terms & Conditions"
+    "tos": "Terms & Conditions",
+    "legal_title": "Legal",
+    "contact_title": "Contact"
   },
   "Invest": {
     "badge_invitation": "BY INVITATION ONLY",
     "badge_round": "PRIVATE EARLY INVESTMENT ROUND",
     "title_choose": "CHOOSE YOUR",
     "title_partner_tier": "PARTNER TIER",
-    "subtitle": "Join the Founding Circle of SpEyePhone and secure your strategic position before the public launch.",
+    "subtitle": "Join the Founding Circle of ceck.app and secure your strategic position before the public launch.",
     "limited_partners": "Limited to 10 Strategic Founding Partners Worldwide",
     "stat_total_raise": "TOTAL RAISE",
     "stat_equity_alloc": "PRIVATE EQUITY ALLOCATION",
@@ -256,7 +258,7 @@
     "opp_invitation_sub": "Limited to 10 Founding Partners Worldwide.",
     "market_center_desc": "REAL-TIME\nINTERACTIVE\nEXPERIENCES",
     "opp_simplified_title": "Simplified Investor Explanation",
-    "opp_simplified_p1_1": "The niche SpEyePhone is uniquely positioned to dominate:",
+    "opp_simplified_p1_1": "The niche ceck.app is uniquely positioned to dominate:",
     "opp_simplified_p1_2": "real-time controlled live experiences.",
     "opp_simplified_p2_1": "We are not trying to capture the entire streaming market.",
     "opp_simplified_p2_2": "We are focusing on a very specific high-value segment:",
@@ -264,13 +266,13 @@
     "opp_simplified_quote_1": "“Uber didn’t own all transportation.",
     "opp_simplified_quote_2": "Airbnb didn’t own all hospitality.",
     "opp_simplified_quote_3": "They dominated a new category inside a massive market.",
-    "opp_simplified_quote_4": "That’s exactly what SpEyePhone is doing.”"
+    "opp_simplified_quote_4": "That’s exactly what ceck.app is doing.”"
   },
   "ThankYou": {
     "badge_confirmed": "PAYMENT CONFIRMED",
     "title_thank_you": "THANK YOU,",
     "title_partner": "PARTNER",
-    "subtitle": "Your investment has been received successfully. Welcome to the <strong>SpEyePhone Founding Circle</strong>.",
+    "subtitle": "Your investment has been received successfully. Welcome to the <strong>ceck.app Founding Circle</strong>.",
     "tx_successful": "Transaction Successful",
     "processed_by": "Processed securely by Stripe",
     "status_label": "Status",
@@ -292,7 +294,7 @@
     "contract_title": "Investment Agreement",
     "contract_desc": "Download and review the full investment contract for your records.",
     "contract_download": "DOWNLOAD CONTRACT",
-    "cta_explore": "EXPLORE SPEYEPHONE",
+    "cta_explore": "EXPLORE CECK.APP",
     "cta_contact": "CONTACT US",
     "footer_text": "Powered by Stripe · SSL Encrypted · EU Regulated Entity"
   },

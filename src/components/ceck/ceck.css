@@ -1,0 +1,139 @@
+/* ============================================================
+   ceck.app — new design foundations
+   Warm paper surfaces, near-black type, large display headings,
+   soft rounded cards. Everything is scoped under .ceck so the
+   older dark pages (invest, legal) keep their own styles.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&display=swap');
+
+.ceck {
+  --ceck-paper: #f7f5f3;
+  --ceck-card: #ffffff;
+  --ceck-elevation: #eeebe7;
+  --ceck-text-1: #111111;
+  --ceck-text-2: rgba(17, 17, 17, 0.6);
+  --ceck-text-3: rgba(17, 17, 17, 0.42);
+  --ceck-border: rgba(17, 17, 17, 0.1);
+  --ceck-inverted: #111111;
+  --ceck-on-inverted: #ffffff;
+
+  --ceck-radius-xl: 0.75rem;
+  --ceck-radius-2xl: 1rem;
+  --ceck-radius-3xl: 1.5rem;
+  --ceck-header-h: 92px;
+  --ceck-gutter: 1rem;
+
+  background: var(--ceck-paper);
+  color: var(--ceck-text-1);
+  font-family: 'Roboto Flex', 'Noto Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+@media (min-width: 768px) {
+  .ceck { --ceck-gutter: 2rem; }
+}
+
+.ceck ::selection { background: var(--ceck-inverted); color: var(--ceck-on-inverted); }
+
+/* ---------- type ---------- */
+.ceck-display-xxl { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -0.04em; font-weight: 700; }
+.ceck-display-l   { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; }
+.ceck-heading-l   { font-size: 1.625rem; line-height: 1.15; letter-spacing: -0.015em; font-weight: 500; }
+.ceck-heading     { font-size: 1.25rem; line-height: 1.25; font-weight: 500; }
+.ceck-body        { font-size: 1rem; line-height: 1.5; color: var(--ceck-text-2); }
+.ceck-eyebrow     { font-size: 0.8125rem; font-weight: 500; color: var(--ceck-text-3); letter-spacing: 0.01em; }
+.ceck-muted       { color: var(--ceck-text-2); }
+.ceck-faint       { color: var(--ceck-text-3); }
+.ceck b, .ceck strong { color: var(--ceck-text-1); font-weight: 700; }
+
+/* ---------- layout ---------- */
+.ceck-section { padding: 6rem var(--ceck-gutter) 0; scroll-margin-top: 5rem; }
+.ceck-container { max-width: 1440px; margin: 0 auto; }
+
+/* ---------- header ---------- */
+.ceck-header {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--ceck-header-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 0 var(--ceck-gutter);
+}
+.ceck-header::before {
+  content: ""; position: absolute; inset: 0 0 -2.5rem 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, var(--ceck-paper) 0%, var(--ceck-paper) 30%, color-mix(in srgb, var(--ceck-paper) 70%, transparent) 60%, transparent 100%);
+}
+.ceck-nav-link { color: var(--ceck-text-2); font-size: 0.9375rem; font-weight: 500; transition: color .2s; }
+.ceck-nav-link:hover { color: var(--ceck-text-1); }
+.ceck-wordmark { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--ceck-text-1); }
+
+/* ---------- buttons ---------- */
+.ceck-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  height: 3rem; padding: 0 1.5rem; border-radius: 999px;
+  font-size: .9375rem; font-weight: 500; white-space: nowrap;
+  transition: transform .2s ease, background-color .2s ease, opacity .2s;
+}
+.ceck-btn:active { transform: scale(.97); }
+.ceck-btn-primary { background: var(--ceck-inverted); color: var(--ceck-on-inverted); }
+.ceck-btn-primary:hover { opacity: .88; }
+.ceck-btn-secondary { background: var(--ceck-elevation); color: var(--ceck-text-1); }
+.ceck-btn-secondary:hover { background: #e4e0db; }
+.ceck-btn-lg { height: 3.5rem; padding: 0 1.75rem; font-size: 1rem; font-weight: 700; }
+
+/* ---------- hero ---------- */
+.ceck-hero {
+  position: relative; overflow: clip;
+  min-height: 100svh; margin-top: calc(var(--ceck-header-h) * -1);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: calc(var(--ceck-header-h) + 2rem) var(--ceck-gutter) 4rem;
+  text-align: center;
+}
+.ceck-hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ceck-hero-veil {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 46% 40% at 50% 50%, var(--ceck-paper) 0%, color-mix(in srgb, var(--ceck-paper) 85%, transparent) 45%, transparent 100%);
+}
+.ceck-pill {
+  display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left;
+  padding: .75rem 1.125rem; border-radius: var(--ceck-radius-2xl);
+  background: color-mix(in srgb, var(--ceck-card) 80%, transparent);
+  backdrop-filter: blur(12px); border: 1px solid var(--ceck-border);
+}
+
+/* ---------- cards ---------- */
+.ceck-card { border-radius: var(--ceck-radius-3xl); background: var(--ceck-card); overflow: hidden; }
+.ceck-media {
+  position: relative; overflow: hidden; border-radius: var(--ceck-radius-3xl);
+  background: var(--ceck-elevation); aspect-ratio: 4 / 3;
+}
+.ceck-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.ceck-media:hover img { transform: scale(1.04); }
+.ceck-chip {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .5rem .875rem; border-radius: 999px; background: var(--ceck-card);
+  font-size: .875rem; font-weight: 500; border: 1px solid var(--ceck-border);
+}
+
+/* horizontal scroller */
+.ceck-scroller { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: .5rem; }
+.ceck-scroller::-webkit-scrollbar { display: none; }
+.ceck-scroller > * { scroll-snap-align: start; flex-shrink: 0; }
+
+/* marquee rows */
+.ceck-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ceck-marquee-track { display: flex; width: max-content; gap: 3rem; animation: ceck-marquee 38s linear infinite; }
+.ceck-marquee-track.is-reverse { animation-direction: reverse; }
+@keyframes ceck-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* stat */
+.ceck-stat { border-top: 1px solid var(--ceck-border); padding-top: 1.25rem; }
+
+/* footer */
+.ceck-footer { padding: 6rem var(--ceck-gutter) 4rem; }
+.ceck-footer-link { font-size: 1.25rem; font-weight: 500; transition: color .2s; overflow-wrap: anywhere; }
+.ceck-footer-link:hover { color: var(--ceck-text-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ceck-marquee-track { animation: none; }
+  .ceck-media img { transition: none; }
+}

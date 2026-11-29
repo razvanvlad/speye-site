@@ -30,7 +30,7 @@
     "eyebrow_text": "機会",
     "title": "世界は変化しています。",
     "sub1": "人々はリアルでフィルターのない、リアルタイムの体験を求めています。",
-    "sub2": "SpEyePhoneは、ライブストリーミング、クリエイターエコノミー、オンデマンドアクセスの交差点に位置しています。",
+    "sub2": "ceck.appは、ライブストリーミング、クリエイターエコノミー、オンデマンドアクセスの交差点に位置しています。",
     "tile1": "ニュース速報",
     "tile2": "独占アクセス",
     "tile3": "ユニークな場所",
@@ -91,7 +91,7 @@
     "eyebrow_text": "未来",
     "title1": "インフラストラクチャ",
     "title_accent": "ライブリアリティ",
-    "desc": "リアルタイムのニュースから独占的な体験まで、SpEyePhoneはライブな人間関係のためのグローバルレイヤーになります。"
+    "desc": "リアルタイムのニュースから独占的な体験まで、ceck.appはライブな人間関係のためのグローバルレイヤーになります。"
   },
   "Investor": {
     "eyebrow_num": "08",
@@ -109,7 +109,7 @@
     "card3_body": "世界的な影響とリターンを伴う、カテゴリを定義するプラットフォームの構築。",
     "market_title": "市場の",
     "market_title_accent": "機会",
-    "market_subtitle": "SpEyePhoneは、ライブストリーミング、クリエイターエコノミー、オンデマンドアクセスの交差点に位置しています",
+    "market_subtitle": "ceck.appは、ライブストリーミング、クリエイターエコノミー、オンデマンドアクセスの交差点に位置しています",
     "market_tam": "TAM: 750億ドル",
     "market_tam_desc": "世界の\nライブストリーミング市場",
     "market_sam": "SAM: 450億ドル",
@@ -161,7 +161,7 @@
     "headline1": "未来は見るものではありません。",
     "headline_accent": "それは",
     "headline_accent2": "ライブで体験されるものです",
-    "sub": "SpEyePhone — 新しい市場カテゴリー。"
+    "sub": "ceck.app — 新しい市場カテゴリー。"
   },
   "Footer": {
     "terms": "投資家向け規約",
@@ -171,14 +171,16 @@
     "creator": "クリエイターポリシー",
     "kyc": "KYCおよびAML",
     "refund": "返金ポリシー",
-    "tos": "利用規約"
+    "tos": "利用規約",
+    "legal_title": "法的情報",
+    "contact_title": "お問い合わせ"
   },
   "Invest": {
     "badge_invitation": "招待制",
     "badge_round": "プライベート初期投資ラウンド",
     "title_choose": "選択してください",
     "title_partner_tier": "パートナーティア",
-    "subtitle": "SpEyePhoneのファウンディングサークルに参加し、一般公開前に戦略的な地位を確保しましょう。",
+    "subtitle": "ceck.appのファウンディングサークルに参加し、一般公開前に戦略的な地位を確保しましょう。",
     "limited_partners": "全世界で10名の戦略的創設パートナー限定",
     "stat_total_raise": "総調達額",
     "stat_equity_alloc": "プライベートエクイティ割り当て",
@@ -244,7 +246,7 @@
     "modal_crypto_sent": "支払いを送信しました",
     "market_title": "市場の",
     "market_title_accent": "機会",
-    "market_subtitle": "SpEyePhoneは、ライブストリーミング、クリエイターエコノミー、オンデマンドアクセスの交差点に位置しています",
+    "market_subtitle": "ceck.appは、ライブストリーミング、クリエイターエコノミー、オンデマンドアクセスの交差点に位置しています",
     "market_tam": "TAM: 750億ドル",
     "market_tam_desc": "世界の\nライブストリーミング市場",
     "market_sam": "SAM: 450億ドル",
@@ -303,7 +305,7 @@
     "opp_invitation_sub": "現在、限られたパートナーとのプライベートな対話を開始しています。",
     "market_center_desc": "リアルタイムの\nインタラクティブな\n体験",
     "opp_simplified_title": "投資家向けの簡略化された説明",
-    "opp_simplified_p1_1": "SpEyePhoneが圧倒的に支配する独自のニッチ：",
+    "opp_simplified_p1_1": "ceck.appが圧倒的に支配する独自のニッチ：",
     "opp_simplified_p1_2": "リアルタイムで制御されるライブ体験。",
     "opp_simplified_p2_1": "ストリーミング市場全体を獲得しようとしているわけではありません。",
     "opp_simplified_p2_2": "非常に価値の高い特定のセグメントに焦点を当てています：",
@@ -311,13 +313,13 @@
     "opp_simplified_quote_1": "「Uberはすべての交通手段を所有していたわけではありません。",
     "opp_simplified_quote_2": "Airbnbはすべてのホスピタリティを所有していたわけではありません。",
     "opp_simplified_quote_3": "彼らは巨大な市場の中で新しいカテゴリーを支配しました。",
-    "opp_simplified_quote_4": "それこそがSpEyePhoneが行っていることです。」"
+    "opp_simplified_quote_4": "それこそがceck.appが行っていることです。」"
   },
   "ThankYou": {
     "badge_confirmed": "支払い確認済み",
     "title_thank_you": "ありがとうございます、",
     "title_partner": "パートナー",
-    "subtitle": "あなたの投資は正常に受領されました。<strong>SpEyePhone Founding Circle</strong>へようこそ。",
+    "subtitle": "あなたの投資は正常に受領されました。<strong>ceck.app Founding Circle</strong>へようこそ。",
     "tx_successful": "取引成功",
     "processed_by": "Stripeによって安全に処理されました",
     "status_label": "ステータス",
@@ -339,7 +341,7 @@
     "contract_title": "投資契約",
     "contract_desc": "記録のために完全な投資契約をダウンロードして確認してください。",
     "contract_download": "契約書をダウンロード",
-    "cta_explore": "SPEYEPHONEを探索",
+    "cta_explore": "CECK.APPを探索",
     "cta_contact": "お問い合わせ",
     "footer_text": "Stripeが提供 · SSL暗号化 · EU規制機関"
   },
