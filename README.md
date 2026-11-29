@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ceck.app
 
-## Getting Started
+Marketing and investor site for **ceck.app**, a live, real-time visual marketplace: creators go live from anywhere, viewers pay per minute and control the camera, and every session is monetized.
 
-First, run the development server:
+The site is a static Next.js export with eight languages.
+
+## What's in it
+
+| Route | What it is |
+| --- | --- |
+| `/[locale]` | Landing page (vision, opportunity, how it works, business model, scale, investors) |
+| `/[locale]/invest` | Early-investment page: tiers, bank transfer and USDT payment details |
+| `/[locale]/invest/thank-you` | Post-investment confirmation |
+| `/[locale]/<policy>` | Legal pages: terms, privacy, community guidelines, content moderation, creator monetization, KYC/AML, refunds, investor terms |
+
+Locales: `en`, `fr`, `ro`, `it`, `es`, `zh`, `ar` (RTL), `ja`. The bare `/` redirects to `/en`.
+
+## Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript
+- `output: 'export'`: `npm run build` produces a fully static site in `out/`
+- [next-intl](https://next-intl.dev) for translations (`src/messages/<locale>.json`, routing in `src/i18n/`)
+- Tailwind CSS 4, GSAP, lucide-react icons
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000 (redirects to /en)
+npm run build      # static export to out/
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run optimize-images` regenerates the `.webp` versions of the images in `public/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/[locale]/          pages per locale (ClientPage.tsx is the landing page)
+  components/ceck/       ceck.app design: header, footer, spiral hero canvas, logo checkbox, ceck.css tokens
+  components/common/     shared nav, scroll bar, footer and language switcher used by the invest and legal pages
+  messages/              translation files, one per locale
+  i18n/                  next-intl routing and request config
+public/                  images, logos and payment assets
+```
 
-## Learn More
+## Design
 
-To learn more about Next.js, take a look at the following resources:
+The landing page uses the ceck.app design: warm paper background (`#f7f5f3`), near-black type in Roboto Flex, large display headings and soft rounded cards. All of it is scoped under the `.ceck` class in `src/components/ceck/ceck.css`, so the invest and legal pages keep their own dark styles until they are moved over.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Credits
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The logo icon (`src/components/ceck/CeckLogoCheckbox.*`) is adapted from [Uiverse.io by chase2k25](https://uiverse.io/chase2k25/nice-grasshopper-13), MIT License, Copyright (c) chase2k25 (chandu.exe).
 
-## Deploy on Vercel
+## Editing copy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All visible text lives in `src/messages/*.json`. When you add or change a key, update every locale so no language falls back to an empty string.

@@ -8,6 +8,7 @@ import {
   Crown, Copy, X, Building2, CreditCard, FileText, Info, Rocket, BarChart2, Eye, Mail
 } from 'lucide-react';
 import {useTranslations} from 'next-intl';
+import CeckLogoCheckbox from "../../../components/ceck/CeckLogoCheckbox";
 
 /* ─────────────────────────────── CONSTANTS ─────────────────────────────── */
 
@@ -304,7 +305,7 @@ function PaymentModal({ tier, onClose }: { tier: TierConfig; onClose: () => void
               </div>
 
               <a
-                href={`mailto:contact@speyephone.com?subject=${encodeURIComponent(`SpEyePhone Investment — Bank Transfer — ${t(tier.nameKey)}`)}&body=${encodeURIComponent(`Hello SpEyePhone Team,\n\nI have completed a bank transfer for the ${t(tier.nameKey)} tier (${tier.price}).\n\nFull Name: [Your Full Name]\nTransfer Date: [Date]\nCurrency & Amount Sent: [e.g. €25,000]\nBank Reference / Transaction ID: [Paste Here]\nEmail: [Your Email]\n\nPlease confirm receipt.\n\nThank you.`)}`}
+                href={`mailto:contact@speyephone.com?subject=${encodeURIComponent(`ceck.app Investment — Bank Transfer — ${t(tier.nameKey)}`)}&body=${encodeURIComponent(`Hello ceck.app Team,\n\nI have completed a bank transfer for the ${t(tier.nameKey)} tier (${tier.price}).\n\nFull Name: [Your Full Name]\nTransfer Date: [Date]\nCurrency & Amount Sent: [e.g. €25,000]\nBank Reference / Transaction ID: [Paste Here]\nEmail: [Your Email]\n\nPlease confirm receipt.\n\nThank you.`)}`}
                 className="w-full py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all hover:brightness-110 active:scale-95"
                 style={{
                   background: `linear-gradient(90deg, ${tier.color}30, ${tier.color}60)`,
@@ -376,7 +377,7 @@ function PaymentModal({ tier, onClose }: { tier: TierConfig; onClose: () => void
               </div>
 
               <a
-                href={`mailto:contact@speyephone.com?subject=${encodeURIComponent(`SpEyePhone Investment — Crypto (${CRYPTO_INFO.symbol} ${CRYPTO_INFO.network}) — ${t(tier.nameKey)}`)}&body=${encodeURIComponent(`Hello SpEyePhone Team,\n\nI have sent ${CRYPTO_INFO.symbol} on the ${CRYPTO_INFO.network} network for the ${t(tier.nameKey)} tier (${tier.price}).\n\nFull Name: [Your Full Name]\nAmount Sent: [e.g. 25,000 USDt]\nTransaction Hash (TXID): [Paste TX Hash Here]\nWallet Sent From: [Your Wallet Address]\nEmail: [Your Email]\n\nPlease confirm receipt.\n\nThank you.`)}`}
+                href={`mailto:contact@speyephone.com?subject=${encodeURIComponent(`ceck.app Investment — Crypto (${CRYPTO_INFO.symbol} ${CRYPTO_INFO.network}) — ${t(tier.nameKey)}`)}&body=${encodeURIComponent(`Hello ceck.app Team,\n\nI have sent ${CRYPTO_INFO.symbol} on the ${CRYPTO_INFO.network} network for the ${t(tier.nameKey)} tier (${tier.price}).\n\nFull Name: [Your Full Name]\nAmount Sent: [e.g. 25,000 USDt]\nTransaction Hash (TXID): [Paste TX Hash Here]\nWallet Sent From: [Your Wallet Address]\nEmail: [Your Email]\n\nPlease confirm receipt.\n\nThank you.`)}`}
                 className="w-full py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all hover:brightness-110 active:scale-95"
                 style={{
                   background: `linear-gradient(90deg, ${tier.color}30, ${tier.color}60)`,
@@ -781,7 +782,7 @@ export default function InvestPage() {
               </div>
             </div>
 
-            {/* SpEyePhone Card */}
+            {/* ceck.app Card */}
             <div className="lg:col-span-2 relative h-[420px] rounded-2xl border border-purple-500/25 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:border-[#7a3cff]/50 hover:shadow-[0_0_35px_rgba(122,60,255,0.25)] flex flex-col">
               {/* Background image */}
               <div 
@@ -799,10 +800,10 @@ export default function InvestPage() {
                   {/* Top: Logo & Title Row */}
                   <div className="flex flex-col lg:flex-row items-start lg:items-center gap-5 justify-start w-full">
                     <div className="w-20 h-20 bg-[#0a0d1a]/80 backdrop-blur-md border border-[#7a3cff]/40 rounded-2xl shrink-0 flex items-center justify-center p-3.5 shadow-[0_0_25px_rgba(214,60,255,0.35)]">
-                      <img src="/speye-logo-eye.webp" alt="SpEyePhone Logo" className="w-full h-full object-contain animate-pulse" />
+                      <CeckLogoCheckbox />
                     </div>
                     <div className="flex flex-col items-start justify-center">
-                      <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-none mb-2">SpEyePhone</h3>
+                      <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-none mb-2">ceck.app</h3>
                       <span className="text-xs font-mono font-bold tracking-widest text-[#d63cff] uppercase">{t("opp_speye_tagline")}</span>
                     </div>
                   </div>
@@ -1110,18 +1111,10 @@ export default function InvestPage() {
                   {/* Unified Center Core Intersection Content */}
                   <div className="absolute top-[52.5%] left-[50%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center">
                     {/* Glowing Logo Eye Image */}
-                    <img 
-                      src="/speye-logo-eye.webp" 
-                      alt="SpEyePhone Eye Logo" 
-                      className="w-14 h-auto object-contain mb-1.5 drop-shadow-[0_0_12px_rgba(122,60,255,0.75)] animate-pulse shrink-0"
-                    />
+                    <div className="mb-1.5"><CeckLogoCheckbox /></div>
                     
                     {/* White Logo Text Image */}
-                    <img 
-                      src="/speye-phone-logo-white.webp" 
-                      alt="SpEyePhone Text Logo" 
-                      className="w-28 md:w-32 h-auto object-contain mb-2 filter drop-shadow-[0_0_8px_rgba(255,255,255,0.15)] shrink-0"
-                    />
+                    <span className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-2">ceck.app</span>
 
                     <span className="venn-text-center-desc text-white/85 tracking-widest uppercase text-center mt-1.5 w-[16cqw] block whitespace-pre-line">
                       {t("market_center_desc")}

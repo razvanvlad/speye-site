@@ -1,0 +1,220 @@
+/*
+ * From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/nice-grasshopper-13
+ * MIT License, Copyright (c) chase2k25 (chandu.exe)
+ *
+ * ceck.app logo icon. Class names and keyframes are prefixed with
+ * "ceck-logo-cb" so they can't collide with the site's other styles.
+ * Designed at 50px; .ceck-logo-cb-slot scales it down to the 32px nav slot.
+ */
+.ceck-logo-cb {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ceck-logo-cb__input {
+  display: none;
+}
+
+.ceck-logo-cb__label {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #1a1a1a;
+  border: 2px solid #00ff00;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00ff00;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ceck-logo-cb__grid-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(0, 255, 0, 0.1),
+    rgba(0, 255, 0, 0.1) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+  animation: ceck-logo-cb-grid-shift 1.5s linear infinite paused;
+}
+
+.ceck-logo-cb__checkmark {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #00ff00;
+  border-radius: 50%;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  z-index: 2;
+}
+
+.ceck-logo-cb__checkmark::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 6px;
+  border-left: 3px solid #00ff00;
+  border-bottom: 3px solid #00ff00;
+  transform: translate(-50%, -70%) rotate(-45deg);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ceck-logo-cb__glitch-h {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.ceck-logo-cb__glitch-v {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(0deg, transparent, rgba(0, 255, 0, 0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.ceck-logo-cb__particles {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ceck-logo-cb__particle {
+  position: absolute;
+  color: #00ff00;
+  font-size: 10px;
+  opacity: 0;
+  animation: ceck-logo-cb-particle-rise 1.2s linear infinite;
+}
+
+.ceck-logo-cb__label:hover {
+  box-shadow: 0 0 20px #00ff00;
+  transform: scale(1.05);
+}
+
+.ceck-logo-cb__label:hover .ceck-logo-cb__glitch-h {
+  opacity: 1;
+  animation: ceck-logo-cb-glitch-h 1s infinite;
+}
+
+.ceck-logo-cb__label:hover .ceck-logo-cb__glitch-v {
+  opacity: 1;
+  animation: ceck-logo-cb-glitch-v 0.8s infinite;
+}
+
+.ceck-logo-cb__input:checked + .ceck-logo-cb__label {
+  background: rgba(0, 255, 0, 0.2);
+  border-color: #00ff00;
+  box-shadow: 0 0 25px #00ff00;
+}
+
+.ceck-logo-cb__input:checked + .ceck-logo-cb__label .ceck-logo-cb__grid-bg {
+  opacity: 0.6;
+  animation-play-state: running;
+}
+
+.ceck-logo-cb__input:checked + .ceck-logo-cb__label .ceck-logo-cb__checkmark {
+  opacity: 1;
+  transform: rotate(360deg);
+  animation: ceck-logo-cb-check-rotate 0.5s ease-in-out;
+}
+
+.ceck-logo-cb__input:checked + .ceck-logo-cb__label .ceck-logo-cb__checkmark::before {
+  opacity: 1;
+  animation: ceck-logo-cb-check-bounce 0.4s ease-in-out 0.1s;
+}
+
+.ceck-logo-cb__input:checked + .ceck-logo-cb__label .ceck-logo-cb__glitch-h {
+  opacity: 0.8;
+  animation: ceck-logo-cb-glitch-h 0.6s infinite;
+}
+
+.ceck-logo-cb__input:checked + .ceck-logo-cb__label .ceck-logo-cb__glitch-v {
+  opacity: 0.8;
+  animation: ceck-logo-cb-glitch-v 0.5s infinite;
+}
+
+@keyframes ceck-logo-cb-grid-shift {
+  0% { background-position: 0 0; }
+  100% { background-position: 6px 6px; }
+}
+
+@keyframes ceck-logo-cb-glitch-h {
+  0% { transform: translateX(-100%); }
+  20% { transform: translateX(100%) skewX(5deg); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes ceck-logo-cb-glitch-v {
+  0% { transform: translateY(-100%); }
+  30% { transform: translateY(100%) skewY(3deg); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes ceck-logo-cb-check-rotate {
+  0% { transform: scale(0) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(180deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+@keyframes ceck-logo-cb-check-bounce {
+  0% { opacity: 0; transform: translate(-50%, -70%) rotate(-45deg) scale(0); }
+  50% { opacity: 1; transform: translate(-50%, -70%) rotate(-45deg) scale(1.2); }
+  100% { opacity: 1; transform: translate(-50%, -70%) rotate(-45deg) scale(1); }
+}
+
+@keyframes ceck-logo-cb-particle-rise {
+  0% { opacity: 0; transform: translateY(40px); }
+  20% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+
+.ceck-logo-cb-slot {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ceck-logo-cb-slot .ceck-logo-cb {
+  flex-shrink: 0;
+  transform: scale(0.64);
+}

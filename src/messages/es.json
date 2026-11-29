@@ -30,7 +30,7 @@
     "eyebrow_text": "La Oportunidad",
     "title": "El mundo está cambiando.",
     "sub1": "Las personas quieren experiencias reales, sin filtros y en tiempo real.",
-    "sub2": "SpEyePhone se encuentra en la intersección de la transmisión en vivo, la economía de los creadores y el acceso a pedido.",
+    "sub2": "ceck.app se encuentra en la intersección de la transmisión en vivo, la economía de los creadores y el acceso a pedido.",
     "tile1": "Noticias de Última Hora",
     "tile2": "Acceso Exclusivo",
     "tile3": "Lugares Únicos",
@@ -91,7 +91,7 @@
     "eyebrow_text": "El Futuro",
     "title1": "La Infraestructura de la",
     "title_accent": "Realidad en Vivo",
-    "desc": "Desde noticias en tiempo real hasta experiencias exclusivas, SpEyePhone se convierte en la capa global para la conexión humana en vivo."
+    "desc": "Desde noticias en tiempo real hasta experiencias exclusivas, ceck.app se convierte en la capa global para la conexión humana en vivo."
   },
   "Investor": {
     "eyebrow_num": "08",
@@ -114,7 +114,7 @@
     "headline1": "El futuro no se verá.",
     "headline_accent": "Se",
     "headline_accent2": "vivirá en directo",
-    "sub": "SpEyePhone — Una nueva categoría de mercado."
+    "sub": "ceck.app — Una nueva categoría de mercado."
   },
   "Footer": {
     "terms": "Términos para Inversores",
@@ -124,14 +124,16 @@
     "creator": "Política para Creadores",
     "kyc": "KYC y AML",
     "refund": "Política de Reembolso",
-    "tos": "Términos y Condiciones"
+    "tos": "Términos y Condiciones",
+    "legal_title": "Legal",
+    "contact_title": "Contacto"
   },
   "Invest": {
     "badge_invitation": "SOLO CON INVITACIÓN",
     "badge_round": "RONDA PRIVADA DE INVERSIÓN TEMPRANA",
     "title_choose": "ELIJA SU",
     "title_partner_tier": "NIVEL DE SOCIO",
-    "subtitle": "Únase al Círculo Fundador de SpEyePhone y asegure su posición estratégica antes del lanzamiento público.",
+    "subtitle": "Únase al Círculo Fundador de ceck.app y asegure su posición estratégica antes del lanzamiento público.",
     "limited_partners": "Limitado a 10 Socios Fundadores Estratégicos en Todo el Mundo",
     "stat_total_raise": "RECAUDACIÓN TOTAL",
     "stat_equity_alloc": "ASIGNACIÓN DE ACCIONES PRIVADAS",
@@ -256,7 +258,7 @@
     "opp_invitation_sub": "Limitado a 10 Socios Fundadores en Todo el Mundo.",
     "market_center_desc": "EXPERIENCIAS\nINTERACTIVAS\nEN TIEMPO REAL",
     "opp_simplified_title": "Explicación Simplificada para Inversores",
-    "opp_simplified_p1_1": "El nicho que SpEyePhone está posicionado de manera única para dominar:",
+    "opp_simplified_p1_1": "El nicho que ceck.app está posicionado de manera única para dominar:",
     "opp_simplified_p1_2": "experiencias en vivo controladas en tiempo real.",
     "opp_simplified_p2_1": "No estamos intentando capturar todo el mercado de streaming.",
     "opp_simplified_p2_2": "Nos centramos en un segmento de alto valor muy específico:",
@@ -264,13 +266,13 @@
     "opp_simplified_quote_1": "“Uber no era dueño de todo el transporte.",
     "opp_simplified_quote_2": "Airbnb no era dueño de toda la hospitalidad.",
     "opp_simplified_quote_3": "Dominaron una nueva categoría dentro de un mercado masivo.",
-    "opp_simplified_quote_4": "Eso es exactamente lo que SpEyePhone está haciendo.”"
+    "opp_simplified_quote_4": "Eso es exactamente lo que ceck.app está haciendo.”"
   },
   "ThankYou": {
     "badge_confirmed": "PAGO CONFIRMADO",
     "title_thank_you": "GRACIAS,",
     "title_partner": "SOCIO",
-    "subtitle": "Su inversión ha sido recibida con éxito. Bienvenido al <strong>Círculo Fundador de SpEyePhone</strong>.",
+    "subtitle": "Su inversión ha sido recibida con éxito. Bienvenido al <strong>Círculo Fundador de ceck.app</strong>.",
     "tx_successful": "Transacción Exitosa",
     "processed_by": "Procesado de forma segura por Stripe",
     "status_label": "Estado",
@@ -292,7 +294,7 @@
     "contract_title": "Acuerdo de Inversión",
     "contract_desc": "Descargue y revise el contrato de inversión completo para sus registros.",
     "contract_download": "DESCARGAR CONTRATO",
-    "cta_explore": "EXPLORAR SPEYEPHONE",
+    "cta_explore": "EXPLORAR CECK.APP",
     "cta_contact": "CONTÁCTENOS",
     "footer_text": "Desarrollo por Stripe · Cifrado SSL · Entidad Regulada de la UE"
   },

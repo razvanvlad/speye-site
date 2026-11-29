@@ -39,7 +39,10 @@ export default function ScrollNav() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  if (isLegalPage) return null;
+  const isHome = /^\/[a-z]{2}\/?$/.test(pathname);
+
+  // The home page renders its own header in the ceck.app design.
+  if (isLegalPage || isHome) return null;
 
   return (
     <div 

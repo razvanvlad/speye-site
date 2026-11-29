@@ -30,7 +30,7 @@
     "eyebrow_text": "机遇",
     "title": "世界正在改变。",
     "sub1": "人们想要真实的、无滤镜的、实时的体验。",
-    "sub2": "SpEyePhone 处于直播、创作者经济和按需访问的交汇点。",
+    "sub2": "ceck.app 处于直播、创作者经济和按需访问的交汇点。",
     "tile1": "突发新闻",
     "tile2": "独家访问",
     "tile3": "独特地点",
@@ -91,7 +91,7 @@
     "eyebrow_text": "未来",
     "title1": "实时现实的",
     "title_accent": "基础设施",
-    "desc": "从实时新闻到独家体验，SpEyePhone 将成为实时人类连接的全球网络层。"
+    "desc": "从实时新闻到独家体验，ceck.app 将成为实时人类连接的全球网络层。"
   },
   "Investor": {
     "eyebrow_num": "08",
@@ -114,7 +114,7 @@
     "headline1": "未来不是用来观看的。",
     "headline_accent": "而是用来",
     "headline_accent2": "实时体验的",
-    "sub": "SpEyePhone — 一个新的市场类别。"
+    "sub": "ceck.app — 一个新的市场类别。"
   },
   "Footer": {
     "terms": "投资者条款",
@@ -124,14 +124,16 @@
     "creator": "创作者政策",
     "kyc": "KYC与反洗钱",
     "refund": "退款政策",
-    "tos": "条款与条件"
+    "tos": "条款与条件",
+    "legal_title": "法律信息",
+    "contact_title": "联系我们"
   },
   "Invest": {
     "badge_invitation": "BY INVITATION ONLY",
     "badge_round": "PRIVATE EARLY INVESTMENT ROUND",
     "title_choose": "CHOOSE YOUR",
     "title_partner_tier": "PARTNER TIER",
-    "subtitle": "Join the Founding Circle of SpEyePhone and secure your strategic position before the public launch.",
+    "subtitle": "Join the Founding Circle of ceck.app and secure your strategic position before the public launch.",
     "limited_partners": "Limited to 10 Strategic Founding Partners Worldwide",
     "stat_total_raise": "TOTAL RAISE",
     "stat_equity_alloc": "PRIVATE EQUITY ALLOCATION",
@@ -256,7 +258,7 @@
     "opp_invitation_sub": "Limited to 10 Founding Partners Worldwide.",
     "market_center_desc": "REAL-TIME\nINTERACTIVE\nEXPERIENCES",
     "opp_simplified_title": "简化投资者说明",
-    "opp_simplified_p1_1": "SpEyePhone拥有独特优势来主导的利基市场：",
+    "opp_simplified_p1_1": "ceck.app拥有独特优势来主导的利基市场：",
     "opp_simplified_p1_2": "实时控制的现场体验。",
     "opp_simplified_p2_1": "我们并没有试图占领整个流媒体市场。",
     "opp_simplified_p2_2": "我们正专注于一个非常具体的高价值细分市场：",
@@ -264,13 +266,13 @@
     "opp_simplified_quote_1": "“优步并没有拥有所有的交通工具。",
     "opp_simplified_quote_2": "爱彼迎并没有拥有所有的酒店。",
     "opp_simplified_quote_3": "他们在一个庞大的市场中主导了一个新的类别。",
-    "opp_simplified_quote_4": "这正是SpEyePhone正在做的事情。”"
+    "opp_simplified_quote_4": "这正是ceck.app正在做的事情。”"
   },
   "ThankYou": {
     "badge_confirmed": "PAYMENT CONFIRMED",
     "title_thank_you": "THANK YOU,",
     "title_partner": "PARTNER",
-    "subtitle": "Your investment has been received successfully. Welcome to the <strong>SpEyePhone Founding Circle</strong>.",
+    "subtitle": "Your investment has been received successfully. Welcome to the <strong>ceck.app Founding Circle</strong>.",
     "tx_successful": "Transaction Successful",
     "processed_by": "Processed securely by Stripe",
     "status_label": "Status",
@@ -292,7 +294,7 @@
     "contract_title": "Investment Agreement",
     "contract_desc": "Download and review the full investment contract for your records.",
     "contract_download": "DOWNLOAD CONTRACT",
-    "cta_explore": "EXPLORE SPEYEPHONE",
+    "cta_explore": "EXPLORE CECK.APP",
     "cta_contact": "CONTACT US",
     "footer_text": "Powered by Stripe · SSL Encrypted · EU Regulated Entity"
   },

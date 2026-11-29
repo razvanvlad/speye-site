@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Link } from '../../i18n/routing';
-import Image from 'next/image';
+import CeckLogoCheckbox from '../ceck/CeckLogoCheckbox';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { ArrowRight } from 'lucide-react';
@@ -14,14 +14,20 @@ export default function Navbar() {
 
   const tNav = useTranslations('Nav');
 
-  if (isLegalPage) return null;
+  const isHome = /^\/[a-z]{2}\/?$/.test(pathname);
+
+  // The home page renders its own header in the ceck.app design.
+  if (isLegalPage || isHome) return null;
 
   return (
     <nav className="topnav relative flex flex-col md:flex-row items-center gap-4 md:gap-0 w-full max-w-[1440px] mx-auto">
       <div className="topnav-brand cursor-pointer flex-shrink-0 z-10 w-full md:w-auto flex justify-center md:justify-start">
+          <div className="flex items-center gap-3">
+          <CeckLogoCheckbox />
           <Link href="/">
-            <Image src="/speye-phone-logo-white.webp" alt="SpEyePhone" width={180} height={40} className="h-8 w-auto" />
+            <span className="text-2xl font-bold tracking-tight text-white">ceck.app</span>
           </Link>
+          </div>
         </div>
         
         <div className="topnav-links absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center gap-8">
